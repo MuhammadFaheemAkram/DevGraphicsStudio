@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: theme('colors.post.app');
+    color: theme('colors.post.white');
+    font-family: theme('fontFamily.sans');
+    letter-spacing: 0;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-screen bg-post-app text-post-white;
+  }
+
+  .studio-shell {
+    @apply grid min-h-screen grid-cols-[392px_1fr] gap-8 overflow-auto p-8;
+  }
+
+  .screenshot-shell {
+    @apply flex min-h-screen items-start justify-center bg-post-app p-0;
+  }
+
+  .editor-panel {
+    @apply sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto rounded-card border border-post-border bg-post-card p-6;
+  }
+
+  .editor-heading {
+    @apply mb-5 flex items-center justify-between gap-4 border-b border-post-border pb-5;
+  }
+
+  .editor-section {
+    @apply space-y-4 border-b border-post-border py-5 last:border-b-0 last:pb-0;
+  }
+
+  .editor-label {
+    @apply mb-2 block text-sm font-semibold uppercase tracking-normal text-post-gray;
+  }
+
+  .editor-input {
+    @apply w-full rounded-lg border border-post-border bg-post-quote px-3 py-2 text-sm font-medium text-post-white outline-none transition focus:border-post-accent;
+  }
+
+  .editor-textarea {
+    @apply min-h-28 resize-y;
+  }
+
+  .editor-grid {
+    @apply grid grid-cols-2 gap-3;
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-post-accent px-4 py-3 text-sm font-bold text-post-black transition hover:brightness-110;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-post-border bg-post-quote px-4 py-3 text-sm font-semibold text-post-white transition hover:border-post-accent;
+  }
+
+  .canvas-wrap {
+    @apply flex min-w-[1120px] justify-center;
+  }
+
+  .post-canvas {
+    @apply flex min-h-[900px] w-[1080px] shrink-0 flex-col overflow-visible bg-post-canvas p-12 text-post-white shadow-post;
+  }
+
+  .post-header {
+    @apply flex shrink-0 items-center gap-4;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-5 py-3 font-mono text-badge uppercase tracking-normal;
+  }
+
+  .badge-green {
+    @apply bg-post-accent text-post-black;
+  }
+
+  .badge-outline {
+    @apply border border-post-accent bg-post-card text-post-white;
+  }
+
+  .post-title {
+    text-wrap: balance;
+    @apply max-w-[950px] font-sans text-display uppercase tracking-normal text-post-white;
+  }
+
+  .post-subtitle {
+    @apply max-w-[900px] text-subtitle text-post-gray;
+  }
+
+  .post-center {
+    @apply flex shrink-0 items-center justify-center py-8;
+  }
+
+  .card-surface {
+    @apply rounded-card border border-post-border bg-post-card p-8;
+  }
+
+  .card-title {
+    @apply mb-5 text-cardTitle uppercase tracking-normal text-post-white;
+  }
+
+  .card-body {
+    @apply text-body text-post-white;
+  }
+
+  .architecture-card {
+    @apply rounded-card border border-post-border bg-post-card p-6;
+  }
+
+  .architecture-card-title {
+    @apply mb-4 text-cardTitle uppercase tracking-normal text-post-white;
+  }
+
+  .quote-card {
+    @apply shrink-0 rounded-card border border-post-border border-l-4 border-l-post-accent bg-post-quote p-7;
+  }
+
+  .quote-text {
+    @apply text-quote font-extrabold leading-[1.12] text-post-white;
+  }
+
+  .footer {
+    @apply mt-8 flex shrink-0 flex-col gap-4 border-t border-post-border pt-6 text-post-white;
+  }
+
+  .footer-brand-row {
+    @apply flex items-center gap-4;
+  }
+
+  .footer-brand-mark {
+    @apply h-6 w-1 shrink-0 bg-post-accent;
+  }
+
+  .footer-brand-title {
+    @apply text-[24px] font-bold uppercase leading-none tracking-normal text-post-white;
+  }
+
+  .footer-meta-row {
+    @apply flex w-full items-center justify-between gap-8;
+  }
+
+  .footer-info {
+    @apply flex flex-col;
+  }
+
+  .footer-author-row {
+    @apply flex items-center gap-2;
+  }
+
+  .footer-dash {
+    @apply text-footer font-semibold text-post-gray;
+  }
+
+  .footer-name {
+    @apply text-footer font-bold text-post-white;
+  }
+
+  .footer-role {
+    @apply mt-1 text-[14px] font-bold uppercase leading-tight tracking-[0.16em] text-post-gray;
+  }
+
+  .footer-link {
+    @apply mt-1 text-[18px] font-medium lowercase leading-tight tracking-normal text-post-accent;
+  }
+
+  .footer-watermark {
+    color: rgba(85, 85, 85, 0.46);
+    @apply pointer-events-none select-none font-mono text-[56px] font-bold italic leading-none tracking-normal;
+  }
+
+  .mono-label {
+    @apply font-mono text-post-accent;
+  }
+
+  .flow-node {
+    @apply rounded-card border border-post-border bg-post-card px-8 py-5 text-center font-mono text-body text-post-white;
+  }
+
+  .architecture-row {
+    @apply rounded-2xl border border-post-border bg-post-quote px-5 py-2 text-center font-mono text-body font-bold leading-tight text-post-white;
+  }
+
+  .architecture-arrow {
+    @apply my-1 flex justify-center text-post-accent;
+  }
+
+  .flow-arrow {
+    @apply my-2 flex justify-center text-post-accent;
+  }
+
+  .center-statement {
+    @apply rounded-card border border-post-border bg-post-quote p-6 text-center text-body text-post-white;
+  }
+
+  .code-shell {
+    @apply w-full overflow-hidden rounded-card border border-post-border bg-post-quote;
+  }
+
+  .code-header {
+    @apply flex items-center justify-between border-b border-post-border px-6 py-4 font-mono text-footer text-post-white;
+  }
+
+  .code-block {
+    @apply max-h-[520px] overflow-hidden p-6 font-mono text-[22px] leading-relaxed text-post-white;
+  }
+
+  .code-block .token.keyword,
+  .code-block .token.operator {
+    color: theme('colors.post.accent');
+  }
+
+  .code-block .token.string,
+  .code-block .token.char {
+    color: #F6D365;
+  }
+
+  .code-block .token.function,
+  .code-block .token.class-name {
+    color: #8AB4FF;
+  }
+
+  .code-block .token.comment {
+    color: theme('colors.post.gray');
+  }
+
+  .timeline-wrap {
+    @apply max-h-full w-full max-w-[820px] overflow-hidden;
+  }
+
+  .timeline-line {
+    @apply relative space-y-4 pl-8;
+  }
+
+  .timeline-line::before {
+    content: '';
+    @apply absolute bottom-3 left-2 top-3 w-px bg-post-border;
+  }
+
+  .timeline-dot {
+    @apply absolute -left-8 top-2 h-4 w-4 rounded-full border-4 border-post-canvas bg-post-accent;
+  }
+
+  .timeline-card {
+    @apply relative grid min-h-[132px] grid-cols-[132px_1fr] items-center gap-5 rounded-card border border-post-border bg-post-card px-6 py-5;
+  }
+
+  .timeline-time {
+    @apply font-mono text-[30px] font-bold leading-none text-post-accent;
+  }
+
+  .timeline-title {
+    @apply mb-2 text-[28px] font-semibold leading-tight text-post-white;
+  }
+
+  .timeline-body {
+    @apply text-[22px] font-medium leading-tight text-post-white;
+  }
+}
