@@ -1,22 +1,35 @@
 import type { LinkedInPost } from '../types/post';
 
 const post12 = {
-  title: 'WHERE BUSINESS\nLOGIC SHOULD\nLIVE',
-  highlightWord: 'LIVE',
-  subtitle: 'Not in the screen. Not in the adapter. Not in hope.',
-  layout: 'architecture',
-  quote: 'Business logic needs a stable address so the team can find it later.',
+  title: 'ANDROID\nVS\nFLUTTER',
+  highlightWord: 'VS',
+  subtitle: 'What each ecosystem does better from a mobile engineer’s perspective.',
+  layout: 'comparison',
+  quote:
+    "The goal isn't choosing sides. It's learning from both ecosystems.",
   postNumber: { current: 12, total: 24 },
   layoutData: {
     left: {
-      title: 'Scattered',
-      items: ['Activity', 'Adapter', 'Composable', 'Network callback', 'Database mapper'],
+      title: 'Android Strengths',
+      body: [
+        'Deep Platform Integration',
+        'Mature Ecosystem',
+        'Kotlin',
+        'Native APIs',
+        'Platform Guidance',
+      ],
     },
-    center: 'When logic has no home, every change starts with a search.',
     right: {
-      title: 'Owned',
-      items: ['UI Event', 'ViewModel', 'Use Case', 'Repository', 'Result State'],
+      title: 'Flutter Strengths',
+      body: [
+        'Cross-Platform',
+        'Fast Iteration',
+        'UI Portability',
+        'Consistent Rendering',
+        'Single Codebase',
+      ],
     },
+    centerLabel: 'TRADE-OFFS',
   },
 } satisfies LinkedInPost;
 

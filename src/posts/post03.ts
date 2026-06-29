@@ -1,22 +1,20 @@
 import type { LinkedInPost } from '../types/post';
 
 const post03 = {
-  title: 'OLD ANDROID\nVS MODERN\nANDROID',
-  highlightWord: 'MODERN',
-  subtitle: 'The platform did not just add APIs. It changed the mental model.',
-  layout: 'comparison',
-  quote: 'Modern Android rewards clear state, clear ownership, and clear boundaries.',
+  title: 'WHY\nKOTLIN\nIMPRESSED ME',
+  highlightWord: 'KOTLIN',
+  subtitle: 'The language that changed how I write Android apps.',
+  layout: 'reflection',
+  quote:
+    'The best language features remove problems before they become bugs.',
   postNumber: { current: 3, total: 24 },
   layoutData: {
-    left: {
-      title: 'Old habits',
-      body: ['Activity does too much', 'Mutable UI state everywhere', 'Hard-to-test flows'],
-    },
-    right: {
-      title: 'Modern approach',
-      body: ['State is explicit', 'UI observes models', 'Business logic has a home'],
-    },
-    centerLabel: 'VS',
+    statement: 'Kotlin felt modern from day one.',
+    points: [
+      'Null Safety',
+      'Less Boilerplate',
+      'Coroutines',
+    ],
   },
 } satisfies LinkedInPost;
 

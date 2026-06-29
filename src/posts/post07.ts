@@ -1,22 +1,33 @@
 import type { LinkedInPost } from '../types/post';
 
 const post07 = {
-  title: 'COMPOSE\nDID NOT REMOVE\nARCHITECTURE',
-  highlightWord: 'COMPOSE',
-  subtitle: 'It removed excuses for hiding state.',
+  title: 'DATA\nCLASSES\nSIMPLIFIED',
+  highlightWord: 'DATA',
+  subtitle: 'Less boilerplate. Better readability.',
   layout: 'comparison',
-  quote: 'Declarative UI is powerful because it makes messy state harder to ignore.',
+  quote:
+    'Cleaner code lets you focus on business logic.',
   postNumber: { current: 7, total: 24 },
   layoutData: {
     left: {
-      title: 'Mistake',
-      body: ['Put decisions in composables', 'Mix effects with rendering', 'Let UI own workflow'],
+      title: 'Java',
+      body: [
+        'Constructor',
+        'Getter',
+        'Setter',
+        'equals()',
+        'hashCode()',
+      ],
     },
     right: {
-      title: 'Better',
-      body: ['Render from state', 'Send clear events', 'Keep workflow outside UI'],
+      title: 'Kotlin',
+      body: [
+        'data class',
+        'Generated Methods',
+        'Readable',
+      ],
     },
-    centerLabel: 'NOT',
+    centerLabel: 'LESS CODE',
   },
 } satisfies LinkedInPost;
 

@@ -1,14 +1,20 @@
 import type { LinkedInPost } from '../types/post';
 
 const post06 = {
-  title: 'THE SIMPLEST\nANDROID\nBOUNDARY',
-  highlightWord: 'BOUNDARY',
-  subtitle: 'A boundary is where one kind of decision stops.',
-  layout: 'architecture',
-  quote: 'Architecture starts when a class can say: this is not my responsibility.',
+  title: 'NULL\nSAFETY\nMATTERS',
+  highlightWord: 'NULL',
+  subtitle: 'One Kotlin feature that immediately won me over.',
+  layout: 'code',
+  quote:
+    'The best bugs are the ones that never reach production.',
   postNumber: { current: 6, total: 24 },
   layoutData: {
-    nodes: ['Screen', 'ViewModel', 'Use Case', 'Repository', 'Data Source'],
+    language: 'kotlin',
+    filename: 'NullSafety.kt',
+    code: `val name: String? = null
+
+println(name?.length)`,
+    caption: 'The compiler encourages safer code.',
   },
 } satisfies LinkedInPost;
 

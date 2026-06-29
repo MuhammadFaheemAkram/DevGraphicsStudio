@@ -1,30 +1,35 @@
 import type { LinkedInPost } from '../types/post';
 
 const post02 = {
-  title: 'THE ANDROID\nTIMELINE THAT\nCHANGED ME',
-  highlightWord: 'TIMELINE',
-  subtitle: 'Eight years in mobile makes the platform feel different.',
-  layout: 'timeline',
-  quote: 'Experience becomes valuable when you can explain what changed and why.',
+  title: 'ANDROID\n2018 VS\n2026',
+  highlightWord: '2026',
+  subtitle: 'The platform evolved far beyond new APIs.',
+  layout: 'comparison',
+  quote:
+    'The biggest change was not the tools. It was the mindset.',
   postNumber: { current: 2, total: 24 },
   layoutData: {
-    events: [
-      {
-        time: '2018',
-        title: 'Shipping screens',
-        body: 'Learning the platform through real product pressure.',
-      },
-      {
-        time: '2022',
-        title: 'Leading delivery',
-        body: 'Moving from implementation details to system decisions.',
-      },
-      {
-        time: '2026',
-        title: 'Returning deeper',
-        body: 'Relearning Android with architecture as the lens.',
-      },
-    ],
+    left: {
+      title: 'Android 2018',
+      body: [
+        'Java',
+        'XML',
+        'Activities',
+        'Fragments',
+        'AsyncTask',
+      ],
+    },
+    right: {
+      title: 'Android 2026',
+      body: [
+        'Kotlin',
+        'Compose',
+        'Coroutines',
+        'StateFlow',
+        'Modern Architecture',
+      ],
+    },
+    centerLabel: 'EVOLUTION',
   },
 } satisfies LinkedInPost;
 

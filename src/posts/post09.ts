@@ -1,20 +1,19 @@
 import type { LinkedInPost } from '../types/post';
 
 const post09 = {
-  title: 'WHAT HAPPENS\nAFTER A USER\nTAPS',
-  highlightWord: 'TAPS',
-  subtitle: 'The tap is small. The path it triggers is the system.',
+  title: 'WHY\nCOROUTINES\nCLICKED',
+  highlightWord: 'COROUTINES',
+  subtitle: 'Asynchronous programming finally felt natural.',
   layout: 'flow',
-  quote: 'A button click should not become a hidden architecture diagram.',
+  quote:
+    'The best abstractions reduce complexity, not capability.',
   postNumber: { current: 9, total: 24 },
   layoutData: {
     steps: [
-      { label: 'Tap' },
-      { label: 'Intent' },
-      { label: 'ViewModel' },
-      { label: 'Repository' },
-      { label: 'New State' },
-      { label: 'UI' },
+      { label: 'Fetch User' },
+      { label: 'Load Data' },
+      { label: 'Update UI' },
+      { label: 'Done' },
     ],
   },
 } satisfies LinkedInPost;

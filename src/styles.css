@@ -103,8 +103,8 @@
   }
 
   .post-title {
-    text-wrap: balance;
-    @apply max-w-[950px] font-sans text-display uppercase tracking-normal text-post-white;
+    white-space: normal;
+    @apply w-full font-sans text-display uppercase tracking-normal text-post-white;
   }
 
   .post-subtitle {
@@ -172,19 +172,19 @@
   }
 
   .footer-dash {
-    @apply text-footer font-semibold text-post-gray;
+    @apply text-[22px] font-semibold text-post-gray;
   }
 
   .footer-name {
-    @apply text-footer font-bold text-post-white;
+    @apply text-[22px] font-bold text-post-white;
   }
 
   .footer-role {
-    @apply mt-1 text-[14px] font-bold uppercase leading-tight tracking-[0.16em] text-post-gray;
+    @apply mt-1 text-[18px] font-bold uppercase leading-tight tracking-[0.16em] text-post-gray;
   }
 
   .footer-link {
-    @apply mt-1 text-[18px] font-medium lowercase leading-tight tracking-normal text-post-accent;
+    @apply mt-1 text-[20px] font-medium lowercase leading-tight tracking-normal text-post-accent;
   }
 
   .footer-watermark {
