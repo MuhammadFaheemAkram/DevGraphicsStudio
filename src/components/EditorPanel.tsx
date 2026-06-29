@@ -1,10 +1,17 @@
 import { ArrowDownTrayIcon, PhotoIcon } from '@heroicons/react/24/outline';
 import type {
   ArchitectureLayoutData,
+  BeforeAfterLayoutData,
+  ChecklistLayoutData,
   ComparisonLayoutData,
+  DecisionMatrixLayoutData,
+  DecisionOption,
   FlowLayoutData,
   LinkedInPost,
+  MetricsLayoutData,
+  PyramidLayoutData,
   PostLayout,
+  QuoteHeroLayoutData,
   ReflectionLayoutData,
   SupportedLanguage,
   TimelineLayoutData,
@@ -17,6 +24,12 @@ const layouts: PostLayout[] = [
   'code',
   'timeline',
   'reflection',
+  'beforeAfter',
+  'decisionMatrix',
+  'pyramid',
+  'checklist',
+  'metrics',
+  'quoteHero',
 ];
 
 const languages: SupportedLanguage[] = ['kotlin', 'java', 'dart', 'swift'];
@@ -39,6 +52,13 @@ function textToLines(value: string) {
   return value
     .split('\n')
     .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+function splitListCell(value: string) {
+  return value
+    .split(',')
+    .map((item) => item.trim())
     .filter(Boolean);
 }
 
@@ -92,6 +112,81 @@ function createDefaultLayoutData(layout: PostLayout): LinkedInPost['layoutData']
     };
   }
 
+  if (layout === 'beforeAfter') {
+    return {
+      beforeTitle: 'Before',
+      beforeItems: ['Find View', 'Update View', 'Refresh Layout'],
+      afterTitle: 'After',
+      afterItems: ['Describe State', 'Render UI', 'Let Compose Update'],
+      transitionLabel: 'Mindset Shift',
+    };
+  }
+
+  if (layout === 'decisionMatrix') {
+    return {
+      question: 'Should loading logic live in UI, ViewModel, or Repository?',
+      options: [
+        {
+          title: 'UI',
+          pros: ['Easy to start'],
+          cons: ['Hard to test', 'Couples UI and logic'],
+        },
+        {
+          title: 'ViewModel',
+          pros: ['Owns screen state', 'Testable'],
+          cons: ['Can become too large'],
+        },
+        {
+          title: 'Repository',
+          pros: ['Owns data access'],
+          cons: ['Should not know UI state'],
+        },
+      ],
+      decision: 'Use ViewModel for screen state. Use Repository for data access.',
+    };
+  }
+
+  if (layout === 'pyramid') {
+    return {
+      levels: [
+        { title: 'Fundamentals', description: 'Language, platform, lifecycle' },
+        { title: 'Architecture', description: 'Boundaries and trade-offs' },
+        { title: 'Judgment', description: 'Choosing what scales' },
+      ],
+    };
+  }
+
+  if (layout === 'checklist') {
+    return {
+      heading: 'Before I call a ViewModel clean:',
+      items: [
+        'It exposes UI state',
+        'It handles user events',
+        'It does not know UI widgets',
+        'It delegates data work',
+        'It is easy to test',
+      ],
+    };
+  }
+
+  if (layout === 'metrics') {
+    return {
+      metrics: [
+        { label: 'Testing', before: 'Difficult', after: 'Focused' },
+        { label: 'UI Changes', before: 'Risky', after: 'Isolated' },
+        { label: 'Data Logic', before: 'Scattered', after: 'Centralized' },
+      ],
+    };
+  }
+
+  if (layout === 'quoteHero') {
+    return {
+      heroStatement: 'Being a beginner again is not a weakness.',
+      supportText: 'It is a skill senior engineers need to keep practicing.',
+      points: ['Curiosity', 'Humility', 'Consistency'],
+    };
+  }
+
   return {
     statement: 'The code is only clean when the next change is easier.',
     points: ['Own the state', 'Name the boundary', 'Protect the UI'],
@@ -111,6 +206,57 @@ function parseTimeline(value: string): TimelineLayoutData['events'] {
 
 function formatTimeline(events: TimelineLayoutData['events']) {
   return events.map((event) => `${event.time} | ${event.title} | ${event.body}`).join('\n');
+}
+
+function parseDecisionOptions(value: string): DecisionOption[] {
+  return value
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [title = '', pros = '', cons = ''] = line.split('|').map((part) => part.trim());
+      return {
+        title,
+        pros: splitListCell(pros),
+        cons: splitListCell(cons),
+      };
+    });
+}
+
+function formatDecisionOptions(options: DecisionOption[]) {
+  return options
+    .map((option) => `${option.title} | ${option.pros.join(', ')} | ${(option.cons ?? []).join(', ')}`)
+    .join('\n');
+}
+
+function parsePyramidLevels(value: string): PyramidLayoutData['levels'] {
+  return value
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [title = '', description = ''] = line.split('|').map((part) => part.trim());
+      return { title, description };
+    });
+}
+
+function formatPyramidLevels(levels: PyramidLayoutData['levels']) {
+  return levels.map((level) => `${level.title} | ${level.description ?? ''}`).join('\n');
+}
+
+function parseMetrics(value: string): MetricsLayoutData['metrics'] {
+  return value
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [label = '', before = '', after = ''] = line.split('|').map((part) => part.trim());
+      return { label, before, after };
+    });
+}
+
+function formatMetrics(metrics: MetricsLayoutData['metrics']) {
+  return metrics.map((metric) => `${metric.label} | ${metric.before} | ${metric.after}`).join('\n');
 }
 
 function ArchitectureFields({
@@ -353,6 +499,176 @@ function LayoutDataFields({
           onChange={(event) => onChange({ events: parseTimeline(event.target.value) })}
         />
       </label>
+    );
+  }
+
+  if (post.layout === 'beforeAfter') {
+    const data: BeforeAfterLayoutData = post.layoutData;
+
+    return (
+      <>
+        <label>
+          <span className="editor-label">Before title</span>
+          <input
+            className="editor-input"
+            value={data.beforeTitle}
+            onChange={(event) => onChange({ ...data, beforeTitle: event.target.value })}
+          />
+        </label>
+        <label>
+          <span className="editor-label">Before items</span>
+          <textarea
+            className="editor-input editor-textarea"
+            value={linesToText(data.beforeItems)}
+            onChange={(event) => onChange({ ...data, beforeItems: textToLines(event.target.value) })}
+          />
+        </label>
+        <label>
+          <span className="editor-label">Transition label</span>
+          <input
+            className="editor-input"
+            value={data.transitionLabel ?? ''}
+            onChange={(event) => onChange({ ...data, transitionLabel: event.target.value })}
+          />
+        </label>
+        <label>
+          <span className="editor-label">After title</span>
+          <input
+            className="editor-input"
+            value={data.afterTitle}
+            onChange={(event) => onChange({ ...data, afterTitle: event.target.value })}
+          />
+        </label>
+        <label>
+          <span className="editor-label">After items</span>
+          <textarea
+            className="editor-input editor-textarea"
+            value={linesToText(data.afterItems)}
+            onChange={(event) => onChange({ ...data, afterItems: textToLines(event.target.value) })}
+          />
+        </label>
+      </>
+    );
+  }
+
+  if (post.layout === 'decisionMatrix') {
+    const data: DecisionMatrixLayoutData = post.layoutData;
+
+    return (
+      <>
+        <label>
+          <span className="editor-label">Question</span>
+          <textarea
+            className="editor-input editor-textarea"
+            value={data.question}
+            onChange={(event) => onChange({ ...data, question: event.target.value })}
+          />
+        </label>
+        <label>
+          <span className="editor-label">Options</span>
+          <textarea
+            className="editor-input min-h-52 resize-y"
+            value={formatDecisionOptions(data.options)}
+            onChange={(event) => onChange({ ...data, options: parseDecisionOptions(event.target.value) })}
+          />
+        </label>
+        <label>
+          <span className="editor-label">Decision</span>
+          <textarea
+            className="editor-input editor-textarea"
+            value={data.decision}
+            onChange={(event) => onChange({ ...data, decision: event.target.value })}
+          />
+        </label>
+      </>
+    );
+  }
+
+  if (post.layout === 'pyramid') {
+    const data: PyramidLayoutData = post.layoutData;
+
+    return (
+      <label>
+        <span className="editor-label">Levels</span>
+        <textarea
+          className="editor-input min-h-52 resize-y"
+          value={formatPyramidLevels(data.levels)}
+          onChange={(event) => onChange({ levels: parsePyramidLevels(event.target.value) })}
+        />
+      </label>
+    );
+  }
+
+  if (post.layout === 'checklist') {
+    const data: ChecklistLayoutData = post.layoutData;
+
+    return (
+      <>
+        <label>
+          <span className="editor-label">Heading</span>
+          <input
+            className="editor-input"
+            value={data.heading ?? ''}
+            onChange={(event) => onChange({ ...data, heading: event.target.value })}
+          />
+        </label>
+        <label>
+          <span className="editor-label">Items</span>
+          <textarea
+            className="editor-input min-h-52 resize-y"
+            value={linesToText(data.items)}
+            onChange={(event) => onChange({ ...data, items: textToLines(event.target.value) })}
+          />
+        </label>
+      </>
+    );
+  }
+
+  if (post.layout === 'metrics') {
+    const data: MetricsLayoutData = post.layoutData;
+
+    return (
+      <label>
+        <span className="editor-label">Metrics</span>
+        <textarea
+          className="editor-input min-h-52 resize-y"
+          value={formatMetrics(data.metrics)}
+          onChange={(event) => onChange({ metrics: parseMetrics(event.target.value) })}
+        />
+      </label>
+    );
+  }
+
+  if (post.layout === 'quoteHero') {
+    const data: QuoteHeroLayoutData = post.layoutData;
+
+    return (
+      <>
+        <label>
+          <span className="editor-label">Hero statement</span>
+          <textarea
+            className="editor-input editor-textarea"
+            value={data.heroStatement}
+            onChange={(event) => onChange({ ...data, heroStatement: event.target.value })}
+          />
+        </label>
+        <label>
+          <span className="editor-label">Support text</span>
+          <textarea
+            className="editor-input editor-textarea"
+            value={data.supportText ?? ''}
+            onChange={(event) => onChange({ ...data, supportText: event.target.value })}
+          />
+        </label>
+        <label>
+          <span className="editor-label">Points</span>
+          <textarea
+            className="editor-input editor-textarea"
+            value={linesToText(data.points ?? [])}
+            onChange={(event) => onChange({ ...data, points: textToLines(event.target.value) })}
+          />
+        </label>
+      </>
     );
   }
 

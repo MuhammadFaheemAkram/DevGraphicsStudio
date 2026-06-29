@@ -4,7 +4,13 @@ export type PostLayout =
   | 'flow'
   | 'code'
   | 'timeline'
-  | 'reflection';
+  | 'reflection'
+  | 'beforeAfter'
+  | 'decisionMatrix'
+  | 'pyramid'
+  | 'checklist'
+  | 'metrics'
+  | 'quoteHero';
 
 export type SupportedLanguage = 'kotlin' | 'java' | 'dart' | 'swift';
 
@@ -67,6 +73,56 @@ export interface ReflectionLayoutData {
   points: string[];
 }
 
+export interface BeforeAfterLayoutData {
+  beforeTitle: string;
+  beforeItems: string[];
+  afterTitle: string;
+  afterItems: string[];
+  transitionLabel?: string;
+}
+
+export interface DecisionOption {
+  title: string;
+  pros: string[];
+  cons?: string[];
+}
+
+export interface DecisionMatrixLayoutData {
+  question: string;
+  options: DecisionOption[];
+  decision: string;
+}
+
+export interface PyramidLevel {
+  title: string;
+  description?: string;
+}
+
+export interface PyramidLayoutData {
+  levels: PyramidLevel[];
+}
+
+export interface ChecklistLayoutData {
+  heading?: string;
+  items: string[];
+}
+
+export interface MetricItem {
+  label: string;
+  before: string;
+  after: string;
+}
+
+export interface MetricsLayoutData {
+  metrics: MetricItem[];
+}
+
+export interface QuoteHeroLayoutData {
+  heroStatement: string;
+  supportText?: string;
+  points?: string[];
+}
+
 interface BasePost<L extends PostLayout, D> {
   title: string;
   highlightWord?: string;
@@ -83,6 +139,12 @@ export type FlowPost = BasePost<'flow', FlowLayoutData>;
 export type CodePost = BasePost<'code', CodeLayoutData>;
 export type TimelinePost = BasePost<'timeline', TimelineLayoutData>;
 export type ReflectionPost = BasePost<'reflection', ReflectionLayoutData>;
+export type BeforeAfterPost = BasePost<'beforeAfter', BeforeAfterLayoutData>;
+export type DecisionMatrixPost = BasePost<'decisionMatrix', DecisionMatrixLayoutData>;
+export type PyramidPost = BasePost<'pyramid', PyramidLayoutData>;
+export type ChecklistPost = BasePost<'checklist', ChecklistLayoutData>;
+export type MetricsPost = BasePost<'metrics', MetricsLayoutData>;
+export type QuoteHeroPost = BasePost<'quoteHero', QuoteHeroLayoutData>;
 
 export type LinkedInPost =
   | ComparisonPost
@@ -90,4 +152,10 @@ export type LinkedInPost =
   | FlowPost
   | CodePost
   | TimelinePost
-  | ReflectionPost;
+  | ReflectionPost
+  | BeforeAfterPost
+  | DecisionMatrixPost
+  | PyramidPost
+  | ChecklistPost
+  | MetricsPost
+  | QuoteHeroPost;

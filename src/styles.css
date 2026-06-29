@@ -83,7 +83,7 @@
   }
 
   .post-canvas {
-    @apply flex min-h-[900px] w-[1080px] shrink-0 flex-col overflow-visible bg-post-canvas p-12 text-post-white shadow-post;
+    @apply flex w-[1080px] shrink-0 flex-col overflow-visible bg-post-canvas p-12 text-post-white shadow-post;
   }
 
   .post-header {
@@ -214,6 +214,186 @@
 
   .center-statement {
     @apply rounded-card border border-post-border bg-post-quote p-6 text-center text-body text-post-white;
+  }
+
+  .before-after-layout {
+    @apply grid w-full grid-cols-[1fr_auto_1fr] items-stretch gap-6;
+  }
+
+  .transform-card {
+    @apply rounded-card border border-post-border bg-post-card p-7;
+  }
+
+  .transform-card-after {
+    @apply border-post-accent;
+  }
+
+  .transform-card-title {
+    @apply mb-6 text-cardTitle font-semibold uppercase leading-tight tracking-normal text-post-white;
+  }
+
+  .transform-list {
+    @apply space-y-4 text-body font-medium leading-tight text-post-white;
+  }
+
+  .transform-list-item {
+    @apply flex items-start gap-4;
+  }
+
+  .transform-dot {
+    @apply mt-3 h-2.5 w-2.5 shrink-0 rounded-full bg-post-accent;
+  }
+
+  .transform-transition {
+    @apply flex min-w-32 flex-col items-center justify-center gap-3 font-mono text-badge font-bold uppercase leading-tight tracking-normal text-post-accent;
+  }
+
+  .decision-layout {
+    @apply w-full space-y-5;
+  }
+
+  .decision-question {
+    @apply rounded-card border border-post-accent bg-post-quote px-8 py-6 text-center text-body font-bold leading-tight text-post-white;
+  }
+
+  .decision-options {
+    @apply grid w-full grid-cols-3 gap-4;
+  }
+
+  .decision-option-card {
+    @apply rounded-card border border-post-border bg-post-card p-5;
+  }
+
+  .decision-option-title {
+    @apply mb-4 text-[28px] font-semibold uppercase leading-tight tracking-normal text-post-white;
+  }
+
+  .decision-list-group {
+    @apply mt-4 first:mt-0;
+  }
+
+  .decision-list-label {
+    @apply mb-2 font-mono text-[17px] font-bold uppercase leading-tight tracking-normal text-post-accent;
+  }
+
+  .decision-list {
+    @apply space-y-2 text-[20px] font-medium leading-tight text-post-white;
+  }
+
+  .decision-list-item {
+    @apply flex items-start gap-2.5;
+  }
+
+  .decision-icon {
+    @apply mt-0.5 h-5 w-5 shrink-0 text-post-accent;
+  }
+
+  .decision-dash {
+    @apply mt-3 h-0.5 w-5 shrink-0 rounded-full bg-post-accent;
+  }
+
+  .decision-final {
+    @apply rounded-card border border-post-accent bg-post-quote px-8 py-6 text-center text-body font-bold leading-tight text-post-white;
+  }
+
+  .decision-final-label {
+    @apply mb-2 block font-mono text-badge uppercase tracking-normal text-post-accent;
+  }
+
+  .pyramid-layout {
+    @apply flex w-full flex-col items-center justify-center gap-4;
+  }
+
+  .pyramid-level {
+    @apply rounded-card border border-post-border bg-post-card px-8 py-5 text-center;
+  }
+
+  .pyramid-level-top {
+    @apply border-post-accent bg-post-quote;
+  }
+
+  .pyramid-title {
+    @apply text-[30px] font-bold uppercase leading-tight tracking-normal text-post-white;
+  }
+
+  .pyramid-description {
+    @apply mt-2 text-[21px] font-medium leading-tight text-post-white;
+  }
+
+  .checklist-layout {
+    @apply w-full max-w-[840px] space-y-5;
+  }
+
+  .checklist-heading {
+    @apply rounded-card border border-post-accent bg-post-quote px-8 py-5 text-center text-body font-bold leading-tight text-post-white;
+  }
+
+  .checklist-items {
+    @apply space-y-4;
+  }
+
+  .checklist-row {
+    @apply flex items-center gap-5 rounded-card border border-post-border bg-post-card px-7 py-5 text-[28px] font-semibold leading-tight text-post-white;
+  }
+
+  .checklist-icon-wrap {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-post-accent text-post-accent;
+  }
+
+  .metrics-layout {
+    @apply w-full space-y-5;
+  }
+
+  .metric-row {
+    @apply grid grid-cols-[1fr_1.2fr_auto_1.2fr] items-center gap-5 rounded-card border border-post-border bg-post-card p-6;
+  }
+
+  .metric-label {
+    @apply text-[28px] font-bold uppercase leading-tight tracking-normal text-post-white;
+  }
+
+  .metric-value {
+    @apply rounded-2xl border px-5 py-4;
+  }
+
+  .metric-value-before {
+    @apply border-post-border bg-post-quote;
+  }
+
+  .metric-value-after {
+    @apply border-post-accent bg-post-quote;
+  }
+
+  .metric-value span {
+    @apply mb-2 block font-mono text-[16px] font-bold uppercase leading-none tracking-normal text-post-accent;
+  }
+
+  .metric-value strong {
+    @apply block text-[26px] font-bold leading-tight text-post-white;
+  }
+
+  .metric-arrow {
+    @apply h-8 w-8 text-post-accent;
+  }
+
+  .quote-hero-layout {
+    @apply w-full space-y-8 rounded-card border border-post-border bg-post-quote px-12 py-12 text-center;
+  }
+
+  .quote-hero-statement {
+    @apply mx-auto max-w-[820px] text-[44px] font-extrabold leading-tight text-post-white;
+  }
+
+  .quote-hero-support {
+    @apply mx-auto max-w-[760px] text-[26px] font-medium leading-snug text-post-white;
+  }
+
+  .quote-hero-points {
+    @apply flex flex-wrap justify-center gap-4;
+  }
+
+  .quote-hero-point {
+    @apply rounded-full border border-post-accent px-6 py-3 font-mono text-badge font-bold uppercase tracking-normal text-post-white;
   }
 
   .code-shell {
