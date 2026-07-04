@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post02 = {
   title: 'ANDROID\n2018 VS\n2026',
@@ -31,6 +31,6 @@ const post02 = {
     },
     centerLabel: 'EVOLUTION',
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post02;

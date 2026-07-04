@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post06 = {
   title: 'NULL\nSAFETY\nMATTERS',
@@ -16,6 +16,6 @@ const post06 = {
 println(name?.length)`,
     caption: 'The compiler encourages safer code.',
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post06;

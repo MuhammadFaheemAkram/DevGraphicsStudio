@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post29 = {
   title: 'WHAT CLEAN\nARCHITECTURE\nIMPROVED',
@@ -6,7 +6,7 @@ const post29 = {
   subtitle: 'Not more layers. Better change management.',
   layout: 'metrics',
   quote: 'Architecture pays off when requirements change.',
-  postNumber: { current: 29, total: 30 },
+  postNumber: { current: 29, total: 36 },
   layoutData: {
     metrics: [
       { label: 'Testing', before: 'Difficult', after: 'Focused' },
@@ -14,6 +14,6 @@ const post29 = {
       { label: 'Data Logic', before: 'Scattered', after: 'Centralized' },
     ],
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post29;

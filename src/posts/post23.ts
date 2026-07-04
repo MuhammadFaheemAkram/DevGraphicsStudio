@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post23 = {
   title: 'THE BUG FIX\nPATH I WANT\nEVERY TIME',
@@ -16,6 +16,6 @@ const post23 = {
       { label: 'Fix Once' },
     ],
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post23;

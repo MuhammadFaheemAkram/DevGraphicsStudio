@@ -1,23 +1,32 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post14 = {
-  title: 'STATE HOLDER\nVS GOD\nVIEWMODEL',
-  highlightWord: 'STATE',
-  subtitle: 'A ViewModel can be a boundary or a dumping ground.',
-  layout: 'comparison',
-  quote: 'A class with a good name can still have too many reasons to change.',
+  title: 'THE BIGGEST\nMISTAKE I MADE\nWITH COMPOSE',
+  highlightWord: 'COMPOSE',
+  subtitle: 'I kept thinking in XML instead of embracing a declarative mindset.',
+  layout: 'beforeAfter',
+  quote:
+    'Sometimes progress comes from letting go of old habits rather than learning new APIs.',
   postNumber: { current: 14, total: 24 },
   layoutData: {
-    left: {
-      title: 'God ViewModel',
-      body: ['Formats UI text', 'Builds requests', 'Knows storage', 'Controls navigation'],
-    },
-    right: {
-      title: 'State holder',
-      body: ['Exposes state', 'Handles events', 'Coordinates use cases', 'Keeps UI clean'],
-    },
-    centerLabel: 'VS',
+    beforeTitle: 'Thinking in XML',
+    beforeItems: [
+      'Find Views',
+      'Update Views',
+      'Refresh Layout',
+      'Manual UI Changes',
+      'Fight the Framework',
+    ],
+    afterTitle: 'Thinking in Compose',
+    afterItems: [
+      'Describe State',
+      'Composable Functions',
+      'Automatic Recomposition',
+      'Single Source of Truth',
+      'Let Compose Do the Work',
+    ],
+    transitionLabel: 'MINDSET SHIFT',
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post14;

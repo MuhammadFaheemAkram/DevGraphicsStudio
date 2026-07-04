@@ -7,7 +7,7 @@ import type {
   DecisionMatrixLayoutData,
   DecisionOption,
   FlowLayoutData,
-  LinkedInPost,
+  DevGraphicPost,
   MetricsLayoutData,
   PyramidLayoutData,
   PostLayout,
@@ -35,11 +35,11 @@ const layouts: PostLayout[] = [
 const languages: SupportedLanguage[] = ['kotlin', 'java', 'dart', 'swift'];
 
 interface EditorPanelProps {
-  post: LinkedInPost;
-  posts: LinkedInPost[];
+  post: DevGraphicPost;
+  posts: DevGraphicPost[];
   selectedIndex: number;
   onSelectPost: (index: number) => void;
-  onPostChange: (post: LinkedInPost) => void;
+  onPostChange: (post: DevGraphicPost) => void;
   onExport: () => void;
   exportStatus: string;
 }
@@ -66,7 +66,7 @@ function cardBodyToText(body: string | string[]) {
   return Array.isArray(body) ? linesToText(body) : body;
 }
 
-function createDefaultLayoutData(layout: PostLayout): LinkedInPost['layoutData'] {
+function createDefaultLayoutData(layout: PostLayout): DevGraphicPost['layoutData'] {
   if (layout === 'comparison') {
     return {
       left: { title: 'BEFORE', body: ['Tightly coupled', 'Hard to test', 'Slow to change'] },
@@ -356,8 +356,8 @@ function LayoutDataFields({
   post,
   onChange,
 }: {
-  post: LinkedInPost;
-  onChange: (data: LinkedInPost['layoutData']) => void;
+  post: DevGraphicPost;
+  onChange: (data: DevGraphicPost['layoutData']) => void;
 }) {
   if (post.layout === 'comparison') {
     const data: ComparisonLayoutData = post.layoutData;
@@ -705,8 +705,8 @@ export function EditorPanel({
   onExport,
   exportStatus,
 }: EditorPanelProps) {
-  const updatePost = (patch: Partial<LinkedInPost>) => {
-    onPostChange({ ...post, ...patch } as LinkedInPost);
+  const updatePost = (patch: Partial<DevGraphicPost>) => {
+    onPostChange({ ...post, ...patch } as DevGraphicPost);
   };
 
   const updateLayout = (layout: PostLayout) => {
@@ -714,21 +714,33 @@ export function EditorPanel({
       ...post,
       layout,
       layoutData: createDefaultLayoutData(layout),
-    } as LinkedInPost);
+    } as DevGraphicPost);
   };
 
-  const updateLayoutData = (layoutData: LinkedInPost['layoutData']) => {
-    onPostChange({ ...post, layoutData } as LinkedInPost);
+  const updateLayoutData = (layoutData: DevGraphicPost['layoutData']) => {
+    onPostChange({ ...post, layoutData } as DevGraphicPost);
   };
 
   return (
-    <aside className="editor-panel">
+    <aside className="editor-panel" aria-label="Post editor">
       <div className="editor-heading">
         <div>
-          <p className="text-sm font-semibold uppercase text-post-gray">Generator</p>
-          <h2 className="mt-1 text-xl font-bold text-post-white">LinkedIn Post</h2>
+          <p className="text-sm font-semibold uppercase text-post-gray">DevGraphics Studio</p>
+          <h2 className="mt-1 text-xl font-bold text-post-white">Engineering Social Cards</h2>
         </div>
-        <PhotoIcon className="h-7 w-7 text-post-accent" />
+        <PhotoIcon className="h-7 w-7 text-post-accent" aria-hidden="true" />
+      </div>
+
+      <div className="editor-intro">
+        <p>
+          Design high-contrast developer graphics from reusable layouts, edit content locally,
+          and export clean PNGs.
+        </p>
+        <div className="editor-intro-meta" aria-label="Project capabilities">
+          <span>12 layouts</span>
+          <span>1080px wide</span>
+          <span>PNG export</span>
+        </div>
       </div>
 
       <div className="editor-section">
@@ -747,8 +759,13 @@ export function EditorPanel({
             ))}
           </select>
         </label>
-        <button className="primary-button w-full" type="button" onClick={onExport}>
-          <ArrowDownTrayIcon className="h-5 w-5" />
+        <button
+          className="primary-button w-full"
+          type="button"
+          onClick={onExport}
+          aria-label={`Export post ${post.postNumber.current} as PNG`}
+        >
+          <ArrowDownTrayIcon className="h-5 w-5" aria-hidden="true" />
           Export PNG
         </button>
         {exportStatus ? (

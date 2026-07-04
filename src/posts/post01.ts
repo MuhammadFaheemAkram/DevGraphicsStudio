@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post01 = {
   title: 'WHY I AM\nCOMING BACK TO\nANDROID',
@@ -16,6 +16,6 @@ const post01 = {
       'Modern Architecture',
     ],
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post01;

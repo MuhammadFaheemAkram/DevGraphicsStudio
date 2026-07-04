@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post20 = {
   title: 'DATA FLOW\nIS THE MAP\nOF THE APP',
@@ -10,6 +10,6 @@ const post20 = {
   layoutData: {
     nodes: ['Remote API', 'Data Source', 'Repository', 'ViewModel', 'UI State', 'Screen'],
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post20;

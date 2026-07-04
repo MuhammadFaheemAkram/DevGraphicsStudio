@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post26 = {
   title: 'WHERE SHOULD\nTHIS LOGIC\nLIVE?',
@@ -6,7 +6,7 @@ const post26 = {
   subtitle: 'Architecture is often a placement decision.',
   layout: 'decisionMatrix',
   quote: 'Good architecture is knowing where decisions belong.',
-  postNumber: { current: 26, total: 30 },
+  postNumber: { current: 26, total: 36 },
   layoutData: {
     question: 'Should loading logic live in UI, ViewModel, or Repository?',
     options: [
@@ -28,6 +28,6 @@ const post26 = {
     ],
     decision: 'Use ViewModel for screen state. Use Repository for data access.',
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post26;

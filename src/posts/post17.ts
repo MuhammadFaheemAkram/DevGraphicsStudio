@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post17 = {
   title: 'IOS PATTERNS\nCAN SHARPEN\nANDROID THINKING',
@@ -19,6 +19,6 @@ const post17 = {
 }`,
     caption: 'State ownership is not an Android-only concern.',
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post17;

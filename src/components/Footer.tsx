@@ -8,7 +8,7 @@ export function Footer({ postNumber }: FooterProps) {
   return (
     <footer className="footer">
       <div className="footer-brand-row">
-        <div className="footer-brand-mark" />
+        <div className="footer-brand-mark" aria-hidden="true" />
         <span className="footer-brand-title">Android Comeback Journey</span>
       </div>
 
@@ -21,7 +21,7 @@ export function Footer({ postNumber }: FooterProps) {
           <p className="footer-role">Senior Mobile Developer | Tech Lead</p>
           <p className="footer-link">faheem-flutter.vercel.app</p>
         </div>
-        <div className="footer-watermark">
+        <div className="footer-watermark" aria-label={`Post ${postNumber.current} of ${postNumber.total}`}>
           {postNumber.current}/{postNumber.total}
         </div>
       </div>

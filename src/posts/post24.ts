@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post24 = {
   title: 'THE COMEBACK\nWAS REALLY\nA SYSTEM',
@@ -11,6 +11,6 @@ const post24 = {
     statement: 'The goal was not to look busy. The goal was to rebuild a stronger engineering foundation.',
     points: ['Write clearly', 'Design boundaries', 'Keep learning public'],
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post24;

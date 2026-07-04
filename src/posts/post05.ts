@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post05 = {
     title: 'FLUTTER\nVS\nCOMPOSE',
@@ -29,6 +29,6 @@ const post05 = {
         },
         centerLabel: 'COMPARE',
     },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post05;

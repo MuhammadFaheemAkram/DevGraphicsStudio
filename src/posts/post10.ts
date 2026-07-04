@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post10 = {
   title: 'THINKING IN\nSTATEFLOW',
@@ -16,6 +16,6 @@ const post10 = {
       'UI',
     ],
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post10;

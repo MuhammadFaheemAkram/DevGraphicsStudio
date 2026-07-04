@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post22 = {
   title: 'A USE CASE\nIS A NAME FOR\nINTENT',
@@ -19,6 +19,6 @@ const post22 = {
 }`,
     caption: 'Small classes can carry big meaning when the boundary is real.',
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post22;

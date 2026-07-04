@@ -1,25 +1,37 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post13 = {
-  title: 'FLUTTER MADE\nME BETTER AT\nANDROID',
-  highlightWord: 'BETTER',
-  subtitle: 'Cross-platform work sharpens the questions you bring back.',
-  layout: 'code',
-  quote: 'Learning another stack can make your original stack feel clearer.',
+  title: 'THE\nARCHITECTURE\nLESSON',
+  highlightWord: 'ARCHITECTURE',
+  subtitle: 'Good architecture is about creating boundaries, not adding layers.',
+  layout: 'architecture',
+  quote:
+    "Architecture isn't about making today's code cleaner. It's about making tomorrow's changes easier.",
   postNumber: { current: 13, total: 24 },
   layoutData: {
-    language: 'dart',
-    filename: 'counter_controller.dart',
-    code: `class CounterController extends ChangeNotifier {
-  int value = 0;
-
-  void increment() {
-    value++;
-    notifyListeners();
-  }
-}`,
-    caption: 'Different syntax, same question: who owns state?',
+    left: {
+      title: 'Without Boundaries',
+      items: [
+        'UI Logic',
+        'Business Logic',
+        'Network Calls',
+        'Database Access',
+        'Navigation',
+      ],
+    },
+    center:
+      'Each layer should have one clear responsibility.',
+    right: {
+      title: 'With Clean Architecture',
+      items: [
+        'UI',
+        'ViewModel',
+        'Repository',
+        'Data Source',
+        'Single Responsibility',
+      ],
+    },
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post13;

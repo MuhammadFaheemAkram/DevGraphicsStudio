@@ -2,10 +2,10 @@ import { useMemo, useRef, useState } from 'react';
 import { toBlob } from 'html-to-image';
 import { EditorPanel } from './components/EditorPanel';
 import { PostRenderer } from './renderer/PostRenderer';
-import type { LinkedInPost } from './types/post';
+import type { DevGraphicPost } from './types/post';
 
 interface PostModule {
-  default: LinkedInPost;
+  default: DevGraphicPost;
 }
 
 const postModules = import.meta.glob<PostModule>('./posts/post*.ts', { eager: true });
@@ -14,8 +14,8 @@ const posts = Object.values(postModules)
   .map((module) => module.default)
   .sort((a, b) => a.postNumber.current - b.postNumber.current);
 
-function clonePost(post: LinkedInPost): LinkedInPost {
-  return JSON.parse(JSON.stringify(post)) as LinkedInPost;
+function clonePost(post: DevGraphicPost): DevGraphicPost {
+  return JSON.parse(JSON.stringify(post)) as DevGraphicPost;
 }
 
 function getInitialIndex(searchParams: URLSearchParams) {
@@ -45,7 +45,7 @@ function App() {
     setExportStatus('');
   };
 
-  const handlePostChange = (post: LinkedInPost) => {
+  const handlePostChange = (post: DevGraphicPost) => {
     setDraftPost(post);
     setExportStatus('');
   };

@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post04 = {
   title: 'FROM XML\nTO\nCOMPOSE',
@@ -27,6 +27,6 @@ const post04 = {
     },
     centerLabel: 'MINDSET',
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post04;

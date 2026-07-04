@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post19 = {
   title: 'WHAT SENIOR\nANDROID WORK\nREALLY MEANS',
@@ -11,6 +11,6 @@ const post19 = {
     statement: 'The best code is not the cleverest code. It is the code the team can safely change.',
     points: ['Better questions', 'Clearer tradeoffs', 'Smaller risks'],
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post19;

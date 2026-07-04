@@ -1,7 +1,28 @@
 {
-  "name": "linkedin-post-generator",
-  "private": true,
-  "version": "0.1.0",
+  "name": "devgraphics-studio",
+  "version": "1.0.0",
+  "description": "A type-safe studio for designing and exporting engineering-focused social graphics.",
+  "author": "Faheem Akram",
+  "license": "MIT",
+  "homepage": "https://github.com/faheemakram/devgraphics-studio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faheemakram/devgraphics-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/faheemakram/devgraphics-studio/issues"
+  },
+  "keywords": [
+    "developer-tools",
+    "social-cards",
+    "engineering-graphics",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "vite",
+    "png-export",
+    "design-system"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",

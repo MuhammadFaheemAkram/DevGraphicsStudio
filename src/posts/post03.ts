@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post03 = {
   title: 'WHY\nKOTLIN\nIMPRESSED ME',
@@ -16,6 +16,6 @@ const post03 = {
       'Coroutines',
     ],
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post03;

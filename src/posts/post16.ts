@@ -1,21 +1,29 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post16 = {
-  title: 'THE CLEAN\nEVENT TO STATE\nPIPELINE',
-  highlightWord: 'STATE',
-  subtitle: 'Every screen becomes easier when the loop has one direction.',
-  layout: 'flow',
-  quote: 'Predictable UI starts with predictable state movement.',
+  title: 'AI NEEDS\nSTRONG\nFUNDAMENTALS',
+  highlightWord: 'AI',
+  subtitle: 'The better your foundation, the more valuable AI becomes.',
+  layout: 'pyramid',
+  quote:
+    'AI can accelerate implementation. Fundamentals drive engineering decisions.',
   postNumber: { current: 16, total: 24 },
   layoutData: {
-    steps: [
-      { label: 'User Event' },
-      { label: 'Validate' },
-      { label: 'Load Data' },
-      { label: 'Reduce State' },
-      { label: 'Render UI' },
+    levels: [
+      {
+        title: 'Fundamentals',
+        description: 'Kotlin • Android Lifecycle • Compose • Architecture',
+      },
+      {
+        title: 'Engineering',
+        description: 'State Management • Trade-offs • System Design',
+      },
+      {
+        title: 'AI Acceleration',
+        description: 'Generate • Refactor • Explore • Ship Faster',
+      },
     ],
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post16;

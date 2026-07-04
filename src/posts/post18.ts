@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post18 = {
   title: 'THE CAREER\nVERSION OF\nREFACTORING',
@@ -26,6 +26,6 @@ const post18 = {
       },
     ],
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post18;

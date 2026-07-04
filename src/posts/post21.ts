@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post21 = {
   title: 'TESTABLE CODE\nVS HOPEFUL\nCODE',
@@ -18,6 +18,6 @@ const post21 = {
     },
     centerLabel: 'VS',
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post21;

@@ -146,7 +146,7 @@ export type ChecklistPost = BasePost<'checklist', ChecklistLayoutData>;
 export type MetricsPost = BasePost<'metrics', MetricsLayoutData>;
 export type QuoteHeroPost = BasePost<'quoteHero', QuoteHeroLayoutData>;
 
-export type LinkedInPost =
+export type DevGraphicPost =
   | ComparisonPost
   | ArchitecturePost
   | FlowPost
@@ -159,3 +159,5 @@ export type LinkedInPost =
   | ChecklistPost
   | MetricsPost
   | QuoteHeroPost;
+
+export type LinkedInPost = DevGraphicPost;

@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post11 = {
   title: 'THE MOMENT\nJETPACK COMPOSE\nFINALLY CLICKED',
@@ -30,6 +30,6 @@ const post11 = {
     },
     centerLabel: 'MINDSET SHIFT',
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post11;

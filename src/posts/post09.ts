@@ -1,4 +1,4 @@
-import type { LinkedInPost } from '../types/post';
+import type { DevGraphicPost } from '../types/post';
 
 const post09 = {
   title: 'WHY\nCOROUTINES\nCLICKED',
@@ -16,6 +16,6 @@ const post09 = {
       { label: 'Done' },
     ],
   },
-} satisfies LinkedInPost;
+} satisfies DevGraphicPost;
 
 export default post09;
