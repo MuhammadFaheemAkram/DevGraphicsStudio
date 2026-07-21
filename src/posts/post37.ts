@@ -19,9 +19,6 @@ const post37 = {
       'Single source of truth for screen state',
       'Offline-first storage with clear boundaries',
     ],
-    githubUrl: 'https://github.com/',
-    demoUrl: 'https://faheem-flutter.vercel.app',
-    stats: { stars: 0, commits: 42, version: '1.0.0' },
   },
 } satisfies DevGraphicPost;
 

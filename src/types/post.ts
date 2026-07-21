@@ -127,20 +127,11 @@ export interface QuoteHeroLayoutData {
   points?: string[];
 }
 
-export interface ProjectStats {
-  stars?: number;
-  commits?: number;
-  version?: string;
-}
 
 export interface ProjectHeroLayoutData {
   description: string;
   techStack: string[];
   features: string[];
-  githubUrl?: string;
-  demoUrl?: string;
-  stats?: ProjectStats;
-  image?: string;
 }
 
 export interface TechStackCategory {

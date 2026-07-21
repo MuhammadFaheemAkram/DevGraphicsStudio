@@ -508,9 +508,6 @@
     @apply w-full space-y-5;
   }
 
-  .project-hero-main {
-    @apply grid grid-cols-[1.15fr_0.85fr] gap-6;
-  }
 
   .project-hero-copy {
     @apply flex flex-col justify-center rounded-card border border-post-border bg-post-card p-8;
