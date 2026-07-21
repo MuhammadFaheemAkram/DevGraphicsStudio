@@ -1,15 +1,21 @@
 import type { DevGraphicPost } from '../types/post';
 
 const post24 = {
-  title: 'THE COMEBACK\nWAS REALLY\nA SYSTEM',
-  highlightWord: 'SYSTEM',
-  subtitle: 'Twenty-four posts later, the pattern is clear.',
+  title: 'THE\nCOMEBACK\nCONTINUES',
+  highlightWord: 'COMEBACK',
+  subtitle: "Twenty-four posts later, the biggest lesson wasn't about Android—it was about continuous learning.",
   layout: 'reflection',
-  quote: 'A learning journey works when it leaves behind reusable tools, not just finished posts.',
+  quote:
+    'The best engineers are not the ones who know everything. They are the ones who never stop learning.',
   postNumber: { current: 24, total: 24 },
   layoutData: {
-    statement: 'The goal was not to look busy. The goal was to rebuild a stronger engineering foundation.',
-    points: ['Write clearly', 'Design boundaries', 'Keep learning public'],
+    statement:
+      'This journey started as an Android refresh. It became a reminder that growth begins the moment we choose to learn again.',
+    points: [
+      'Curiosity over comfort',
+      'Principles over frameworks',
+      'Learning never stops',
+    ],
   },
 } satisfies DevGraphicPost;
 

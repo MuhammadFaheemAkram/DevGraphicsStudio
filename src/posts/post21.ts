@@ -1,22 +1,22 @@
 import type { DevGraphicPost } from '../types/post';
 
 const post21 = {
-  title: 'TESTABLE CODE\nVS HOPEFUL\nCODE',
-  highlightWord: 'TESTABLE',
-  subtitle: 'Tests are easier when design gives you seams on purpose.',
-  layout: 'comparison',
-  quote: 'Testing pain is often architecture feedback.',
+  title: 'IS YOUR\nVIEWMODEL\nTOO BIG?',
+  highlightWord: 'VIEWMODEL',
+  subtitle: 'Five signs your ViewModel is taking on too many responsibilities.',
+  layout: 'checklist',
+  quote:
+    'A ViewModel should coordinate responsibilities, not accumulate them.',
   postNumber: { current: 21, total: 24 },
   layoutData: {
-    left: {
-      title: 'Hopeful',
-      body: ['Touches Android framework', 'Hides dependencies', 'Needs full app to verify'],
-    },
-    right: {
-      title: 'Testable',
-      body: ['Injects dependencies', 'Returns plain state', 'Can run in isolation'],
-    },
-    centerLabel: 'VS',
+    heading: 'Warning signs to watch for:',
+    items: [
+      'Handles network calls directly',
+      'Contains business rules',
+      'Knows navigation details',
+      'Formats UI and domain data together',
+      'Becomes difficult to unit test',
+    ],
   },
 } satisfies DevGraphicPost;
 

@@ -1,15 +1,31 @@
 import type { DevGraphicPost } from '../types/post';
 
 const post19 = {
-  title: 'WHAT SENIOR\nANDROID WORK\nREALLY MEANS',
-  highlightWord: 'SENIOR',
-  subtitle: 'It is less about knowing APIs and more about reducing ambiguity.',
-  layout: 'reflection',
-  quote: 'Senior engineering is turning uncertainty into decisions the team can trust.',
+  title: 'CLEAN\nARCHITECTURE\nIS NOT THIS',
+  highlightWord: 'ARCHITECTURE',
+  subtitle: 'It is not about more layers. It is about better boundaries.',
+  layout: 'beforeAfter',
+  quote:
+    'Good architecture does not remove complexity. It organizes it.',
   postNumber: { current: 19, total: 24 },
   layoutData: {
-    statement: 'The best code is not the cleverest code. It is the code the team can safely change.',
-    points: ['Better questions', 'Clearer tradeoffs', 'Smaller risks'],
+    beforeTitle: 'Common Misconception',
+    beforeItems: [
+      'More Layers',
+      'More Interfaces',
+      'More Files',
+      'More Boilerplate',
+      'Looks Complicated',
+    ],
+    afterTitle: 'What It Really Means',
+    afterItems: [
+      'Clear Boundaries',
+      'Separated Responsibilities',
+      'Easy to Test',
+      'Easy to Change',
+      'Built to Scale',
+    ],
+    transitionLabel: 'MINDSET SHIFT',
   },
 } satisfies DevGraphicPost;
 

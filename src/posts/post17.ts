@@ -1,23 +1,38 @@
 import type { DevGraphicPost } from '../types/post';
 
 const post17 = {
-  title: 'IOS PATTERNS\nCAN SHARPEN\nANDROID THINKING',
-  highlightWord: 'ANDROID',
-  subtitle: 'Good mobile architecture rhymes across platforms.',
-  layout: 'code',
-  quote: 'Different platforms often teach the same design lesson from different angles.',
+  title: 'STATEFLOW\nIS NOT\nARCHITECTURE',
+  highlightWord: 'ARCHITECTURE',
+  subtitle: 'Libraries solve problems. Architecture defines responsibilities.',
+  layout: 'decisionMatrix',
+  quote:
+    'Modern tools improve implementation. Good architecture improves maintainability.',
   postNumber: { current: 17, total: 24 },
   layoutData: {
-    language: 'swift',
-    filename: 'ProfileViewModel.swift',
-    code: `final class ProfileViewModel: ObservableObject {
-    @Published private(set) var state = ProfileState()
-
-    func refresh() async {
-        state = await repository.loadProfile()
-    }
-}`,
-    caption: 'State ownership is not an Android-only concern.',
+    question: 'What makes an Android project maintainable?',
+    options: [
+      {
+        title: 'Modern APIs',
+        pros: [
+          'Compose',
+          'StateFlow',
+          'Coroutines',
+        ],
+        cons: [
+          'Cannot replace architecture',
+        ],
+      },
+      {
+        title: 'Good Architecture',
+        pros: [
+          'Clear responsibilities',
+          'Easy to test',
+          'Scales over time',
+        ],
+      },
+    ],
+    decision:
+      'Use modern tools inside a well-designed architecture—not instead of one.',
   },
 } satisfies DevGraphicPost;
 

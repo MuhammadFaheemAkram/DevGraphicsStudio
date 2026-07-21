@@ -1,23 +1,28 @@
 import type { DevGraphicPost } from '../types/post';
 
 const post22 = {
-  title: 'A USE CASE\nIS A NAME FOR\nINTENT',
-  highlightWord: 'INTENT',
-  subtitle: 'The name should say what the app is trying to do.',
-  layout: 'code',
-  quote: 'A use case is useful when it turns a technical action into product language.',
+  title: 'FROM\nCODING TO\nENGINEERING',
+  highlightWord: 'ENGINEERING',
+  subtitle: 'Writing code is the beginning. Designing systems is the next step.',
+  layout: 'pyramid',
+  quote:
+    'Frameworks change. Engineering principles continue to create value.',
   postNumber: { current: 22, total: 24 },
   layoutData: {
-    language: 'kotlin',
-    filename: 'SaveArticleUseCase.kt',
-    code: `class SaveArticleUseCase(
-    private val repository: ArticleRepository
-) {
-    suspend operator fun invoke(articleId: ArticleId): SaveResult {
-        return repository.save(articleId)
-    }
-}`,
-    caption: 'Small classes can carry big meaning when the boundary is real.',
+    levels: [
+      {
+        title: 'Code',
+        description: 'Syntax • APIs • Features',
+      },
+      {
+        title: 'Architecture',
+        description: 'Responsibilities • Boundaries • Maintainability',
+      },
+      {
+        title: 'Engineering',
+        description: 'Trade-offs • Scalability • Long-term Thinking',
+      },
+    ],
   },
 } satisfies DevGraphicPost;
 
