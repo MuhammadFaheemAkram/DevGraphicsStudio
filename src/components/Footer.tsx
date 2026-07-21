@@ -1,15 +1,20 @@
-import type { PostNumber } from '../types/post';
+import type { PostNumber, PostTemplate } from '../types/post';
 
 interface FooterProps {
   postNumber: PostNumber;
+  template?: PostTemplate;
+  seriesName?: string;
 }
 
-export function Footer({ postNumber }: FooterProps) {
+export function Footer({ postNumber, template = 'v1', seriesName }: FooterProps) {
+  const isV2 = template === 'v2';
+  const footerSeriesName = isV2 ? seriesName : 'Android Comeback Journey';
+
   return (
     <footer className="footer">
       <div className="footer-brand-row">
         <div className="footer-brand-mark" aria-hidden="true" />
-        <span className="footer-brand-title">Android Comeback Journey</span>
+        <span className="footer-brand-title">{footerSeriesName}</span>
       </div>
 
       <div className="footer-meta-row">

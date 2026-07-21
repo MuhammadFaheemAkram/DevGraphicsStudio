@@ -102,6 +102,10 @@
     @apply flex shrink-0 items-center gap-4;
   }
 
+  .post-header-v2 {
+    @apply justify-between;
+  }
+
   .badge {
     @apply inline-flex items-center rounded-full px-5 py-3 font-mono text-badge uppercase tracking-normal;
   }
@@ -112,6 +116,18 @@
 
   .badge-outline {
     @apply border border-post-accent bg-post-card text-post-white;
+  }
+
+  .project-badge {
+    @apply flex min-w-[192px] flex-col rounded-lg border border-post-border bg-post-card px-4 py-3 font-mono uppercase leading-tight tracking-normal text-post-white;
+  }
+
+  .project-badge span {
+    @apply text-[16px] font-bold text-post-accent;
+  }
+
+  .project-badge strong {
+    @apply mt-1 text-[20px] font-bold normal-case text-post-white;
   }
 
   .post-title {
@@ -202,6 +218,14 @@
   .footer-watermark {
     color: rgba(85, 85, 85, 0.46);
     @apply pointer-events-none select-none font-mono text-[56px] font-bold italic leading-none tracking-normal;
+  }
+
+  .footer-watermark-v2 {
+    @apply flex flex-col items-end gap-1 not-italic;
+  }
+
+  .footer-watermark-label {
+    @apply font-mono text-[18px] font-bold uppercase leading-none tracking-normal text-post-accent;
   }
 
   .mono-label {

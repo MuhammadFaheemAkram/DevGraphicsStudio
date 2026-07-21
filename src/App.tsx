@@ -8,7 +8,7 @@ interface PostModule {
   default: DevGraphicPost;
 }
 
-const postModules = import.meta.glob<PostModule>('./posts/post*.ts', { eager: true });
+const postModules = import.meta.glob<PostModule>('./posts/*.ts', { eager: true });
 
 const posts = Object.values(postModules)
   .map((module) => module.default)

@@ -146,7 +146,7 @@ export type ChecklistPost = BasePost<'checklist', ChecklistLayoutData>;
 export type MetricsPost = BasePost<'metrics', MetricsLayoutData>;
 export type QuoteHeroPost = BasePost<'quoteHero', QuoteHeroLayoutData>;
 
-export type DevGraphicPost =
+type PostContent =
   | ComparisonPost
   | ArchitecturePost
   | FlowPost
@@ -159,5 +159,36 @@ export type DevGraphicPost =
   | ChecklistPost
   | MetricsPost
   | QuoteHeroPost;
+
+export type PostTemplate = 'v1' | 'v2';
+
+export interface TemplateV1PostMetadata {
+  /** The completed Android Comeback Journey template. */
+  template?: 'v1';
+}
+
+export type TemplateV2PostMetadata = {
+  /** The project portfolio template. */
+  template: 'v2';
+  /** Permanent series branding shown in the footer. */
+  seriesName: string;
+} &
+  (
+    | {
+        /** Project metadata enables the compact badge in the top-right corner. */
+        projectName: string;
+        projectNumber: number;
+      }
+    | {
+        /** Omit both fields to render V2 without a project badge. */
+        projectName?: never;
+        projectNumber?: never;
+      }
+  );
+
+export type TemplateV1Post = PostContent & TemplateV1PostMetadata;
+export type TemplateV2Post = PostContent & TemplateV2PostMetadata;
+
+export type DevGraphicPost = TemplateV1Post | TemplateV2Post;
 
 export type LinkedInPost = DevGraphicPost;

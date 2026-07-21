@@ -347,6 +347,47 @@ layoutData: {
 ```
 
 ## Customization
+## Template Versions
+
+DevGraphics Studio includes two compatible template variants. Existing Android Comeback Journey posts stay on V1; new project posts can opt into V2 without changing a layout component.
+
+### Template V1
+
+V1 is the completed Android Comeback Journey presentation. It remains the default for every existing post and keeps its original branding:
+
+- `Learning Journey` in the header
+- `Android Comeback Journey` in the footer
+
+### Template V2
+
+V2 is the portfolio presentation for project-focused content. It keeps the same visual system while using `Engineering Portfolio` in the header and a custom permanent series name in the footer. Pair `projectName` and `projectNumber` to render the compact project badge; omit both to hide it cleanly.
+
+`src/posts/post37.ts` is the first V2 example: Project 01, Notes App, post 1 of 4.
+
+```ts
+import type { DevGraphicPost } from '../types/post';
+
+const project01Post01 = {
+  template: 'v2',
+  seriesName: 'Modern Android in Practice',
+  projectName: 'Notes App',
+  projectNumber: 1,
+  title: 'BUILDING A\nNOTES APP\nTHAT LASTS',
+  highlightWord: 'LASTS',
+  layout: 'checklist',
+  quote: 'A small app is the best place to practice the habits that scale.',
+  postNumber: { current: 1, total: 4 },
+  layoutData: {
+    heading: 'Project 01 goals:',
+    items: ['State has one owner', 'Events are explicit', 'UI stays independent'],
+  },
+} satisfies DevGraphicPost;
+
+export default project01Post01;
+```
+
+V2 post numbers are per project, so Project 02 can also start at `postNumber: { current: 1, total: 6 }`.
+
 
 ### Change Colors
 

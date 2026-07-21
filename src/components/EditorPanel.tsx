@@ -709,6 +709,25 @@ export function EditorPanel({
     onPostChange({ ...post, ...patch } as DevGraphicPost);
   };
 
+  const updateTemplate = (template: 'v1' | 'v2') => {
+    if (template === 'v2') {
+      onPostChange({
+        ...post,
+        template: 'v2',
+        seriesName: post.template === 'v2' ? post.seriesName : 'Modern Android in Practice',
+        projectName: post.template === 'v2' ? post.projectName : 'Notes App',
+        projectNumber: post.template === 'v2' ? post.projectNumber : 1,
+      } as DevGraphicPost);
+      return;
+    }
+
+    const v1Post = { ...post } as Record<string, unknown>;
+    delete v1Post.seriesName;
+    delete v1Post.projectName;
+    delete v1Post.projectNumber;
+    onPostChange({ ...v1Post, template: 'v1' } as unknown as DevGraphicPost);
+  };
+
   const updateLayout = (layout: PostLayout) => {
     onPostChange({
       ...post,
@@ -770,6 +789,58 @@ export function EditorPanel({
         </button>
         {exportStatus ? (
           <p className="text-sm font-semibold text-post-accent">{exportStatus}</p>
+        ) : null}
+      </div>
+
+      <div className="editor-section">
+        <label>
+          <span className="editor-label">Template</span>
+          <select
+            className="editor-input"
+            value={post.template === 'v2' ? 'v2' : 'v1'}
+            onChange={(event) => updateTemplate(event.target.value as 'v1' | 'v2')}
+          >
+            <option value="v1">V1 - Android Comeback Journey</option>
+            <option value="v2">V2 - Engineering Portfolio</option>
+          </select>
+        </label>
+        {post.template === 'v2' ? (
+          <>
+            <label>
+              <span className="editor-label">Series name</span>
+              <input
+                className="editor-input"
+                value={post.seriesName}
+                onChange={(event) =>
+                  onPostChange({ ...post, seriesName: event.target.value } as DevGraphicPost)
+                }
+              />
+            </label>
+            <div className="editor-grid">
+              <label>
+                <span className="editor-label">Project number</span>
+                <input
+                  className="editor-input"
+                  type="number"
+                  min="1"
+                  value={post.projectNumber ?? 1}
+                  onChange={(event) =>
+                    onPostChange({ ...post, projectNumber: Number(event.target.value) } as DevGraphicPost)
+                  }
+                />
+              </label>
+              <label>
+                <span className="editor-label">Project name</span>
+                <input
+                  className="editor-input"
+                  value={post.projectName ?? ''}
+                  onChange={(event) =>
+                    onPostChange({ ...post, projectName: event.target.value } as DevGraphicPost)
+                  }
+                />
+              </label>
+            </div>
+          </>
         ) : null}
       </div>
 
