@@ -25,6 +25,10 @@ const layouts: PostLayout[] = [
   'timeline',
   'reflection',
   'beforeAfter',
+  'projectHero',
+  'techStack',
+  'folderTree',
+  'projectOverview',
   'decisionMatrix',
   'pyramid',
   'checklist',
@@ -178,6 +182,46 @@ function createDefaultLayoutData(layout: PostLayout): DevGraphicPost['layoutData
       ],
     };
   }
+  if (layout === 'projectHero') {
+    return {
+      description: 'A production-minded Android project built to make architecture visible.',
+      techStack: ['Jetpack Compose', 'MVVM', 'Hilt', 'Room'],
+      features: ['Clear state ownership', 'Offline-first data', 'Focused test seams'],
+      githubUrl: 'https://github.com/',
+      stats: { stars: 0, commits: 1, version: '1.0.0' },
+    };
+  }
+
+  if (layout === 'techStack') {
+    return {
+      categories: [
+        { title: 'UI', technologies: ['Compose', 'Material 3', 'Navigation'] },
+        { title: 'Architecture', technologies: ['MVVM', 'Repository', 'Hilt'] },
+        { title: 'Data', technologies: ['Room', 'Retrofit', 'Coroutines'] },
+      ],
+    };
+  }
+
+  if (layout === 'folderTree') {
+    return {
+      roots: [
+        {
+          name: 'app',
+          children: [{ name: 'feature', highlighted: true }, { name: 'core' }, { name: 'di' }],
+        },
+      ],
+    };
+  }
+
+  if (layout === 'projectOverview') {
+    return {
+      folderTree: [{ name: 'app', children: [{ name: 'feature' }, { name: 'core', highlighted: true }] }],
+      architectureNodes: ['UI', 'ViewModel', 'Use Case', 'Repository', 'Remote'],
+      techSummary: ['Compose', 'MVVM', 'Hilt', 'Room', 'Retrofit', 'Coroutines'],
+      notes: ['Feature-first boundaries', 'UI state stays in ViewModels', 'Data sources stay replaceable'],
+    };
+  }
+
 
   if (layout === 'quoteHero') {
     return {
@@ -672,6 +716,10 @@ function LayoutDataFields({
     );
   }
 
+  if (post.layout !== 'reflection') {
+    return <p className="text-sm font-medium text-post-gray">Edit this structured layout in its post module.</p>;
+  }
+
   const data: ReflectionLayoutData = post.layoutData;
 
   return (
@@ -756,7 +804,7 @@ export function EditorPanel({
           and export clean PNGs.
         </p>
         <div className="editor-intro-meta" aria-label="Project capabilities">
-          <span>12 layouts</span>
+          <span>16 layouts</span>
           <span>1080px wide</span>
           <span>PNG export</span>
         </div>

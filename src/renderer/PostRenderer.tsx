@@ -15,6 +15,10 @@ import { PyramidLayout } from '../layouts/PyramidLayout';
 import { QuoteHeroLayout } from '../layouts/QuoteHeroLayout';
 import { ReflectionLayout } from '../layouts/ReflectionLayout';
 import { TimelineLayout } from '../layouts/TimelineLayout';
+import { FolderTreeLayout } from '../layouts/FolderTreeLayout';
+import { ProjectHeroLayout } from '../layouts/ProjectHeroLayout';
+import { ProjectOverviewLayout } from '../layouts/ProjectOverviewLayout';
+import { TechStackLayout } from '../layouts/TechStackLayout';
 import type { DevGraphicPost } from '../types/post';
 
 interface PostRendererProps {
@@ -51,6 +55,14 @@ function renderLayout(post: DevGraphicPost) {
       return <MetricsLayout data={post.layoutData} />;
     case 'quoteHero':
       return <QuoteHeroLayout data={post.layoutData} />;
+    case 'projectHero':
+      return <ProjectHeroLayout data={post.layoutData} />;
+    case 'techStack':
+      return <TechStackLayout data={post.layoutData} />;
+    case 'folderTree':
+      return <FolderTreeLayout data={post.layoutData} />;
+    case 'projectOverview':
+      return <ProjectOverviewLayout data={post.layoutData} />;
     default:
       return assertNever(post);
   }

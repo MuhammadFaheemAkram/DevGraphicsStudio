@@ -10,7 +10,11 @@ export type PostLayout =
   | 'pyramid'
   | 'checklist'
   | 'metrics'
-  | 'quoteHero';
+  | 'quoteHero'
+  | 'projectHero'
+  | 'techStack'
+  | 'folderTree'
+  | 'projectOverview';
 
 export type SupportedLanguage = 'kotlin' | 'java' | 'dart' | 'swift';
 
@@ -123,6 +127,50 @@ export interface QuoteHeroLayoutData {
   points?: string[];
 }
 
+export interface ProjectStats {
+  stars?: number;
+  commits?: number;
+  version?: string;
+}
+
+export interface ProjectHeroLayoutData {
+  description: string;
+  techStack: string[];
+  features: string[];
+  githubUrl?: string;
+  demoUrl?: string;
+  stats?: ProjectStats;
+  image?: string;
+}
+
+export interface TechStackCategory {
+  title: string;
+  technologies: string[];
+}
+
+export interface TechStackLayoutData {
+  categories: TechStackCategory[];
+}
+
+export interface FolderNode {
+  name: string;
+  children?: FolderNode[];
+  highlighted?: boolean;
+  collapsed?: boolean;
+  note?: string;
+}
+
+export interface FolderTreeLayoutData {
+  roots: FolderNode[];
+}
+
+export interface ProjectOverviewLayoutData {
+  folderTree: FolderNode[];
+  architectureNodes: string[];
+  techSummary: string[];
+  notes: string[];
+}
+
 interface BasePost<L extends PostLayout, D> {
   title: string;
   highlightWord?: string;
@@ -141,6 +189,11 @@ export type TimelinePost = BasePost<'timeline', TimelineLayoutData>;
 export type ReflectionPost = BasePost<'reflection', ReflectionLayoutData>;
 export type BeforeAfterPost = BasePost<'beforeAfter', BeforeAfterLayoutData>;
 export type DecisionMatrixPost = BasePost<'decisionMatrix', DecisionMatrixLayoutData>;
+export type ProjectHeroPost = BasePost<'projectHero', ProjectHeroLayoutData>;
+export type TechStackPost = BasePost<'techStack', TechStackLayoutData>;
+export type FolderTreePost = BasePost<'folderTree', FolderTreeLayoutData>;
+export type ProjectOverviewPost = BasePost<'projectOverview', ProjectOverviewLayoutData>;
+
 export type PyramidPost = BasePost<'pyramid', PyramidLayoutData>;
 export type ChecklistPost = BasePost<'checklist', ChecklistLayoutData>;
 export type MetricsPost = BasePost<'metrics', MetricsLayoutData>;
@@ -158,7 +211,11 @@ type PostContent =
   | PyramidPost
   | ChecklistPost
   | MetricsPost
-  | QuoteHeroPost;
+  | QuoteHeroPost
+  | ProjectHeroPost
+  | TechStackPost
+  | FolderTreePost
+  | ProjectOverviewPost;
 
 export type PostTemplate = 'v1' | 'v2';
 
