@@ -72,6 +72,33 @@ const post04 = {
       },
     ],
   },
+
+  linkedinContent:`Project 01 • Movie Explorer • Post 4/8
+
+One of the biggest improvements I made while building Movie Explorer wasn’t adding a new feature—it was organizing the project properly.
+
+Instead of grouping files by type, I separated the project into clear layers and feature modules.
+
+- feature → Screens and UI logic
+
+- domain → Business models and use cases
+
+- data → Repository, local, remote, and mappers
+
+- core → Shared components and infrastructure
+
+- di → Dependency Injection
+
+This structure makes it easier to locate code, understand responsibilities, and add new features without affecting unrelated parts of the project.
+
+As the application grows, maintaining clear boundaries becomes much more valuable than simply keeping the folder tree small.
+
+In the next post, I’ll dive deeper into the Repository Pattern and explain how it coordinates data between the fake API, Room database, and the UI.
+
+GitHub link is in the comments.
+
+
+#Android #JetpackCompose #Kotlin #MVVM #CleanArchitecture #SoftwareArchitecture #AndroidDevelopment #OpenSource`
 } satisfies DevGraphicPost;
 
 export default post04;

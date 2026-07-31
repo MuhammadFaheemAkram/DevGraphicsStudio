@@ -983,6 +983,19 @@ export function EditorPanel({
           />
         </label>
       </div>
+
+      <div className="editor-section">
+        <label>
+          <span className="editor-label">LinkedIn post content</span>
+          <textarea
+            className="editor-input min-h-52 resize-y"
+            value={post.linkedinContent ?? ''}
+            onChange={(event) =>
+              updatePost({ linkedinContent: event.target.value || undefined })
+            }
+          />
+        </label>
+      </div>
     </aside>
   );
 }

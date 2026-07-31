@@ -1,14 +1,15 @@
 import { useMemo, useRef, useState } from 'react';
 import { toBlob } from 'html-to-image';
 import { EditorPanel } from './components/EditorPanel';
+import { LinkedInContentPanel } from './components/LinkedInContentPanel';
 import { PostRenderer } from './renderer/PostRenderer';
 import type { DevGraphicPost } from './types/post';
 
 interface PostModule {
   default: DevGraphicPost;
 }
-
-const postModules = import.meta.glob<PostModule>(['./posts/*.ts', './posts/projects/movie_explorer/*.ts'], { eager: true });
+//'./posts/*.ts',
+const postModules = import.meta.glob<PostModule>([ './posts/projects/connecthub/*.ts'], { eager: true });
 
 const posts = Object.values(postModules)
   .map((module) => module.default)
@@ -112,8 +113,11 @@ function App() {
           onExport={handleExport}
           exportStatus={exportStatus}
         />
-        <div className="canvas-wrap">
-          <PostRenderer ref={canvasRef} post={draftPost} />
+        <div className="preview-column">
+          <div className="canvas-wrap">
+            <PostRenderer ref={canvasRef} post={draftPost} />
+          </div>
+          <LinkedInContentPanel content={draftPost.linkedinContent} />
         </div>
       </div>
     </div>

@@ -69,6 +69,47 @@ const post02 = {
       },
     ],
   },
+  linkedinContent:`Project 01 • Movie Explorer • Post 2/8
+
+When I started building Movie Explorer, I didn’t want to add technologies just because they’re popular.
+
+I wanted every tool to have a clear responsibility.
+
+Here’s the stack I used:
+
+🎨 UI
+- Jetpack Compose
+- Material 3
+- Navigation Compose
+
+🏗️ Architecture
+- MVVM
+- Repository Pattern
+- Use Cases
+
+⚡ State Management
+- StateFlow
+- Kotlin Coroutines
+
+💾 Persistence
+- Room
+- DataStore
+
+🧩 Dependency Injection
+- Hilt
+
+✅ Quality
+- JUnit
+- Compose UI Testing
+
+One decision I’m particularly happy with is keeping business logic inside the domain and repository layers, while the UI remains focused on rendering state and forwarding user events.
+
+In the next post, I’ll walk through the overall architecture and show how data flows through the app—from the UI down to the fake API and local database.
+
+🔗 Source code is available on GitHub (link in the comments).
+
+
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #Hilt #Room #StateFlow #AndroidDevelopment #OpenSource`
 } satisfies DevGraphicPost;
 
 export default post02;
