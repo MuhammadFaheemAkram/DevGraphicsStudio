@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post08 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'ConnectHub',
-  projectNumber: 2,
-
+export default definePost({
   title: 'TESTING\nTHE\nAPP',
   highlightWord: 'TESTING',
-
   subtitle:
     'Confidence comes from testing architecture, not just individual functions.',
-
   layout: 'techStack',
-
   quote:
     'Good tests protect your architecture as your application grows.',
-
-  postNumber: {
-    current: 8,
-    total: 10,
-  },
-
   layoutData: {
     categories: [
       {
@@ -74,7 +60,6 @@ const post08 = {
       },
     ],
   },
-
   linkedinContent: `🧪 ConnectHub — My Testing Strategy
 
 Writing features is satisfying.
@@ -110,6 +95,4 @@ In the final posts of this series, I'll share what I learned from building Conne
 The complete project is open source, and I'll share the GitHub repository in the comments.
 
 #Android #AndroidDevelopment #JetpackCompose #Kotlin #Testing #JUnit #Compose #MVVM #SoftwareArchitecture #OpenSource #LearningInPublic`,
-} satisfies DevGraphicPost;
-
-export default post08;
+});

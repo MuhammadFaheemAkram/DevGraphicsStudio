@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post10 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'ConnectHub',
-  projectNumber: 2,
-
+export default definePost({
   title: 'PROJECT\nCOMPLETE',
   highlightWord: 'COMPLETE',
-
   subtitle:
     'ConnectHub became more than a social app—it became a practical exercise in modern Android engineering.',
-
-      layout: 'projectHero',
-
+  layout: 'projectHero',
   quote:
     'Projects end, but the lessons they teach become the foundation for the next one.',
-
-  postNumber: {
-    current: 10,
-    total: 10,
-  },
-
   layoutData: {
     description:
       'A production-inspired Android social application built to practice scalable architecture, state management, offline persistence, and testing using modern Android technologies.',
@@ -78,7 +64,4 @@ Next, I'll start building another Android application that focuses on a differen
 Thanks to everyone who has followed this journey so far. I hope these posts have been useful for anyone learning modern Android development.
 
 #Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #OpenSource #LearningInPublic #MobileDevelopment`,
-
-} satisfies DevGraphicPost;
-
-export default post10;
+});

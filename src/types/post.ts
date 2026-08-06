@@ -1,3 +1,8 @@
+import type { PostTemplate, ProjectMeta } from './project';
+
+export type { PostTemplate, ProjectMeta };
+
+/** Every layout the renderer understands. */
 export type PostLayout =
   | 'comparison'
   | 'architecture'
@@ -16,12 +21,15 @@ export type PostLayout =
   | 'folderTree'
   | 'projectOverview';
 
+/** Languages Prism is configured to highlight. */
 export type SupportedLanguage = 'kotlin' | 'java' | 'dart' | 'swift';
 
 export interface PostNumber {
   current: number;
   total: number;
 }
+
+/* ------------------------------------------------------------------ layout data */
 
 export interface CardContent {
   title: string;
@@ -43,6 +51,7 @@ export interface ArchitectureLayoutData {
   left?: ArchitectureColumn;
   right?: ArchitectureColumn;
   center?: string;
+  /** Simple single-column vertical flow (UI -> ViewModel -> …). */
   nodes?: string[];
 }
 
@@ -133,7 +142,6 @@ export interface ProjectStats {
   version?: string;
 }
 
-
 export interface ProjectHeroLayoutData {
   description: string;
   purpose?: string;
@@ -173,15 +181,44 @@ export interface ProjectOverviewLayoutData {
   notes: string[];
 }
 
+/** Union of every layout's data shape (used for editor defaults). */
+export type AnyLayoutData =
+  | ComparisonLayoutData
+  | ArchitectureLayoutData
+  | FlowLayoutData
+  | CodeLayoutData
+  | TimelineLayoutData
+  | ReflectionLayoutData
+  | BeforeAfterLayoutData
+  | DecisionMatrixLayoutData
+  | PyramidLayoutData
+  | ChecklistLayoutData
+  | MetricsLayoutData
+  | QuoteHeroLayoutData
+  | ProjectHeroLayoutData
+  | TechStackLayoutData
+  | FolderTreeLayoutData
+  | ProjectOverviewLayoutData;
+
+/* ------------------------------------------------------------------ post model */
+
 interface BasePost<L extends PostLayout, D> {
+  /** The eye-catching hook. Use \n for explicit line breaks. */
   title: string;
+  /** One word (or phrase) inside the title rendered in the accent colour. */
   highlightWord?: string;
   subtitle?: string;
-  linkedinContent?: string;
   layout: L;
+  /** Always-present quote near the bottom of the canvas. */
   quote: string;
-  postNumber: PostNumber;
   layoutData: D;
+  /**
+   * Ready-to-publish LinkedIn caption (plain text + hashtags). Shown in the
+   * studio beside the graphic with a copy button; it is NEVER part of the
+   * exported image. Keep it LinkedIn-friendly: no markdown (bold/italic/
+   * bullets) — use line breaks, emojis, and arrows for structure.
+   */
+  linkedinContent?: string;
 }
 
 export type ComparisonPost = BasePost<'comparison', ComparisonLayoutData>;
@@ -192,17 +229,17 @@ export type TimelinePost = BasePost<'timeline', TimelineLayoutData>;
 export type ReflectionPost = BasePost<'reflection', ReflectionLayoutData>;
 export type BeforeAfterPost = BasePost<'beforeAfter', BeforeAfterLayoutData>;
 export type DecisionMatrixPost = BasePost<'decisionMatrix', DecisionMatrixLayoutData>;
+export type PyramidPost = BasePost<'pyramid', PyramidLayoutData>;
+export type ChecklistPost = BasePost<'checklist', ChecklistLayoutData>;
+export type MetricsPost = BasePost<'metrics', MetricsLayoutData>;
+export type QuoteHeroPost = BasePost<'quoteHero', QuoteHeroLayoutData>;
 export type ProjectHeroPost = BasePost<'projectHero', ProjectHeroLayoutData>;
 export type TechStackPost = BasePost<'techStack', TechStackLayoutData>;
 export type FolderTreePost = BasePost<'folderTree', FolderTreeLayoutData>;
 export type ProjectOverviewPost = BasePost<'projectOverview', ProjectOverviewLayoutData>;
 
-export type PyramidPost = BasePost<'pyramid', PyramidLayoutData>;
-export type ChecklistPost = BasePost<'checklist', ChecklistLayoutData>;
-export type MetricsPost = BasePost<'metrics', MetricsLayoutData>;
-export type QuoteHeroPost = BasePost<'quoteHero', QuoteHeroLayoutData>;
-
-type PostContent =
+/** Discriminated union of post *content* (no project metadata). */
+export type PostContent =
   | ComparisonPost
   | ArchitecturePost
   | FlowPost
@@ -220,35 +257,40 @@ type PostContent =
   | FolderTreePost
   | ProjectOverviewPost;
 
-export type PostTemplate = 'v1' | 'v2';
+/**
+ * What a post file authors. Just the content — the post's number is derived
+ * from its position in the project, so override `postNumber` only for special
+ * cases (already-published numbering that must not shift, a bridge post, …).
+ */
+export type PostDraft = PostContent & {
+  id?: string;
+  postNumber?: PostNumber;
+};
 
-export interface TemplateV1PostMetadata {
-  /** The completed Android Comeback Journey template. */
-  template?: 'v1';
+/** Project identity injected into every post at load time. */
+export interface ResolvedProjectFields {
+  id: string;
+  postNumber: PostNumber;
+  /** Canvas template, inherited from the project. */
+  template: PostTemplate;
+  /** Footer series line. */
+  seriesName: string;
+  /** Top-right badge (v2 projects only). */
+  projectName?: string;
+  projectNumber?: number;
+  /** The full project metadata, for layouts and the editor. */
+  project: ProjectMeta;
 }
 
-export type TemplateV2PostMetadata = {
-  /** The project portfolio template. */
-  template: 'v2';
-  /** Permanent series branding shown in the footer. */
-  seriesName: string;
-} &
-  (
-    | {
-        /** Project metadata enables the compact badge in the top-right corner. */
-        projectName: string;
-        projectNumber: number;
-      }
-    | {
-        /** Omit both fields to render V2 without a project badge. */
-        projectName?: never;
-        projectNumber?: never;
-      }
-  );
+/**
+ * A fully-resolved post: content + project identity. This is what the renderer
+ * and the editor consume. Because it's `PostContent & (…)`, the `layout`
+ * discriminant still narrows `layoutData`.
+ */
+export type RenderablePost = PostContent & ResolvedProjectFields;
 
-export type TemplateV1Post = PostContent & TemplateV1PostMetadata;
-export type TemplateV2Post = PostContent & TemplateV2PostMetadata;
-
-export type DevGraphicPost = TemplateV1Post | TemplateV2Post;
-
-export type LinkedInPost = DevGraphicPost;
+/** A project plus its resolved posts. */
+export interface Project {
+  meta: ProjectMeta;
+  posts: RenderablePost[];
+}

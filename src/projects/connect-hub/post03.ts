@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post03 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'ConnectHub',
-  projectNumber: 2,
-
+export default definePost({
   title: 'PROJECT\nSTRUCTURE',
   highlightWord: 'STRUCTURE',
-
   subtitle:
     'A clear folder structure makes a growing codebase easier to navigate and maintain.',
-
   layout: 'folderTree',
-
   quote:
     'A project structure should explain ownership before you open a single file.',
-
-  postNumber: {
-    current: 3,
-    total: 10,
-  },
-
   layoutData: {
     roots: [
       {
@@ -59,7 +45,6 @@ const post03 = {
       },
     ],
   },
-
   linkedinContent: `📁 ConnectHub — Organizing a Growing Android Project
 
 As Android projects grow, finding the right file often becomes harder than writing it.
@@ -89,6 +74,4 @@ In the next post, I'll explain how data moves through ConnectHub—from the UI a
 The complete project is open source, and I'll share the GitHub repository in the comments.
 
 #Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #CleanArchitecture #SoftwareArchitecture #OpenSource #MobileDevelopment #LearningInPublic`,
-} satisfies DevGraphicPost;
-
-export default post03;
+});

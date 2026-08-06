@@ -19,17 +19,17 @@ import { FolderTreeLayout } from '../layouts/FolderTreeLayout';
 import { ProjectHeroLayout } from '../layouts/ProjectHeroLayout';
 import { ProjectOverviewLayout } from '../layouts/ProjectOverviewLayout';
 import { TechStackLayout } from '../layouts/TechStackLayout';
-import type { DevGraphicPost } from '../types/post';
+import type { RenderablePost } from '../types/post';
 
 interface PostRendererProps {
-  post: DevGraphicPost;
+  post: RenderablePost;
 }
 
 function assertNever(value: never): never {
   throw new Error(`Unsupported post layout: ${JSON.stringify(value)}`);
 }
 
-function renderLayout(post: DevGraphicPost) {
+function renderLayout(post: RenderablePost) {
   switch (post.layout) {
     case 'comparison':
       return <ComparisonLayout data={post.layoutData} />;
@@ -91,11 +91,7 @@ export const PostRenderer = forwardRef<HTMLDivElement, PostRendererProps>(
           {renderLayout(post)}
         </section>
         <QuoteCard quote={post.quote} />
-        <Footer
-          postNumber={post.postNumber}
-          template={post.template}
-          seriesName={isV2 ? post.seriesName : undefined}
-        />
+        <Footer postNumber={post.postNumber} template={post.template} seriesName={post.seriesName} />
       </main>
     );
   },

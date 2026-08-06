@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post09 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'ConnectHub',
-  projectNumber: 2,
-
+export default definePost({
   title: 'WHAT I\nWOULD DO\nDIFFERENTLY',
   highlightWord: 'DIFFERENTLY',
-
   subtitle:
     'Every project teaches lessons that become the foundation of the next one.',
-
   layout: 'reflection',
-
   quote:
     "The goal of a portfolio project isn't perfection—it's measurable growth.",
-
-  postNumber: {
-    current: 9,
-    total: 10,
-  },
-
   layoutData: {
     statement:
       'Building ConnectHub improved both my Android skills and the way I approach software design.',
@@ -33,7 +19,6 @@ const post09 = {
       'Think about modularization sooner',
     ],
   },
-
   linkedinContent: `💡 ConnectHub — What I'd Do Differently
 
 Finishing a project is satisfying.
@@ -63,6 +48,4 @@ In the final post of this series, I'll wrap up ConnectHub, share the complete op
 The complete project is open source, and I'll share the GitHub repository in the comments.
 
 #Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #OpenSource #LearningInPublic #ContinuousLearning`,
-} satisfies DevGraphicPost;
-
-export default post09;
+});

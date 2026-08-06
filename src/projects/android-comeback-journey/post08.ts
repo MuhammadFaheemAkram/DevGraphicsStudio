@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post08 = {
+export default definePost({
   title: 'BECOMING A\nBEGINNER\nAGAIN',
   highlightWord: 'BEGINNER',
   subtitle: 'The most valuable lesson from this journey.',
@@ -16,6 +16,4 @@ const post08 = {
       'Challenge Yourself',
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post08;
+});

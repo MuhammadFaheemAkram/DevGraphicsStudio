@@ -1,4 +1,6 @@
 import { ArrowDownTrayIcon, PhotoIcon } from '@heroicons/react/24/outline';
+import { createDefaultLayoutData } from '../lib/factories';
+import { layoutCategories, layouts as layoutRegistry } from '../lib/layoutRegistry';
 import type {
   ArchitectureLayoutData,
   BeforeAfterLayoutData,
@@ -7,45 +9,38 @@ import type {
   DecisionMatrixLayoutData,
   DecisionOption,
   FlowLayoutData,
-  DevGraphicPost,
   MetricsLayoutData,
+  Project,
   PyramidLayoutData,
   PostLayout,
   QuoteHeroLayoutData,
   ReflectionLayoutData,
+  RenderablePost,
   SupportedLanguage,
   TimelineLayoutData,
 } from '../types/post';
 
-const layouts: PostLayout[] = [
-  'comparison',
-  'architecture',
-  'flow',
-  'code',
-  'timeline',
-  'reflection',
-  'beforeAfter',
-  'projectHero',
-  'techStack',
-  'folderTree',
-  'projectOverview',
-  'decisionMatrix',
-  'pyramid',
-  'checklist',
-  'metrics',
-  'quoteHero',
-];
-
 const languages: SupportedLanguage[] = ['kotlin', 'java', 'dart', 'swift'];
 
 interface EditorPanelProps {
-  post: DevGraphicPost;
-  posts: DevGraphicPost[];
-  selectedIndex: number;
+  projects: Project[];
+  projectIndex: number;
+  postIndex: number;
+  post: RenderablePost;
+  onSelectProject: (index: number) => void;
   onSelectPost: (index: number) => void;
-  onPostChange: (post: DevGraphicPost) => void;
+  onPostChange: (post: RenderablePost) => void;
   onExport: () => void;
   exportStatus: string;
+}
+
+/** Label for the project picker: the journey by name, projects as "Project NN — Name". */
+function projectOptionLabel(project: Project): string {
+  const { name, number, template } = project.meta;
+  if (template === 'v2' && typeof number === 'number') {
+    return `Project ${String(number).padStart(2, '0')} - ${name}`;
+  }
+  return name;
 }
 
 function linesToText(lines: string[]) {
@@ -68,173 +63,6 @@ function splitListCell(value: string) {
 
 function cardBodyToText(body: string | string[]) {
   return Array.isArray(body) ? linesToText(body) : body;
-}
-
-function createDefaultLayoutData(layout: PostLayout): DevGraphicPost['layoutData'] {
-  if (layout === 'comparison') {
-    return {
-      left: { title: 'BEFORE', body: ['Tightly coupled', 'Hard to test', 'Slow to change'] },
-      right: { title: 'AFTER', body: ['Clear boundary', 'Easy to test', 'Ready to evolve'] },
-      centerLabel: 'VS',
-    };
-  }
-
-  if (layout === 'architecture') {
-    return {
-      nodes: ['UI', 'ViewModel', 'Repository', 'Data Source'],
-    };
-  }
-
-  if (layout === 'flow') {
-    return {
-      steps: [
-        { label: 'State' },
-        { label: 'Compose' },
-        { label: 'UI' },
-        { label: 'User Action' },
-        { label: 'State' },
-      ],
-    };
-  }
-
-  if (layout === 'code') {
-    return {
-      language: 'kotlin',
-      filename: 'Example.kt',
-      code: 'class ExampleViewModel : ViewModel() {\n    val state = MutableStateFlow(UiState())\n}',
-      caption: 'Keep state ownership explicit.',
-    };
-  }
-
-  if (layout === 'timeline') {
-    return {
-      events: [
-        { time: '2018', title: 'Started shipping', body: 'Learning by building real apps.' },
-        { time: '2026', title: 'Rebuilding depth', body: 'Returning to Android with clearer architecture.' },
-        { time: 'Future', title: 'Better systems', body: 'Designing code that stays understandable.' },
-      ],
-    };
-  }
-
-  if (layout === 'beforeAfter') {
-    return {
-      beforeTitle: 'Before',
-      beforeItems: ['Find View', 'Update View', 'Refresh Layout'],
-      afterTitle: 'After',
-      afterItems: ['Describe State', 'Render UI', 'Let Compose Update'],
-      transitionLabel: 'Mindset Shift',
-    };
-  }
-
-  if (layout === 'decisionMatrix') {
-    return {
-      question: 'Should loading logic live in UI, ViewModel, or Repository?',
-      options: [
-        {
-          title: 'UI',
-          pros: ['Easy to start'],
-          cons: ['Hard to test', 'Couples UI and logic'],
-        },
-        {
-          title: 'ViewModel',
-          pros: ['Owns screen state', 'Testable'],
-          cons: ['Can become too large'],
-        },
-        {
-          title: 'Repository',
-          pros: ['Owns data access'],
-          cons: ['Should not know UI state'],
-        },
-      ],
-      decision: 'Use ViewModel for screen state. Use Repository for data access.',
-    };
-  }
-
-  if (layout === 'pyramid') {
-    return {
-      levels: [
-        { title: 'Fundamentals', description: 'Language, platform, lifecycle' },
-        { title: 'Architecture', description: 'Boundaries and trade-offs' },
-        { title: 'Judgment', description: 'Choosing what scales' },
-      ],
-    };
-  }
-
-  if (layout === 'checklist') {
-    return {
-      heading: 'Before I call a ViewModel clean:',
-      items: [
-        'It exposes UI state',
-        'It handles user events',
-        'It does not know UI widgets',
-        'It delegates data work',
-        'It is easy to test',
-      ],
-    };
-  }
-
-  if (layout === 'metrics') {
-    return {
-      metrics: [
-        { label: 'Testing', before: 'Difficult', after: 'Focused' },
-        { label: 'UI Changes', before: 'Risky', after: 'Isolated' },
-        { label: 'Data Logic', before: 'Scattered', after: 'Centralized' },
-      ],
-    };
-  }
-  if (layout === 'projectHero') {
-    return {
-      description: 'A production-minded Android project built to make architecture visible.',
-      techStack: ['Jetpack Compose', 'MVVM', 'Hilt', 'Room'],
-      features: ['Clear state ownership', 'Offline-first data', 'Focused test seams'],
-      githubUrl: 'https://github.com/',
-      stats: { stars: 0, commits: 1, version: '1.0.0' },
-    };
-  }
-
-  if (layout === 'techStack') {
-    return {
-      categories: [
-        { title: 'UI', technologies: ['Compose', 'Material 3', 'Navigation'] },
-        { title: 'Architecture', technologies: ['MVVM', 'Repository', 'Hilt'] },
-        { title: 'Data', technologies: ['Room', 'Retrofit', 'Coroutines'] },
-      ],
-    };
-  }
-
-  if (layout === 'folderTree') {
-    return {
-      roots: [
-        {
-          name: 'app',
-          children: [{ name: 'feature', highlighted: true }, { name: 'core' }, { name: 'di' }],
-        },
-      ],
-    };
-  }
-
-  if (layout === 'projectOverview') {
-    return {
-      folderTree: [{ name: 'app', children: [{ name: 'feature' }, { name: 'core', highlighted: true }] }],
-      architectureNodes: ['UI', 'ViewModel', 'Use Case', 'Repository', 'Remote'],
-      techSummary: ['Compose', 'MVVM', 'Hilt', 'Room', 'Retrofit', 'Coroutines'],
-      notes: ['Feature-first boundaries', 'UI state stays in ViewModels', 'Data sources stay replaceable'],
-    };
-  }
-
-
-  if (layout === 'quoteHero') {
-    return {
-      heroStatement: 'Being a beginner again is not a weakness.',
-      supportText: 'It is a skill senior engineers need to keep practicing.',
-      points: ['Curiosity', 'Humility', 'Consistency'],
-    };
-  }
-
-  return {
-    statement: 'The code is only clean when the next change is easier.',
-    points: ['Own the state', 'Name the boundary', 'Protect the UI'],
-  };
 }
 
 function parseTimeline(value: string): TimelineLayoutData['events'] {
@@ -400,8 +228,8 @@ function LayoutDataFields({
   post,
   onChange,
 }: {
-  post: DevGraphicPost;
-  onChange: (data: DevGraphicPost['layoutData']) => void;
+  post: RenderablePost;
+  onChange: (data: RenderablePost['layoutData']) => void;
 }) {
   if (post.layout === 'comparison') {
     const data: ComparisonLayoutData = post.layoutData;
@@ -745,35 +573,21 @@ function LayoutDataFields({
 }
 
 export function EditorPanel({
+  projects,
+  projectIndex,
+  postIndex,
   post,
-  posts,
-  selectedIndex,
+  onSelectProject,
   onSelectPost,
   onPostChange,
   onExport,
   exportStatus,
 }: EditorPanelProps) {
-  const updatePost = (patch: Partial<DevGraphicPost>) => {
-    onPostChange({ ...post, ...patch } as DevGraphicPost);
-  };
+  const activeProject = projects[projectIndex];
+  const isV2 = post.template === 'v2';
 
-  const updateTemplate = (template: 'v1' | 'v2') => {
-    if (template === 'v2') {
-      onPostChange({
-        ...post,
-        template: 'v2',
-        seriesName: post.template === 'v2' ? post.seriesName : 'Modern Android in Practice',
-        projectName: post.template === 'v2' ? post.projectName : 'Notes App',
-        projectNumber: post.template === 'v2' ? post.projectNumber : 1,
-      } as DevGraphicPost);
-      return;
-    }
-
-    const v1Post = { ...post } as Record<string, unknown>;
-    delete v1Post.seriesName;
-    delete v1Post.projectName;
-    delete v1Post.projectNumber;
-    onPostChange({ ...v1Post, template: 'v1' } as unknown as DevGraphicPost);
+  const updatePost = (patch: Partial<RenderablePost>) => {
+    onPostChange({ ...post, ...patch } as RenderablePost);
   };
 
   const updateLayout = (layout: PostLayout) => {
@@ -781,11 +595,11 @@ export function EditorPanel({
       ...post,
       layout,
       layoutData: createDefaultLayoutData(layout),
-    } as DevGraphicPost);
+    } as RenderablePost);
   };
 
-  const updateLayoutData = (layoutData: DevGraphicPost['layoutData']) => {
-    onPostChange({ ...post, layoutData } as DevGraphicPost);
+  const updateLayoutData = (layoutData: RenderablePost['layoutData']) => {
+    onPostChange({ ...post, layoutData } as RenderablePost);
   };
 
   return (
@@ -800,26 +614,39 @@ export function EditorPanel({
 
       <div className="editor-intro">
         <p>
-          Design high-contrast developer graphics from reusable layouts, edit content locally,
-          and export clean PNGs.
+          Pick a series, pick a post, edit the content locally, and export a clean PNG.
         </p>
         <div className="editor-intro-meta" aria-label="Project capabilities">
+          <span>{projects.length} series</span>
           <span>16 layouts</span>
           <span>1080px wide</span>
-          <span>PNG export</span>
         </div>
       </div>
 
       <div className="editor-section">
         <label>
+          <span className="editor-label">Series / Project</span>
+          <select
+            className="editor-input"
+            value={projectIndex}
+            onChange={(event) => onSelectProject(Number(event.target.value))}
+          >
+            {projects.map((project, index) => (
+              <option key={project.meta.id} value={index}>
+                {projectOptionLabel(project)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
           <span className="editor-label">Post</span>
           <select
             className="editor-input"
-            value={selectedIndex}
+            value={postIndex}
             onChange={(event) => onSelectPost(Number(event.target.value))}
           >
-            {posts.map((option, index) => (
-              <option key={`${option.postNumber.current}-${option.title}`} value={index}>
+            {activeProject.posts.map((option, index) => (
+              <option key={option.id} value={index}>
                 {option.postNumber.current}/{option.postNumber.total} -{' '}
                 {option.title.split('\n')[0]}
               </option>
@@ -843,52 +670,45 @@ export function EditorPanel({
       <div className="editor-section">
         <label>
           <span className="editor-label">Template</span>
-          <select
+          <input
             className="editor-input"
-            value={post.template === 'v2' ? 'v2' : 'v1'}
-            onChange={(event) => updateTemplate(event.target.value as 'v1' | 'v2')}
-          >
-            <option value="v1">V1 - Android Comeback Journey</option>
-            <option value="v2">V2 - Engineering Portfolio</option>
-          </select>
+            value={isV2 ? 'V2 - Engineering Portfolio' : 'V1 - Learning Journey'}
+            readOnly
+            aria-readonly="true"
+          />
+          <span className="mt-2 block text-xs font-medium text-post-gray">
+            Set once in {activeProject.meta.id}/project.ts
+          </span>
         </label>
-        {post.template === 'v2' ? (
-          <>
+        <label>
+          <span className="editor-label">Series name</span>
+          <input
+            className="editor-input"
+            value={post.seriesName}
+            onChange={(event) => updatePost({ seriesName: event.target.value })}
+          />
+        </label>
+        {isV2 ? (
+          <div className="editor-grid">
             <label>
-              <span className="editor-label">Series name</span>
+              <span className="editor-label">Project number</span>
               <input
                 className="editor-input"
-                value={post.seriesName}
-                onChange={(event) =>
-                  onPostChange({ ...post, seriesName: event.target.value } as DevGraphicPost)
-                }
+                type="number"
+                min="1"
+                value={post.projectNumber ?? 1}
+                onChange={(event) => updatePost({ projectNumber: Number(event.target.value) })}
               />
             </label>
-            <div className="editor-grid">
-              <label>
-                <span className="editor-label">Project number</span>
-                <input
-                  className="editor-input"
-                  type="number"
-                  min="1"
-                  value={post.projectNumber ?? 1}
-                  onChange={(event) =>
-                    onPostChange({ ...post, projectNumber: Number(event.target.value) } as DevGraphicPost)
-                  }
-                />
-              </label>
-              <label>
-                <span className="editor-label">Project name</span>
-                <input
-                  className="editor-input"
-                  value={post.projectName ?? ''}
-                  onChange={(event) =>
-                    onPostChange({ ...post, projectName: event.target.value } as DevGraphicPost)
-                  }
-                />
-              </label>
-            </div>
-          </>
+            <label>
+              <span className="editor-label">Project name</span>
+              <input
+                className="editor-input"
+                value={post.projectName ?? ''}
+                onChange={(event) => updatePost({ projectName: event.target.value })}
+              />
+            </label>
+          </div>
         ) : null}
       </div>
 
@@ -963,10 +783,16 @@ export function EditorPanel({
             value={post.layout}
             onChange={(event) => updateLayout(event.target.value as PostLayout)}
           >
-            {layouts.map((layout) => (
-              <option key={layout} value={layout}>
-                {layout}
-              </option>
+            {layoutCategories.map((category) => (
+              <optgroup key={category} label={category}>
+                {layoutRegistry
+                  .filter((layout) => layout.category === category)
+                  .map((layout) => (
+                    <option key={layout.id} value={layout.id}>
+                      {layout.name}
+                    </option>
+                  ))}
+              </optgroup>
             ))}
           </select>
         </label>

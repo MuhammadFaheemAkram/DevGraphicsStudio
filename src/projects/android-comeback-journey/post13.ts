@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post13 = {
+export default definePost({
   title: 'THE\nARCHITECTURE\nLESSON',
   highlightWord: 'ARCHITECTURE',
   subtitle: 'Good architecture is about creating boundaries, not adding layers.',
@@ -32,6 +32,4 @@ const post13 = {
       ],
     },
   },
-} satisfies DevGraphicPost;
-
-export default post13;
+});

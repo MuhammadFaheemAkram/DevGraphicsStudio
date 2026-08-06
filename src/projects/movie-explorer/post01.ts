@@ -1,10 +1,6 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post01 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'Movie Explorer',
-  projectNumber: 1,
+export default definePost({
   title: 'MOVIE\nEXPLORER',
   highlightWord: 'EXPLORER',
   subtitle:
@@ -12,10 +8,6 @@ const post01 = {
   layout: 'projectHero',
   quote:
     'The best learning projects teach engineering, not just implementation.',
-  postNumber: {
-    current: 1,
-    total: 8,
-  },
   layoutData: {
     description:
       'Movie Explorer is a fully offline-capable learning project featuring trending movies, search, favorites, settings, fake networking, local persistence, and a complete MVVM architecture.',
@@ -66,7 +58,5 @@ I hope these posts help anyone learning modern Android development.
 What topic would you like me to cover first—architecture, testing, or state management?
 
 
-#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #OpenSource #MobileDevelopment #Hilt #Room #StateFlow #LearningInPublic`
-} satisfies DevGraphicPost;
-
-export default post01;
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #OpenSource #MobileDevelopment #Hilt #Room #StateFlow #LearningInPublic`,
+});

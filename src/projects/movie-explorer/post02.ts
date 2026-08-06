@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post02 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'Movie Explorer',
-  projectNumber: 1,
-
+export default definePost({
   title: 'THE\nTECH\nSTACK',
   highlightWord: 'STACK',
-
   subtitle:
     'Every technology was chosen to solve a specific engineering problem.',
-
   layout: 'techStack',
-
   quote:
     'A good tech stack is not about using the newest tools. It is about giving every tool a clear responsibility.',
-
-  postNumber: {
-    current: 2,
-    total: 8,
-  },
-
   layoutData: {
     categories: [
       {
@@ -109,7 +95,5 @@ In the next post, I’ll walk through the overall architecture and show how data
 🔗 Source code is available on GitHub (link in the comments).
 
 
-#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #Hilt #Room #StateFlow #AndroidDevelopment #OpenSource`
-} satisfies DevGraphicPost;
-
-export default post02;
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #Hilt #Room #StateFlow #AndroidDevelopment #OpenSource`,
+});

@@ -1,10 +1,6 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post01 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'SpendWise',
-  projectNumber: 3,
+export default definePost({
   title: 'SPEND\nWISE',
   highlightWord: 'WISE',
   subtitle:
@@ -12,10 +8,6 @@ const post01 = {
   layout: 'projectHero',
   quote:
     "Great software isn't defined by its screens—it's defined by the business problems it solves.",
-  postNumber: {
-    current: 1,
-    total: 7,
-  },
   layoutData: {
     description:
       'SpendWise is an offline-first personal finance tracker that manages transactions, budgets, accounts, reports, recurring payments, and financial insights while following a modern MVVM architecture.',
@@ -72,6 +64,4 @@ Rather than explaining Android basics again, this series will focus on solving r
 What feature do you think is the hardest part of building a finance application?
 
 #Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #OpenSource #Room #WorkManager #MobileDevelopment #LearningInPublic`,
-} satisfies DevGraphicPost;
-
-export default post01;
+});

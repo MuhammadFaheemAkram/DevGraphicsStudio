@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post03 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'Movie Explorer',
-  projectNumber: 1,
-
+export default definePost({
   title: 'PROJECT\nARCHITECTURE',
   highlightWord: 'ARCHITECTURE',
-
   subtitle:
     'A simple architecture where every layer has a clear responsibility.',
-
   layout: 'projectOverview',
-
   quote:
     "Good architecture makes future changes easier, not today's code longer.",
-
-  postNumber: {
-    current: 3,
-    total: 8,
-  },
-
   layoutData: {
     folderTree: [
       {
@@ -61,7 +47,6 @@ const post03 = {
       'Business logic stays outside composables',
     ],
   },
-
   linkedinContent:`Project 01 • Movie Explorer • Post 3/8
 
 Before writing features, I wanted a project structure that would still make sense after the app grows.
@@ -88,7 +73,5 @@ In the next post, I’ll show how I organized the folders so new features can be
 
 GitHub link is in the comments.
 
-#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #Room #Hilt #AndroidDevelopment`
-} satisfies DevGraphicPost;
-
-export default post03;
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #Room #Hilt #AndroidDevelopment`,
+});

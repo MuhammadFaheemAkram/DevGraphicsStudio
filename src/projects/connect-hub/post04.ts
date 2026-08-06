@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post04 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'ConnectHub',
-  projectNumber: 2,
-
+export default definePost({
   title: 'DATA\nFLOW',
   highlightWord: 'FLOW',
-
   subtitle:
     'Every user action follows a predictable path through the application.',
-
   layout: 'projectOverview',
-
   quote:
     'Good architecture is not about adding layers—it is about making every layer responsible for one thing.',
-
-  postNumber: {
-    current: 4,
-    total: 10,
-  },
-
   layoutData: {
     folderTree: [
       {
@@ -58,7 +44,6 @@ const post04 = {
       'Repository decides whether data comes from local or remote sources.',
     ],
   },
-
   linkedinContent: `🔄 ConnectHub — Understanding the Data Flow
 
 One of the biggest mindset shifts in modern Android development is treating the UI as a consumer of state rather than a place where business logic lives.
@@ -97,6 +82,4 @@ In the next post, I'll explain why I used a Fake API and how it helped me build 
 The complete project is open source, and I'll share the GitHub repository in the comments.
 
 #Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #StateFlow #RepositoryPattern #SoftwareArchitecture #OpenSource #MobileDevelopment #LearningInPublic`,
-} satisfies DevGraphicPost;
-
-export default post04;
+});

@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post02 = {
+export default definePost({
   title: 'ANDROID\n2018 VS\n2026',
   highlightWord: '2026',
   subtitle: 'The platform evolved far beyond new APIs.',
@@ -31,6 +31,4 @@ const post02 = {
     },
     centerLabel: 'EVOLUTION',
   },
-} satisfies DevGraphicPost;
-
-export default post02;
+});

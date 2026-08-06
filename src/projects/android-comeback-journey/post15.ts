@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post15 = {
+export default definePost({
   title: 'MY\nVIEWMODEL\nCHECKLIST',
   highlightWord: 'VIEWMODEL',
   subtitle: 'Five principles that completely changed how I design Android screens.',
@@ -18,6 +18,4 @@ const post15 = {
       '✓ Can be tested independently',
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post15;
+});

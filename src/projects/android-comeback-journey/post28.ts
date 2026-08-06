@@ -1,12 +1,11 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post28 = {
+export default definePost({
   title: 'MY VIEWMODEL\nCHECKLIST',
   highlightWord: 'VIEWMODEL',
   subtitle: 'Rules that keep screen logic maintainable.',
   layout: 'checklist',
   quote: 'A ViewModel becomes clean when its responsibility is clear.',
-  postNumber: { current: 28, total: 36 },
   layoutData: {
     heading: 'Before I call a ViewModel clean:',
     items: [
@@ -17,6 +16,4 @@ const post28 = {
       'It is easy to test',
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post28;
+});

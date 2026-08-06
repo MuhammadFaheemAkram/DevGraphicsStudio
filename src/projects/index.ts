@@ -1,0 +1,30 @@
+import type { Project } from '../types/post';
+import { androidComebackJourney } from './android-comeback-journey';
+import { movieExplorer } from './movie-explorer';
+import { connectHub } from './connect-hub';
+import { spendWise } from './spend-wise';
+
+/**
+ * The project registry — the single list the studio renders from, and the order
+ * of the studio's first dropdown.
+ *
+ * To add a project:
+ *   1. Copy `src/projects/_template` to `src/projects/<your-slug>`.
+ *   2. Fill in `project.ts`, then write `post01.ts`, `post02.ts`, …
+ *   3. Import its `index.ts` here and add it to the array below.
+ *
+ * Each entry decides its own canvas template through `meta.template`:
+ * the journey renders V1, portfolio projects render V2.
+ */
+export const projects: Project[] = [
+  androidComebackJourney,
+  movieExplorer,
+  connectHub,
+  spendWise,
+  // import { yourProject } from './your-project'; then add it here.
+];
+
+export const projectsById = new Map(projects.map((project) => [project.meta.id, project]));
+
+/** Every resolved post across every project — handy for counts and tooling. */
+export const allPosts = projects.flatMap((project) => project.posts);

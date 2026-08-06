@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post17 = {
+export default definePost({
   title: 'STATEFLOW\nIS NOT\nARCHITECTURE',
   highlightWord: 'ARCHITECTURE',
   subtitle: 'Libraries solve problems. Architecture defines responsibilities.',
@@ -34,6 +34,4 @@ const post17 = {
     decision:
       'Use modern tools inside a well-designed architecture—not instead of one.',
   },
-} satisfies DevGraphicPost;
-
-export default post17;
+});

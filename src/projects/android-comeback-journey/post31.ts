@@ -1,12 +1,11 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post31 = {
+export default definePost({
   title: 'ANDROID SCREEN\nREVIEW\nCHECKLIST',
   highlightWord: 'CHECKLIST',
   subtitle: 'The small checks that keep screens maintainable.',
   layout: 'checklist',
   quote: 'A screen is easier to change when its responsibilities are visible.',
-  postNumber: { current: 31, total: 36 },
   layoutData: {
     heading: 'Before a screen is ready:',
     items: [
@@ -17,6 +16,4 @@ const post31 = {
       'Preview data is easy to create',
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post31;
+});

@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post07 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'Movie Explorer',
-  projectNumber: 1,
-
+export default definePost({
   title: 'TESTING\nTHE\nPROJECT',
   highlightWord: 'TESTING',
-
   subtitle:
     'Building confidence by testing the most important parts of the application.',
-
   layout: 'checklist',
-
   quote:
     'Well-structured code naturally becomes easier to test.',
-
-  postNumber: {
-    current: 7,
-    total: 8,
-  },
-
   layoutData: {
     heading: 'What I tested in Movie Explorer:',
     items: [
@@ -55,7 +41,5 @@ The final post in this series will be a reflection on what I learned while build
 
 GitHub link is in the comments.
 
-#Android #JetpackCompose #Kotlin #Testing #JUnit #ComposeTesting #MVVM #SoftwareArchitecture #AndroidDevelopment`
-} satisfies DevGraphicPost;
-
-export default post07;
+#Android #JetpackCompose #Kotlin #Testing #JUnit #ComposeTesting #MVVM #SoftwareArchitecture #AndroidDevelopment`,
+});

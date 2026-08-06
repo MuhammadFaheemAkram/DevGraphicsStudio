@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post05 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'ConnectHub',
-  projectNumber: 2,
-
+export default definePost({
   title: 'WHY A\nFAKE\nAPI?',
   highlightWord: 'API',
-
   subtitle:
     'A production-style architecture without depending on a real backend.',
-
   layout: 'comparison',
-
   quote:
     'A learning project should teach architecture, not API integration problems.',
-
-  postNumber: {
-    current: 5,
-    total: 10,
-  },
-
   layoutData: {
     left: {
       title: 'Direct API Integration',
@@ -45,7 +31,6 @@ const post05 = {
 
     centerLabel: 'VS',
   },
-
   linkedinContent: `🌐 ConnectHub — Why I Used a Fake API
 
 One question I often get is:
@@ -79,6 +64,4 @@ In the next post, I'll show how ConnectHub combines local storage and remote dat
 The complete project is open source, and I'll share the GitHub repository in the comments.
 
 #Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #RepositoryPattern #SoftwareArchitecture #OpenSource #LearningInPublic`,
-} satisfies DevGraphicPost;
-
-export default post05;
+});

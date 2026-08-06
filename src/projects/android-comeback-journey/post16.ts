@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post16 = {
+export default definePost({
   title: 'AI NEEDS\nSTRONG\nFUNDAMENTALS',
   highlightWord: 'AI',
   subtitle: 'The better your foundation, the more valuable AI becomes.',
@@ -24,6 +24,4 @@ const post16 = {
       },
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post16;
+});

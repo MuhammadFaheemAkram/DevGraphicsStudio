@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post21 = {
+export default definePost({
   title: 'IS YOUR\nVIEWMODEL\nTOO BIG?',
   highlightWord: 'VIEWMODEL',
   subtitle: 'Five signs your ViewModel is taking on too many responsibilities.',
@@ -18,6 +18,4 @@ const post21 = {
       'Becomes difficult to unit test',
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post21;
+});

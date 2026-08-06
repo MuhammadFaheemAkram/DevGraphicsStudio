@@ -1,12 +1,11 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post36 = {
+export default definePost({
   title: 'SERVICE OR\nUSE CASE\nBOUNDARY?',
   highlightWord: 'BOUNDARY',
   subtitle: 'Architecture decisions get easier when responsibilities are named.',
   layout: 'decisionMatrix',
   quote: 'A boundary is useful only when it protects the next change.',
-  postNumber: { current: 36, total: 36 },
   layoutData: {
     question: 'Should this behavior live in a service, use case, or controller?',
     options: [
@@ -28,6 +27,4 @@ const post36 = {
     ],
     decision: 'Use cases own application intent. Services support reusable capabilities.',
   },
-} satisfies DevGraphicPost;
-
-export default post36;
+});

@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post06 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'ConnectHub',
-  projectNumber: 2,
-
+export default definePost({
   title: 'OFFLINE\nFIRST\nDATA',
   highlightWord: 'OFFLINE',
-
   subtitle:
     'Local storage and remote data work together instead of competing.',
-
   layout: 'architecture',
-
   quote:
     'The best network request is the one your user never has to wait for.',
-
-  postNumber: {
-    current: 6,
-    total: 10,
-  },
-
   layoutData: {
     left: {
       title: 'Remote Layer',
@@ -45,7 +31,6 @@ const post06 = {
       ],
     },
   },
-
   linkedinContent: `📦 ConnectHub — Building an Offline-First App
 
 One lesson I learned while building ConnectHub is that users shouldn't have to think about where their data comes from.
@@ -73,6 +58,4 @@ In the next post, I'll explain how StateFlow helps keep the UI reactive while ma
 The complete project is open source, and I'll share the GitHub repository in the comments.
 
 #Android #AndroidDevelopment #JetpackCompose #Kotlin #Room #DataStore #MVVM #RepositoryPattern #OfflineFirst #SoftwareArchitecture #OpenSource #LearningInPublic`,
-} satisfies DevGraphicPost;
-
-export default post06;
+});

@@ -1,12 +1,11 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post29 = {
+export default definePost({
   title: 'WHAT CLEAN\nARCHITECTURE\nIMPROVED',
   highlightWord: 'IMPROVED',
   subtitle: 'Not more layers. Better change management.',
   layout: 'metrics',
   quote: 'Architecture pays off when requirements change.',
-  postNumber: { current: 29, total: 36 },
   layoutData: {
     metrics: [
       { label: 'Testing', before: 'Difficult', after: 'Focused' },
@@ -14,6 +13,4 @@ const post29 = {
       { label: 'Data Logic', before: 'Scattered', after: 'Centralized' },
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post29;
+});

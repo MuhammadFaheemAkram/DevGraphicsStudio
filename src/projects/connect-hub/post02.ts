@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post02 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'ConnectHub',
-  projectNumber: 2,
-
+export default definePost({
   title: 'WHY THIS\nTECH\nSTACK?',
   highlightWord: 'STACK',
-
   subtitle:
     'Every technology was selected to solve a specific engineering problem.',
-
   layout: 'techStack',
-
   quote:
     'A good tech stack is a collection of responsibilities, not a collection of libraries.',
-
-  postNumber: {
-    current: 2,
-    total: 10,
-  },
-
   layoutData: {
     categories: [
       {
@@ -72,7 +58,6 @@ const post02 = {
       },
     ],
   },
-
   linkedinContent: `🛠️ ConnectHub — Why This Tech Stack?
 
 When building ConnectHub, I didn't choose technologies because they were popular.
@@ -100,6 +85,4 @@ In the next post, I'll walk through how I organized the project structure to kee
 The complete project is open source, and I'll share the GitHub repository in the comments.
 
 #Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #StateFlow #Room #Hilt #OpenSource #MobileDevelopment #LearningInPublic`,
-} satisfies DevGraphicPost;
-
-export default post02;
+});

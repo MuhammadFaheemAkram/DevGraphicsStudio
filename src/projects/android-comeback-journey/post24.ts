@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post24 = {
+export default definePost({
   title: 'THE\nCOMEBACK\nCONTINUES',
   highlightWord: 'COMEBACK',
   subtitle: "Twenty-four posts later, the biggest lesson wasn't about Android—it was about continuous learning.",
@@ -17,6 +17,4 @@ const post24 = {
       'Learning never stops',
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post24;
+});

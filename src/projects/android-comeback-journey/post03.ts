@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post03 = {
+export default definePost({
   title: 'WHY\nKOTLIN\nIMPRESSED ME',
   highlightWord: 'KOTLIN',
   subtitle: 'The language that changed how I write Android apps.',
@@ -16,6 +16,4 @@ const post03 = {
       'Coroutines',
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post03;
+});

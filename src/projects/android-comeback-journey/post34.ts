@@ -1,12 +1,11 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post34 = {
+export default definePost({
   title: 'A CLEAN API\nREQUEST\nPATH',
   highlightWord: 'API',
   subtitle: 'Backend code becomes easier when each step has one job.',
   layout: 'flow',
   quote: 'Reliable systems are built from boring, explicit paths.',
-  postNumber: { current: 34, total: 36 },
   layoutData: {
     steps: [
       { label: 'Route', detail: 'Accept the request' },
@@ -16,6 +15,4 @@ const post34 = {
       { label: 'Response', detail: 'Return a stable contract' },
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post34;
+});

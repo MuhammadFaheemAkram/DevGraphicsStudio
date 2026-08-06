@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post08 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'Movie Explorer',
-  projectNumber: 1,
-
+export default definePost({
   title: 'LESSONS\nLEARNED',
   highlightWord: 'LEARNED',
-
   subtitle:
     'Building the project changed how I think about Android development.',
-
   layout: 'reflection',
-
   quote:
     'Every project should improve the way you build the next one.',
-
-  postNumber: {
-    current: 8,
-    total: 8,
-  },
-
   layoutData: {
     statement:
       'Movie Explorer taught me that good architecture is about clear responsibilities, not more layers.',
@@ -58,7 +44,5 @@ This wraps up Project 01.
 
 In the next project, I’ll explore a different Android challenge and continue applying the same engineering principles in a new context.
 
-#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #OpenSource #LearningInPublic`
-} satisfies DevGraphicPost;
-
-export default post08;
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #OpenSource #LearningInPublic`,
+});

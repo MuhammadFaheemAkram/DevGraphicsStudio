@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post01 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'ConnectHub',
-  projectNumber: 2,
-
+export default definePost({
   title: 'CONNECT\nHUB',
   highlightWord: 'CONNECT',
-
   subtitle:
     'A production-inspired Android app built to explore scalable architecture.',
-
   layout: 'projectHero',
-
   quote:
     'Architecture is what allows features to grow without growing complexity.',
-
-  postNumber: {
-    current: 1,
-    total: 10,
-  },
-
   layoutData: {
     description:
       'ConnectHub is an open-source Android project that simulates a modern social platform while demonstrating scalable MVVM architecture, offline-first data flow, feature-based organization, and production-inspired engineering practices.',
@@ -44,7 +30,6 @@ const post01 = {
       'Testing',
     ],
   },
-
   linkedinContent: `🚀 Project 02 — ConnectHub
 
 Movie Explorer taught me how to build a modern Android application.
@@ -74,6 +59,4 @@ The complete project is open source, and I'll share the GitHub repository in the
 If you were building a production Android app today, which engineering topic would you want to explore first?
 
 #Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #OpenSource #MobileDevelopment #StateFlow #Room #Hilt #LearningInPublic`,
-} satisfies DevGraphicPost;
-
-export default post01;
+});

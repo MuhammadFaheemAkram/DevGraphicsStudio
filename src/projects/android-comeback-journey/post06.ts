@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post06 = {
+export default definePost({
   title: 'NULL\nSAFETY\nMATTERS',
   highlightWord: 'NULL',
   subtitle: 'One Kotlin feature that immediately won me over.',
@@ -16,6 +16,4 @@ const post06 = {
 println(name?.length)`,
     caption: 'The compiler encourages safer code.',
   },
-} satisfies DevGraphicPost;
-
-export default post06;
+});

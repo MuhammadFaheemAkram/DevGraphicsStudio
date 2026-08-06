@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post06 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'Movie Explorer',
-  projectNumber: 1,
-
+export default definePost({
   title: 'FAKE API\nREAL\nARCHITECTURE',
   highlightWord: 'ARCHITECTURE',
-
   subtitle:
     'A fake backend helped me focus on architecture before integrating real network calls.',
-
   layout: 'comparison',
-
   quote:
     'Build the architecture first. Replace the data source later.',
-
-  postNumber: {
-    current: 6,
-    total: 8,
-  },
-
   layoutData: {
     left: {
       title: 'Fake API',
@@ -43,7 +29,6 @@ const post06 = {
     },
     centerLabel: '→',
   },
-
   linkedinContent:`Project 01 • Movie Explorer • Post 6/8
 
 One of my goals with Movie Explorer was to go beyond building screens and spend time testing the architecture.
@@ -71,7 +56,5 @@ The final post in this series will be a reflection on what I learned while build
 GitHub link is in the comments.
 
 
-#Android #JetpackCompose #Kotlin #Testing #JUnit #ComposeTesting #MVVM #SoftwareArchitecture #AndroidDevelopment`
-} satisfies DevGraphicPost;
-
-export default post06;
+#Android #JetpackCompose #Kotlin #Testing #JUnit #ComposeTesting #MVVM #SoftwareArchitecture #AndroidDevelopment`,
+});

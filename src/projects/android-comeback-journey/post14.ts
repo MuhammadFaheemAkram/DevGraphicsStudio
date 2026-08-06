@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post14 = {
+export default definePost({
   title: 'THE BIGGEST\nMISTAKE I MADE\nWITH COMPOSE',
   highlightWord: 'COMPOSE',
   subtitle: 'I kept thinking in XML instead of embracing a declarative mindset.',
@@ -27,6 +27,4 @@ const post14 = {
     ],
     transitionLabel: 'MINDSET SHIFT',
   },
-} satisfies DevGraphicPost;
-
-export default post14;
+});

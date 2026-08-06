@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post23 = {
+export default definePost({
   title: 'IF I STARTED\nANDROID\nTODAY',
   highlightWord: 'TODAY',
   subtitle: "The learning roadmap I'd recommend after rebuilding my own Android foundation.",
@@ -37,6 +37,4 @@ const post23 = {
       },
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post23;
+});

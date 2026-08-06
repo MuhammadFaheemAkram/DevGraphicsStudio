@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post07 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'ConnectHub',
-  projectNumber: 2,
-
+export default definePost({
   title: 'STATE\nOVER\nEVENTS',
   highlightWord: 'STATE',
-
   subtitle:
     'Modern Android apps become simpler when the UI observes state instead of controlling it.',
-
   layout: 'comparison',
-
   quote:
     'When the UI becomes a reflection of state, bugs become easier to reason about.',
-
-  postNumber: {
-    current: 7,
-    total: 10,
-  },
-
   layoutData: {
     left: {
       title: 'Imperative UI',
@@ -45,7 +31,6 @@ const post07 = {
 
     centerLabel: 'VS',
   },
-
   linkedinContent: `⚡ ConnectHub — Why I Chose State-Driven UI
 
 One of the biggest lessons from building ConnectHub wasn't learning a new library.
@@ -87,6 +72,4 @@ In the next post, I'll share how I tested ConnectHub and why testing each archit
 The complete project is open source, and I'll share the GitHub repository in the comments.
 
 #Android #AndroidDevelopment #JetpackCompose #Kotlin #StateFlow #MVVM #SoftwareArchitecture #OpenSource #MobileDevelopment #LearningInPublic`,
-} satisfies DevGraphicPost;
-
-export default post07;
+});

@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post11 = {
+export default definePost({
   title: 'THE MOMENT\nJETPACK COMPOSE\nFINALLY CLICKED',
   highlightWord: 'JETPACK COMPOSE',
   subtitle: 'It clicked when I stopped asking how to update the UI.',
@@ -30,6 +30,4 @@ const post11 = {
     },
     centerLabel: 'MINDSET SHIFT',
   },
-} satisfies DevGraphicPost;
-
-export default post11;
+});

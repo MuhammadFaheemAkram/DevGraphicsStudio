@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post10 = {
+export default definePost({
   title: 'THINKING IN\nSTATEFLOW',
   highlightWord: 'STATEFLOW',
   subtitle: 'The concept that changed how I think about UI.',
@@ -16,6 +16,4 @@ const post10 = {
       'UI',
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post10;
+});

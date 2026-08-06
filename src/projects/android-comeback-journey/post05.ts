@@ -1,14 +1,14 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post05 = {
-    title: 'FLUTTER\nVS\nCOMPOSE',
-    highlightWord: 'VS',
-    subtitle: 'Two excellent frameworks with different strengths.',
-    layout: 'comparison',
-    quote:
+export default definePost({
+  title: 'FLUTTER\nVS\nCOMPOSE',
+  highlightWord: 'VS',
+  subtitle: 'Two excellent frameworks with different strengths.',
+  layout: 'comparison',
+  quote:
         'Great engineers learn from multiple ecosystems.',
-    postNumber: { current: 5, total: 24 },
-    layoutData: {
+  postNumber: { current: 5, total: 24 },
+  layoutData: {
         left: {
             title: 'Flutter',
             body: [
@@ -29,6 +29,4 @@ const post05 = {
         },
         centerLabel: 'COMPARE',
     },
-} satisfies DevGraphicPost;
-
-export default post05;
+});

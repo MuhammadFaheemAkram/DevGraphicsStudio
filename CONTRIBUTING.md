@@ -69,9 +69,10 @@ Improve README layout documentation
 3. Add the typed post union.
 4. Create the layout component in `src/layouts/`.
 5. Wire the component in `src/renderer/PostRenderer.tsx`.
-6. Add editor defaults in `src/components/EditorPanel.tsx`.
-7. Add at least one sample post in `src/posts/`.
-8. Verify the layout has no overflow at 1080px wide.
+6. Add starter content to `createDefaultLayoutData` in `src/lib/factories.ts`.
+7. Describe the layout in `src/lib/layoutRegistry.ts` so the editor lists it.
+8. Add at least one sample post in a project under `src/projects/`.
+9. Verify the layout has no overflow at 1080px wide.
 
 ## Pull Request Checklist
 

@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post20 = {
+export default definePost({
   title: 'IS MY CODE\nEASY TO\nUNDERSTAND?',
   highlightWord: 'UNDERSTAND',
   subtitle: 'The most important question I ask before calling a feature complete.',
@@ -19,6 +19,4 @@ const post20 = {
       'Self-Explanatory',
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post20;
+});

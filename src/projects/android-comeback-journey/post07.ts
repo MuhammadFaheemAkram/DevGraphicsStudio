@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post07 = {
+export default definePost({
   title: 'DATA\nCLASSES\nSIMPLIFIED',
   highlightWord: 'DATA',
   subtitle: 'Less boilerplate. Better readability.',
@@ -29,6 +29,4 @@ const post07 = {
     },
     centerLabel: 'LESS CODE',
   },
-} satisfies DevGraphicPost;
-
-export default post07;
+});

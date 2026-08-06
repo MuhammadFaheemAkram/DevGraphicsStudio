@@ -70,13 +70,36 @@ npm run preview
 
 ```text
 src/
+  brand.ts       Author, role, link, header badges, default series names
   components/    Shared UI building blocks for the editor and exported graphic
   layouts/       Reusable post layout renderers
-  posts/         Type-safe sample post data
+  lib/           definePost/defineProject factories and the layout registry
+  projects/      One folder per series: metadata + post files
   renderer/      Canvas renderer that maps post data to visual output
-  types/         DevGraphicPost model, layout unions, and layout data interfaces
+  types/         Post model, project metadata, and layout data interfaces
   styles.css     Tailwind component classes and design-system styles
 ```
+
+Every series — the finished journey and each portfolio project — lives in its own
+folder under `src/projects/`:
+
+```text
+src/projects/
+  index.ts                    The registry: the studio's first dropdown, in order
+  _template/                  Copy this folder to start a new project
+  android-comeback-journey/    36 posts, V1 template
+  movie-explorer/              Project 01, V2 template
+  connect-hub/                 Project 02, V2 template
+  spend-wise/                  Project 03, V2 template
+    project.ts                Metadata: name, template, number, series, planned total
+    index.ts                  Bundles the posts, in publish order
+    post01.ts …               One file per post — content only
+```
+
+`project.ts` is the single place series metadata is written. `defineProject`
+merges it into every post and derives each post's `1/N` number from list order,
+so post files never repeat the template, series name, project name, project
+number, or post number.
 
 Important root files:
 
@@ -90,75 +113,92 @@ Important root files:
 
 ## Creating a New Post
 
-1. Create a new file in `src/posts/`.
-
-Example:
+1. Add a file to the project's folder, named after its position in the series.
 
 ```text
-src/posts/post41.ts
+src/projects/movie-explorer/post09.ts
 ```
 
-2. Import the post type.
+2. Author the content with `definePost`. Choose a `layout`; TypeScript then
+   requires the matching `layoutData` shape.
 
 ```ts
-import type { DevGraphicPost } from '../types/post';
-```
+import { definePost } from '../../lib/factories';
 
-3. Choose a layout.
-
-```ts
-const post41 = {
+export default definePost({
   title: 'THE CLEAN\nAPI BOUNDARY',
   highlightWord: 'API',
   subtitle: 'A small contract can protect a large system.',
   layout: 'decisionMatrix',
   quote: 'Good boundaries make future changes less expensive.',
-  postNumber: { current: 37, total: 37 },
   layoutData: {
     question: 'Where should response mapping live?',
     options: [
-      {
-        title: 'Controller',
-        pros: ['Fast to wire'],
-        cons: ['Leaks transport concerns'],
-      },
-      {
-        title: 'Use Case',
-        pros: ['Keeps policy explicit'],
-        cons: ['Needs clear ownership'],
-      },
-      {
-        title: 'Repository',
-        pros: ['Centralizes data mapping'],
-        cons: ['Can hide business rules'],
-      },
+      { title: 'Controller', pros: ['Fast to wire'], cons: ['Leaks transport concerns'] },
+      { title: 'Use Case', pros: ['Keeps policy explicit'], cons: ['Needs clear ownership'] },
+      { title: 'Repository', pros: ['Centralizes data mapping'], cons: ['Can hide business rules'] },
     ],
     decision: 'Map transport data near the boundary. Keep business decisions explicit.',
   },
-} satisfies DevGraphicPost;
-
-export default post41;
+  linkedinContent: `Your ready-to-publish caption. Plain text and hashtags only.`,
+});
 ```
 
-4. Refresh the application.
-
-Posts are loaded automatically with:
+3. Register it in the project's `index.ts`.
 
 ```ts
-import.meta.glob('./posts/post*.ts')
+import post09 from './post09';
+
+export const movieExplorer = defineProject(movieExplorerMeta, [
+  post01,
+  // …
+  post09,
+]);
 ```
 
-5. Select the post in the editor.
+The post's number comes from this list, so `post09` renders as `9/N`. Override
+`postNumber` in the post file only when already-published numbering must not
+shift.
 
-6. Review spacing and text length.
+4. Refresh the studio, pick the series and the post, then review spacing and
+   text length.
 
-7. Click **Export PNG**.
-
-The exported filename follows the post number:
+5. Click **Export PNG**. The filename includes the project slug:
 
 ```text
-post-41.png
+movie-explorer-post-09.png
 ```
+
+Deep-link straight to any post with `?project=<slug>&post=<number>`:
+
+```text
+http://127.0.0.1:5173/?project=movie-explorer&post=9
+```
+
+## Creating a New Project
+
+1. Copy `src/projects/_template` to `src/projects/<your-slug>`.
+2. Fill in `project.ts` — `id`, `name`, `template: 'v2'`, and `number`. Add
+   `postTotal` while the series is in progress so posts render as `x/8` before
+   all eight exist.
+3. Write `post01.ts`, `post02.ts`, … and list them in `index.ts`.
+4. Register the project in `src/projects/index.ts`:
+
+```ts
+import { yourProject } from './your-project';
+
+export const projects: Project[] = [
+  androidComebackJourney,
+  movieExplorer,
+  connectHub,
+  spendWise,
+  yourProject,
+];
+```
+
+The project appears in the studio's first dropdown, and its posts become the
+only options in the second one.
+
 
 ## Supported Layouts
 
@@ -369,50 +409,59 @@ layoutData: {
 
 ## Template Versions
 
-DevGraphics Studio includes two compatible template variants. Existing Android Comeback Journey posts stay on V1; new project posts can opt into V2 without changing a layout component.
+DevGraphics Studio includes two compatible template variants. A series picks its
+template once, in `project.ts`, and every post in that series inherits it — no
+layout component changes, no per-post flags.
 
 ### Template V1
 
-V1 is the completed Android Comeback Journey presentation. It remains the default for every existing post and keeps its original branding:
+V1 is the completed Android Comeback Journey presentation:
 
 - `Learning Journey` in the header
 - `Android Comeback Journey` in the footer
+- no project badge
+
+```ts
+// src/projects/android-comeback-journey/project.ts
+export const androidComebackJourneyMeta: ProjectMeta = {
+  id: 'android-comeback-journey',
+  name: 'Android Comeback Journey',
+  template: 'v1',
+  seriesName: 'Android Comeback Journey',
+  postTotal: 36,
+};
+```
 
 ### Template V2
 
-V2 is the portfolio presentation for project-focused content. It keeps the same visual system while using `Engineering Portfolio` in the header and a custom permanent series name in the footer. Pair `projectName` and `projectNumber` to render the compact project badge; omit both to hide it cleanly.
-
-`src/posts/post37.ts` is the first V2 example: Project 01, Notes App, post 1 of 4.
+V2 is the portfolio presentation for project-focused content. It keeps the same
+visual system while using `Engineering Portfolio` in the header, a permanent
+series name in the footer, and the compact `Project NN / Name` badge in the
+top-right corner. Set `number` to render the badge; omit it to hide it cleanly.
 
 ```ts
-import type { DevGraphicPost } from '../types/post';
-
-const project01Post01 = {
+// src/projects/movie-explorer/project.ts
+export const movieExplorerMeta: ProjectMeta = {
+  id: 'movie-explorer',
+  name: 'Movie Explorer',
   template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'Notes App',
-  projectNumber: 1,
-  title: 'NOTES APP\nPROJECT\nOVERVIEW',
-  highlightWord: 'OVERVIEW',
-  subtitle: 'A focused Android project built to practice maintainable boundaries.',
-  layout: 'projectHero',
-  quote: 'The best portfolio projects make your engineering decisions easy to inspect.',
-  postNumber: { current: 1, total: 4 },
-  layoutData: {
-    description: 'A local-first notes app with deliberate state ownership and a small, testable data layer.',
-    techStack: ['Jetpack Compose', 'MVVM', 'Hilt', 'Room', 'Coroutines'],
-    features: [
-      'Create, edit, archive, and search notes',
-      'Single source of truth for screen state',
-      'Offline-first storage with clear boundaries',
-    ],
-  },
-} satisfies DevGraphicPost;
-
-export default project01Post01;
+  number: 1,
+  // seriesName defaults to BRAND.series ("Modern Android in Practice")
+};
 ```
 
-V2 post numbers are per project, so Project 02 can also start at `postNumber: { current: 1, total: 6 }`.
+Post numbers are per project, so every project starts again at `1/N`.
+
+### Post Numbering
+
+`postNumber` is derived, in this order of precedence:
+
+1. An explicit `postNumber` in the post file — used to freeze already-published
+   numbering. Comeback Journey posts 1–24 went out as `x/24` before the series
+   grew to 36, so those files keep the override.
+2. `meta.postTotal` — the planned length of a series still in progress
+   (SpendWise renders `1/7` and `2/7` with only two posts written).
+3. The number of posts in the project.
 
 
 ## Customization
@@ -442,10 +491,11 @@ Current fonts:
 
 ### Change Branding
 
-Edit:
+Edit `src/brand.ts` — it holds the footer author, role, and link, the header
+badges for both templates, and the default series names. `src/components/Header.tsx`
+and `src/components/Footer.tsx` read from it, so nothing else needs changing.
 
-- `src/components/Header.tsx` for top badges
-- `src/components/Footer.tsx` for author, role, link, and series title
+Per-series overrides live in that project's `project.ts` (`seriesName`).
 
 ### Add a Layout
 
@@ -454,8 +504,9 @@ Edit:
 3. Add the typed post union.
 4. Create a component in `src/layouts/`.
 5. Wire it in `src/renderer/PostRenderer.tsx`.
-6. Add editor defaults in `src/components/EditorPanel.tsx`.
-7. Add a sample post in `src/posts/`.
+6. Add starter content to `createDefaultLayoutData` in `src/lib/factories.ts`.
+7. Describe it in `src/lib/layoutRegistry.ts` so the editor's picker lists it.
+8. Add a sample post in a project under `src/projects/`.
 
 ### Add Themes
 

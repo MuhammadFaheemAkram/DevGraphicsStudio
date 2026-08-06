@@ -1,27 +1,13 @@
-import type { DevGraphicPost } from '../../../types/post';
+import { definePost } from '../../lib/factories';
 
-const post02 = {
-  template: 'v2',
-  seriesName: 'Modern Android in Practice',
-  projectName: 'SpendWise',
-  projectNumber: 3,
-
+export default definePost({
   title: 'BUSINESS\nLOGIC\nFIRST',
   highlightWord: 'BUSINESS',
-
   subtitle:
     'Financial calculations belong in the domain layer, not inside the UI.',
-
   layout: 'architecture',
-
   quote:
     'Good architecture protects business rules from UI changes.',
-
-  postNumber: {
-    current: 2,
-    total: 7,
-  },
-
   layoutData: {
     left: {
       title: 'Business Rules',
@@ -45,7 +31,6 @@ const post02 = {
       ],
     },
   },
-
   linkedinContent: `💰 SpendWise — Business Logic Before UI
 
 While building SpendWise, I realized something important:
@@ -74,6 +59,4 @@ One lesson from this project is that a well-designed architecture isn't about ad
 The complete project is open source, and I'll share the GitHub repository in the comments.
 
 #Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #CleanArchitecture #Room #RepositoryPattern #SoftwareArchitecture #OpenSource #LearningInPublic`,
-} satisfies DevGraphicPost;
-
-export default post02;
+});

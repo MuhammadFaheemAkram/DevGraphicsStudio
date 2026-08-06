@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post18 = {
+export default definePost({
   title: 'DESIGN FOR\nFAILURE\nFIRST',
   highlightWord: 'FAILURE',
   subtitle: 'Reliable apps are designed around the user, not the network.',
@@ -17,6 +17,4 @@ const post18 = {
       'Remote API',
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post18;
+});

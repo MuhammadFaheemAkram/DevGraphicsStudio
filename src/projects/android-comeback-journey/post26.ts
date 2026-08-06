@@ -1,12 +1,11 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post26 = {
+export default definePost({
   title: 'WHERE SHOULD\nTHIS LOGIC\nLIVE?',
   highlightWord: 'LOGIC',
   subtitle: 'Architecture is often a placement decision.',
   layout: 'decisionMatrix',
   quote: 'Good architecture is knowing where decisions belong.',
-  postNumber: { current: 26, total: 36 },
   layoutData: {
     question: 'Should loading logic live in UI, ViewModel, or Repository?',
     options: [
@@ -28,6 +27,4 @@ const post26 = {
     ],
     decision: 'Use ViewModel for screen state. Use Repository for data access.',
   },
-} satisfies DevGraphicPost;
-
-export default post26;
+});

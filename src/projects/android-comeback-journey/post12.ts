@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post12 = {
+export default definePost({
   title: 'ANDROID\nVS\nFLUTTER',
   highlightWord: 'VS',
   subtitle: 'What each ecosystem does better from a mobile engineer’s perspective.',
@@ -31,6 +31,4 @@ const post12 = {
     },
     centerLabel: 'TRADE-OFFS',
   },
-} satisfies DevGraphicPost;
-
-export default post12;
+});

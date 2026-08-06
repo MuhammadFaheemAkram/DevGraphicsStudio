@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post09 = {
+export default definePost({
   title: 'WHY\nCOROUTINES\nCLICKED',
   highlightWord: 'COROUTINES',
   subtitle: 'Asynchronous programming finally felt natural.',
@@ -16,6 +16,4 @@ const post09 = {
       { label: 'Done' },
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post09;
+});

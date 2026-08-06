@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post19 = {
+export default definePost({
   title: 'CLEAN\nARCHITECTURE\nIS NOT THIS',
   highlightWord: 'ARCHITECTURE',
   subtitle: 'It is not about more layers. It is about better boundaries.',
@@ -27,6 +27,4 @@ const post19 = {
     ],
     transitionLabel: 'MINDSET SHIFT',
   },
-} satisfies DevGraphicPost;
-
-export default post19;
+});

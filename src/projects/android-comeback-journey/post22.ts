@@ -1,6 +1,6 @@
-import type { DevGraphicPost } from '../types/post';
+import { definePost } from '../../lib/factories';
 
-const post22 = {
+export default definePost({
   title: 'FROM\nCODING TO\nENGINEERING',
   highlightWord: 'ENGINEERING',
   subtitle: 'Writing code is the beginning. Designing systems is the next step.',
@@ -24,6 +24,4 @@ const post22 = {
       },
     ],
   },
-} satisfies DevGraphicPost;
-
-export default post22;
+});
