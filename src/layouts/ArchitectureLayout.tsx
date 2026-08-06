@@ -53,7 +53,7 @@ export function ArchitectureLayout({ data }: ArchitectureLayoutProps) {
     return (
       <div className="grid w-full grid-cols-3 items-stretch gap-6">
         <FlowColumn column={data.left} showConnectors={false} />
-        <div className="flex items-center">
+        <div className="flex items-center justify-center">
           <div className="center-statement whitespace-pre-line">{data.center}</div>
         </div>
         <FlowColumn column={data.right} showConnectors />

@@ -8,8 +8,8 @@ import type { DevGraphicPost } from './types/post';
 interface PostModule {
   default: DevGraphicPost;
 }
-//'./posts/*.ts',
-const postModules = import.meta.glob<PostModule>(['./posts/projects/connecthub/*.ts'], { eager: true });
+
+const postModules = import.meta.glob<PostModule>(['./posts/*.ts', './posts/projects/movie_explorer/*.ts', './posts/projects/connecthub/*.ts', './posts/projects/spendwise/*.ts'], { eager: true });
 
 const posts = Object.values(postModules)
   .map((module) => module.default)

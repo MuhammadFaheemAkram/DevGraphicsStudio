@@ -3,113 +3,77 @@ import type { DevGraphicPost } from '../../../types/post';
 const post02 = {
   template: 'v2',
   seriesName: 'Modern Android in Practice',
-  projectName: 'Movie Explorer',
-  projectNumber: 1,
+  projectName: 'SpendWise',
+  projectNumber: 3,
 
-  title: 'THE\nTECH\nSTACK',
-  highlightWord: 'STACK',
+  title: 'BUSINESS\nLOGIC\nFIRST',
+  highlightWord: 'BUSINESS',
 
   subtitle:
-    'Every technology was chosen to solve a specific engineering problem.',
+    'Financial calculations belong in the domain layer, not inside the UI.',
 
-  layout: 'techStack',
+  layout: 'architecture',
 
   quote:
-    'A good tech stack is not about using the newest tools. It is about giving every tool a clear responsibility.',
+    'Good architecture protects business rules from UI changes.',
 
   postNumber: {
     current: 2,
-    total: 8,
+    total: 7,
   },
 
   layoutData: {
-    categories: [
-      {
-        title: 'UI',
-        technologies: [
-          'Jetpack Compose',
-          'Material 3',
-          'Navigation Compose',
-        ],
-      },
-      {
-        title: 'Architecture',
-        technologies: [
-          'MVVM',
-          'Repository Pattern',
-          'Use Cases',
-        ],
-      },
-      {
-        title: 'State',
-        technologies: [
-          'StateFlow',
-          'Coroutines',
-        ],
-      },
-      {
-        title: 'Persistence',
-        technologies: [
-          'Room',
-          'DataStore',
-        ],
-      },
-      {
-        title: 'Dependency Injection',
-        technologies: [
-          'Hilt',
-        ],
-      },
-      {
-        title: 'Quality',
-        technologies: [
-          'JUnit',
-          'Compose UI Tests',
-        ],
-      },
-    ],
+    left: {
+      title: 'Business Rules',
+      items: [
+        'Budget Progress',
+        'Account Balance',
+        'Income vs Expense',
+        'Monthly Summary',
+      ],
+    },
+
+    center: 'Repository',
+
+    right: {
+      title: 'Persistence',
+      items: [
+        'Room Database',
+        'Fake API',
+        'DataStore',
+        'Flow Updates',
+      ],
+    },
   },
-  linkedinContent:`Project 01 • Movie Explorer • Post 2/8
 
-When I started building Movie Explorer, I didn’t want to add technologies just because they’re popular.
+  linkedinContent: `💰 SpendWise — Business Logic Before UI
 
-I wanted every tool to have a clear responsibility.
+While building SpendWise, I realized something important:
 
-Here’s the stack I used:
+A finance app is driven by business rules—not screens.
 
-🎨 UI
-- Jetpack Compose
-- Material 3
-- Navigation Compose
+Features like budget tracking, account balances, and monthly summaries aren't UI concerns. They're domain logic.
 
-🏗️ Architecture
-- MVVM
-- Repository Pattern
-- Use Cases
+To keep those rules maintainable, I separated responsibilities:
 
-⚡ State Management
-- StateFlow
-- Kotlin Coroutines
+- The domain layer defines how financial calculations work.
+- The Repository coordinates data from Room, DataStore, and the Fake API.
+- The UI simply observes state and renders it.
 
-💾 Persistence
-- Room
-- DataStore
+This means a dashboard card never calculates a balance itself. It only displays the value produced by the business layer.
 
-🧩 Dependency Injection
-- Hilt
+Keeping calculations out of the UI has several advantages:
 
-✅ Quality
-- JUnit
-- Compose UI Testing
+- Business rules are easier to test.
+- Screens stay simple and focused.
+- Logic can be reused across multiple features.
+- UI changes don't affect financial calculations.
 
-One decision I’m particularly happy with is keeping business logic inside the domain and repository layers, while the UI remains focused on rendering state and forwarding user events.
+One lesson from this project is that a well-designed architecture isn't about adding more layers—it's about putting logic in the right place.
 
-In the next post, I’ll walk through the overall architecture and show how data flows through the app—from the UI down to the fake API and local database.
+The complete project is open source, and I'll share the GitHub repository in the comments.
 
-🔗 Source code is available on GitHub (link in the comments).
-
-
-#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #Hilt #Room #StateFlow #AndroidDevelopment #OpenSource`
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #CleanArchitecture #Room #RepositoryPattern #SoftwareArchitecture #OpenSource #LearningInPublic`,
 } satisfies DevGraphicPost;
 
 export default post02;
