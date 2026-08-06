@@ -16,7 +16,7 @@ It is built for developers who want polished technical posts without rebuilding 
 - Content-driven canvas height and PNG export height
 - Local PNG export with `html-to-image`
 - Engineering-focused templates for architecture, code, decisions, metrics, career reflections, and learning journeys
-- 12 reusable layouts
+- 16 reusable layouts
 - Dark theme with high-contrast typography
 - Type-safe post model with discriminated TypeScript unions
 - Simple local editor for changing title, subtitle, quote, layout data, and post number
@@ -95,7 +95,7 @@ Important root files:
 Example:
 
 ```text
-src/posts/post37.ts
+src/posts/post41.ts
 ```
 
 2. Import the post type.
@@ -107,7 +107,7 @@ import type { DevGraphicPost } from '../types/post';
 3. Choose a layout.
 
 ```ts
-const post37 = {
+const post41 = {
   title: 'THE CLEAN\nAPI BOUNDARY',
   highlightWord: 'API',
   subtitle: 'A small contract can protect a large system.',
@@ -137,7 +137,7 @@ const post37 = {
   },
 } satisfies DevGraphicPost;
 
-export default post37;
+export default post41;
 ```
 
 4. Refresh the application.
@@ -157,10 +157,31 @@ import.meta.glob('./posts/post*.ts')
 The exported filename follows the post number:
 
 ```text
-post-37.png
+post-41.png
 ```
 
 ## Supported Layouts
+
+### Selection Guide
+
+| Layout | Purpose | When to use | Example | Best practice |
+| --- | --- | --- | --- | --- |
+| `comparison` | Contrast two approaches | A clear trade-off | XML vs Compose | Keep both sides parallel. |
+| `architecture` | Explain ownership boundaries | Layered systems | UI to Repository | Use 3-5 named boundaries. |
+| `flow` | Show a process or loop | Events and state changes | Event to State to UI | Keep every step short. |
+| `code` | Focus on one implementation detail | A small code lesson | `StateFlow` setup | Show only the relevant lines. |
+| `timeline` | Communicate progress over time | Career or delivery milestones | 2018 to future | Limit to 3-5 milestones. |
+| `reflection` | Pair a principle with evidence | Career or learning lessons | Clean code principle | Make the statement specific. |
+| `beforeAfter` | Show a transformation | Refactors and mindset shifts | XML to Compose | Make the change measurable. |
+| `decisionMatrix` | Explain a technical choice | Architecture trade-offs | UI vs ViewModel ownership | State the final decision plainly. |
+| `pyramid` | Build from foundations to outcome | Engineering principles | Fundamentals to judgment | Use 3-4 ordered levels. |
+| `checklist` | Create a practical review aid | Rules and habits | ViewModel review | Keep each item actionable. |
+| `metrics` | Show before/after impact | Refactoring outcomes | Risky to isolated UI changes | Use comparable values. |
+| `quoteHero` | Let one idea dominate | Reflections and career posts | Being a beginner again | Keep support text brief. |
+| `projectHero` | Introduce a project | The first post in a project series | Notes App overview | Lead with one outcome and 3 features. |
+| `techStack` | Group project technologies | Stack or dependency explainers | Compose, Hilt, Room | Group tools by responsibility. |
+| `folderTree` | Explain project organization | Feature or module structure | `app/feature/core` | Highlight only the important boundary. |
+| `projectOverview` | Summarize a full system | Architecture showcase | Structure + flow + stack | Keep each column scannable. |
 
 ### Comparison
 
@@ -345,6 +366,54 @@ layoutData: {
   points: ['Curiosity', 'Humility', 'Consistency'],
 }
 ```
+
+## Template Versions
+
+DevGraphics Studio includes two compatible template variants. Existing Android Comeback Journey posts stay on V1; new project posts can opt into V2 without changing a layout component.
+
+### Template V1
+
+V1 is the completed Android Comeback Journey presentation. It remains the default for every existing post and keeps its original branding:
+
+- `Learning Journey` in the header
+- `Android Comeback Journey` in the footer
+
+### Template V2
+
+V2 is the portfolio presentation for project-focused content. It keeps the same visual system while using `Engineering Portfolio` in the header and a custom permanent series name in the footer. Pair `projectName` and `projectNumber` to render the compact project badge; omit both to hide it cleanly.
+
+`src/posts/post37.ts` is the first V2 example: Project 01, Notes App, post 1 of 4.
+
+```ts
+import type { DevGraphicPost } from '../types/post';
+
+const project01Post01 = {
+  template: 'v2',
+  seriesName: 'Modern Android in Practice',
+  projectName: 'Notes App',
+  projectNumber: 1,
+  title: 'NOTES APP\nPROJECT\nOVERVIEW',
+  highlightWord: 'OVERVIEW',
+  subtitle: 'A focused Android project built to practice maintainable boundaries.',
+  layout: 'projectHero',
+  quote: 'The best portfolio projects make your engineering decisions easy to inspect.',
+  postNumber: { current: 1, total: 4 },
+  layoutData: {
+    description: 'A local-first notes app with deliberate state ownership and a small, testable data layer.',
+    techStack: ['Jetpack Compose', 'MVVM', 'Hilt', 'Room', 'Coroutines'],
+    features: [
+      'Create, edit, archive, and search notes',
+      'Single source of truth for screen state',
+      'Offline-first storage with clear boundaries',
+    ],
+  },
+} satisfies DevGraphicPost;
+
+export default project01Post01;
+```
+
+V2 post numbers are per project, so Project 02 can also start at `postNumber: { current: 1, total: 6 }`.
+
 
 ## Customization
 

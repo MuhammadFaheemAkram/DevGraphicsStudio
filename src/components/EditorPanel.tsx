@@ -25,6 +25,10 @@ const layouts: PostLayout[] = [
   'timeline',
   'reflection',
   'beforeAfter',
+  'projectHero',
+  'techStack',
+  'folderTree',
+  'projectOverview',
   'decisionMatrix',
   'pyramid',
   'checklist',
@@ -178,6 +182,46 @@ function createDefaultLayoutData(layout: PostLayout): DevGraphicPost['layoutData
       ],
     };
   }
+  if (layout === 'projectHero') {
+    return {
+      description: 'A production-minded Android project built to make architecture visible.',
+      techStack: ['Jetpack Compose', 'MVVM', 'Hilt', 'Room'],
+      features: ['Clear state ownership', 'Offline-first data', 'Focused test seams'],
+      githubUrl: 'https://github.com/',
+      stats: { stars: 0, commits: 1, version: '1.0.0' },
+    };
+  }
+
+  if (layout === 'techStack') {
+    return {
+      categories: [
+        { title: 'UI', technologies: ['Compose', 'Material 3', 'Navigation'] },
+        { title: 'Architecture', technologies: ['MVVM', 'Repository', 'Hilt'] },
+        { title: 'Data', technologies: ['Room', 'Retrofit', 'Coroutines'] },
+      ],
+    };
+  }
+
+  if (layout === 'folderTree') {
+    return {
+      roots: [
+        {
+          name: 'app',
+          children: [{ name: 'feature', highlighted: true }, { name: 'core' }, { name: 'di' }],
+        },
+      ],
+    };
+  }
+
+  if (layout === 'projectOverview') {
+    return {
+      folderTree: [{ name: 'app', children: [{ name: 'feature' }, { name: 'core', highlighted: true }] }],
+      architectureNodes: ['UI', 'ViewModel', 'Use Case', 'Repository', 'Remote'],
+      techSummary: ['Compose', 'MVVM', 'Hilt', 'Room', 'Retrofit', 'Coroutines'],
+      notes: ['Feature-first boundaries', 'UI state stays in ViewModels', 'Data sources stay replaceable'],
+    };
+  }
+
 
   if (layout === 'quoteHero') {
     return {
@@ -672,6 +716,10 @@ function LayoutDataFields({
     );
   }
 
+  if (post.layout !== 'reflection') {
+    return <p className="text-sm font-medium text-post-gray">Edit this structured layout in its post module.</p>;
+  }
+
   const data: ReflectionLayoutData = post.layoutData;
 
   return (
@@ -709,6 +757,25 @@ export function EditorPanel({
     onPostChange({ ...post, ...patch } as DevGraphicPost);
   };
 
+  const updateTemplate = (template: 'v1' | 'v2') => {
+    if (template === 'v2') {
+      onPostChange({
+        ...post,
+        template: 'v2',
+        seriesName: post.template === 'v2' ? post.seriesName : 'Modern Android in Practice',
+        projectName: post.template === 'v2' ? post.projectName : 'Notes App',
+        projectNumber: post.template === 'v2' ? post.projectNumber : 1,
+      } as DevGraphicPost);
+      return;
+    }
+
+    const v1Post = { ...post } as Record<string, unknown>;
+    delete v1Post.seriesName;
+    delete v1Post.projectName;
+    delete v1Post.projectNumber;
+    onPostChange({ ...v1Post, template: 'v1' } as unknown as DevGraphicPost);
+  };
+
   const updateLayout = (layout: PostLayout) => {
     onPostChange({
       ...post,
@@ -737,7 +804,7 @@ export function EditorPanel({
           and export clean PNGs.
         </p>
         <div className="editor-intro-meta" aria-label="Project capabilities">
-          <span>12 layouts</span>
+          <span>16 layouts</span>
           <span>1080px wide</span>
           <span>PNG export</span>
         </div>
@@ -770,6 +837,58 @@ export function EditorPanel({
         </button>
         {exportStatus ? (
           <p className="text-sm font-semibold text-post-accent">{exportStatus}</p>
+        ) : null}
+      </div>
+
+      <div className="editor-section">
+        <label>
+          <span className="editor-label">Template</span>
+          <select
+            className="editor-input"
+            value={post.template === 'v2' ? 'v2' : 'v1'}
+            onChange={(event) => updateTemplate(event.target.value as 'v1' | 'v2')}
+          >
+            <option value="v1">V1 - Android Comeback Journey</option>
+            <option value="v2">V2 - Engineering Portfolio</option>
+          </select>
+        </label>
+        {post.template === 'v2' ? (
+          <>
+            <label>
+              <span className="editor-label">Series name</span>
+              <input
+                className="editor-input"
+                value={post.seriesName}
+                onChange={(event) =>
+                  onPostChange({ ...post, seriesName: event.target.value } as DevGraphicPost)
+                }
+              />
+            </label>
+            <div className="editor-grid">
+              <label>
+                <span className="editor-label">Project number</span>
+                <input
+                  className="editor-input"
+                  type="number"
+                  min="1"
+                  value={post.projectNumber ?? 1}
+                  onChange={(event) =>
+                    onPostChange({ ...post, projectNumber: Number(event.target.value) } as DevGraphicPost)
+                  }
+                />
+              </label>
+              <label>
+                <span className="editor-label">Project name</span>
+                <input
+                  className="editor-input"
+                  value={post.projectName ?? ''}
+                  onChange={(event) =>
+                    onPostChange({ ...post, projectName: event.target.value } as DevGraphicPost)
+                  }
+                />
+              </label>
+            </div>
+          </>
         ) : null}
       </div>
 
@@ -861,6 +980,19 @@ export function EditorPanel({
             className="editor-input editor-textarea"
             value={post.quote}
             onChange={(event) => updatePost({ quote: event.target.value })}
+          />
+        </label>
+      </div>
+
+      <div className="editor-section">
+        <label>
+          <span className="editor-label">LinkedIn post content</span>
+          <textarea
+            className="editor-input min-h-52 resize-y"
+            value={post.linkedinContent ?? ''}
+            onChange={(event) =>
+              updatePost({ linkedinContent: event.target.value || undefined })
+            }
           />
         </label>
       </div>

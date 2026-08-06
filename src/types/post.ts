@@ -10,7 +10,11 @@ export type PostLayout =
   | 'pyramid'
   | 'checklist'
   | 'metrics'
-  | 'quoteHero';
+  | 'quoteHero'
+  | 'projectHero'
+  | 'techStack'
+  | 'folderTree'
+  | 'projectOverview';
 
 export type SupportedLanguage = 'kotlin' | 'java' | 'dart' | 'swift';
 
@@ -123,10 +127,57 @@ export interface QuoteHeroLayoutData {
   points?: string[];
 }
 
+export interface ProjectStats {
+  stars?: number;
+  commits?: number;
+  version?: string;
+}
+
+
+export interface ProjectHeroLayoutData {
+  description: string;
+  purpose?: string;
+  techStack: string[];
+  features: string[];
+  githubUrl?: string;
+  demoUrl?: string;
+  stats?: ProjectStats;
+  image?: string;
+}
+
+export interface TechStackCategory {
+  title: string;
+  technologies: string[];
+}
+
+export interface TechStackLayoutData {
+  categories: TechStackCategory[];
+}
+
+export interface FolderNode {
+  name: string;
+  children?: FolderNode[];
+  highlighted?: boolean;
+  collapsed?: boolean;
+  note?: string;
+}
+
+export interface FolderTreeLayoutData {
+  roots: FolderNode[];
+}
+
+export interface ProjectOverviewLayoutData {
+  folderTree: FolderNode[];
+  architectureNodes: string[];
+  techSummary: string[];
+  notes: string[];
+}
+
 interface BasePost<L extends PostLayout, D> {
   title: string;
   highlightWord?: string;
   subtitle?: string;
+  linkedinContent?: string;
   layout: L;
   quote: string;
   postNumber: PostNumber;
@@ -141,12 +192,17 @@ export type TimelinePost = BasePost<'timeline', TimelineLayoutData>;
 export type ReflectionPost = BasePost<'reflection', ReflectionLayoutData>;
 export type BeforeAfterPost = BasePost<'beforeAfter', BeforeAfterLayoutData>;
 export type DecisionMatrixPost = BasePost<'decisionMatrix', DecisionMatrixLayoutData>;
+export type ProjectHeroPost = BasePost<'projectHero', ProjectHeroLayoutData>;
+export type TechStackPost = BasePost<'techStack', TechStackLayoutData>;
+export type FolderTreePost = BasePost<'folderTree', FolderTreeLayoutData>;
+export type ProjectOverviewPost = BasePost<'projectOverview', ProjectOverviewLayoutData>;
+
 export type PyramidPost = BasePost<'pyramid', PyramidLayoutData>;
 export type ChecklistPost = BasePost<'checklist', ChecklistLayoutData>;
 export type MetricsPost = BasePost<'metrics', MetricsLayoutData>;
 export type QuoteHeroPost = BasePost<'quoteHero', QuoteHeroLayoutData>;
 
-export type DevGraphicPost =
+type PostContent =
   | ComparisonPost
   | ArchitecturePost
   | FlowPost
@@ -158,6 +214,41 @@ export type DevGraphicPost =
   | PyramidPost
   | ChecklistPost
   | MetricsPost
-  | QuoteHeroPost;
+  | QuoteHeroPost
+  | ProjectHeroPost
+  | TechStackPost
+  | FolderTreePost
+  | ProjectOverviewPost;
+
+export type PostTemplate = 'v1' | 'v2';
+
+export interface TemplateV1PostMetadata {
+  /** The completed Android Comeback Journey template. */
+  template?: 'v1';
+}
+
+export type TemplateV2PostMetadata = {
+  /** The project portfolio template. */
+  template: 'v2';
+  /** Permanent series branding shown in the footer. */
+  seriesName: string;
+} &
+  (
+    | {
+        /** Project metadata enables the compact badge in the top-right corner. */
+        projectName: string;
+        projectNumber: number;
+      }
+    | {
+        /** Omit both fields to render V2 without a project badge. */
+        projectName?: never;
+        projectNumber?: never;
+      }
+  );
+
+export type TemplateV1Post = PostContent & TemplateV1PostMetadata;
+export type TemplateV2Post = PostContent & TemplateV2PostMetadata;
+
+export type DevGraphicPost = TemplateV1Post | TemplateV2Post;
 
 export type LinkedInPost = DevGraphicPost;

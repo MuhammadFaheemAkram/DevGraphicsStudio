@@ -15,6 +15,10 @@ import { PyramidLayout } from '../layouts/PyramidLayout';
 import { QuoteHeroLayout } from '../layouts/QuoteHeroLayout';
 import { ReflectionLayout } from '../layouts/ReflectionLayout';
 import { TimelineLayout } from '../layouts/TimelineLayout';
+import { FolderTreeLayout } from '../layouts/FolderTreeLayout';
+import { ProjectHeroLayout } from '../layouts/ProjectHeroLayout';
+import { ProjectOverviewLayout } from '../layouts/ProjectOverviewLayout';
+import { TechStackLayout } from '../layouts/TechStackLayout';
 import type { DevGraphicPost } from '../types/post';
 
 interface PostRendererProps {
@@ -51,6 +55,14 @@ function renderLayout(post: DevGraphicPost) {
       return <MetricsLayout data={post.layoutData} />;
     case 'quoteHero':
       return <QuoteHeroLayout data={post.layoutData} />;
+    case 'projectHero':
+      return <ProjectHeroLayout data={post.layoutData} />;
+    case 'techStack':
+      return <TechStackLayout data={post.layoutData} />;
+    case 'folderTree':
+      return <FolderTreeLayout data={post.layoutData} />;
+    case 'projectOverview':
+      return <ProjectOverviewLayout data={post.layoutData} />;
     default:
       return assertNever(post);
   }
@@ -59,10 +71,18 @@ function renderLayout(post: DevGraphicPost) {
 export const PostRenderer = forwardRef<HTMLDivElement, PostRendererProps>(
   function PostRenderer({ post }, ref) {
     const accessibleTitle = post.title.replace(/\s+/g, ' ').trim();
+    const isV2 = post.template === 'v2';
 
     return (
       <main ref={ref} className="post-canvas" aria-label={`${accessibleTitle} social graphic`}>
-        <Header />
+        <Header
+          template={post.template}
+          project={
+            isV2 && post.projectName && typeof post.projectNumber === 'number'
+              ? { projectName: post.projectName, projectNumber: post.projectNumber }
+              : undefined
+          }
+        />
         <section className="mt-9 shrink-0 space-y-5">
           <Title title={post.title} highlightWord={post.highlightWord} />
           {post.subtitle ? <p className="post-subtitle">{post.subtitle}</p> : null}
@@ -71,7 +91,11 @@ export const PostRenderer = forwardRef<HTMLDivElement, PostRendererProps>(
           {renderLayout(post)}
         </section>
         <QuoteCard quote={post.quote} />
-        <Footer postNumber={post.postNumber} />
+        <Footer
+          postNumber={post.postNumber}
+          template={post.template}
+          seriesName={isV2 ? post.seriesName : undefined}
+        />
       </main>
     );
   },
