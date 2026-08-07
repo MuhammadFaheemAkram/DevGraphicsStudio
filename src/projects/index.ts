@@ -3,6 +3,7 @@ import { androidComebackJourney } from './android-comeback-journey';
 import { movieExplorer } from './movie-explorer';
 import { connectHub } from './connect-hub';
 import { spendWise } from './spend-wise';
+import { devJourney } from './dev-journey';
 
 /**
  * The project registry — the single list the studio renders from, and the order
@@ -21,6 +22,7 @@ export const projects: Project[] = [
   movieExplorer,
   connectHub,
   spendWise,
+  devJourney,
   // import { yourProject } from './your-project'; then add it here.
 ];
 
