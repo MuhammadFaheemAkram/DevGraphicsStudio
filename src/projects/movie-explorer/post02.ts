@@ -55,7 +55,7 @@ export default definePost({
       },
     ],
   },
-  linkedinContent:`Project 01 • Movie Explorer • Post 2/8
+  linkedinContent: `Project 01 • Movie Explorer • Post 2/8
 
 When I started building Movie Explorer, I didn’t want to add technologies just because they’re popular.
 

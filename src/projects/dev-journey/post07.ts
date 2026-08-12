@@ -58,7 +58,7 @@ Three things in there are worth more than they look:
 
 And one honest trade-off: dividing epoch millis buckets days in UTC, not the user's timezone. For a learner in UTC+13 the day rolls over at 11am local. It's a deliberate simplification for a demo — the fix is bucketing with the user's zone — but it's the kind of thing worth naming rather than pretending isn't there.
 
-The decision I'd still argue about: this version resets if you haven't studied *today*. Should a streak break at midnight, or forgive the current day until it ends? Both are defensible. It's a product call, not a technical one — which is exactly my point.
+The decision I'd still argue about: this version resets if you haven't studied today. Should a streak break at midnight, or forgive the current day until it ends? Both are defensible. It's a product call, not a technical one — which is exactly my point.
 
 🔗 GitHub link in the comments.
 

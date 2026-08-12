@@ -29,7 +29,7 @@ export default definePost({
     ],
 
   },
-  linkedinContent:`🚀 Project 01 — Movie Explorer
+  linkedinContent: `🚀 Project 01 — Movie Explorer
 
 After completing my 24-post Android Comeback Journey, I wanted to apply those concepts in a real project.
 

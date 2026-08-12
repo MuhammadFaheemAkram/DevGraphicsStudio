@@ -47,7 +47,7 @@ export default definePost({
       'Business logic stays outside composables',
     ],
   },
-  linkedinContent:`Project 01 • Movie Explorer • Post 3/8
+  linkedinContent: `Project 01 • Movie Explorer • Post 3/8
 
 Before writing features, I wanted a project structure that would still make sense after the app grows.
 

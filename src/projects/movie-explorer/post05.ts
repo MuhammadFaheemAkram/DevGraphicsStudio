@@ -26,7 +26,7 @@ export default definePost({
     },
     center: 'Use Case',
   },
-  linkedinContent:`Project 01 • Movie Explorer • Post 5/8
+  linkedinContent: `Project 01 • Movie Explorer • Post 5/8
 
 One principle I tried to follow throughout Movie Explorer was making data flow predictable.
 

@@ -58,7 +58,7 @@ export default definePost({
       },
     ],
   },
-  linkedinContent:`Project 01 • Movie Explorer • Post 4/8
+  linkedinContent: `Project 01 • Movie Explorer • Post 4/8
 
 One of the biggest improvements I made while building Movie Explorer wasn’t adding a new feature—it was organizing the project properly.
 

@@ -29,7 +29,7 @@ export default definePost({
     },
     centerLabel: '→',
   },
-  linkedinContent:`Project 01 • Movie Explorer • Post 6/8
+  linkedinContent: `Project 01 • Movie Explorer • Post 6/8
 
 One of my goals with Movie Explorer was to go beyond building screens and spend time testing the architecture.
 

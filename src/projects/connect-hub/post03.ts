@@ -38,7 +38,7 @@ It works. Until someone rotates the phone.
 
 StateFlow holds a value and replays it to every new collector. A configuration change creates a new collector — so the last state comes straight back. The snackbar shows again. The navigation fires a second time. And you end up writing "consumed" flags to paper over it.
 
-The real problem is a category error: you modelled something that happened *once* as something that *is*.
+The real problem is a category error: you modelled something that happened once as something that is.
 
 The fix in ConnectHub is a separate channel for one-time effects:
 
