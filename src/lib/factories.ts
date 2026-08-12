@@ -175,6 +175,149 @@ export function createDefaultLayoutData(layout: PostLayout): AnyLayoutData {
         techSummary: ['Compose', 'MVVM', 'Hilt', 'Room', 'Retrofit', 'Coroutines'],
         notes: ['Feature-first boundaries', 'UI state stays in ViewModels', 'Data sources stay replaceable'],
       };
+    case 'pitfall':
+      return {
+        trap: { title: 'Money as Double', body: 'Storing currency in a binary floating-point type.' },
+        consequence: {
+          title: 'Rounding drift',
+          body: '0.1 + 0.2 never equals 0.3, and the error compounds across every total.',
+        },
+        fix: {
+          title: 'Decimal + a Money type',
+          body: 'Exact base-10 arithmetic behind one value type that carries its currency.',
+        },
+        note: 'The compiler will not catch this one. The domain model has to.',
+      };
+    case 'dataModel':
+      return {
+        entities: [
+          { name: 'Transaction', primary: true, fields: ['id: UUID', 'amount: Money', 'categoryId', 'accountId'] },
+          { name: 'Category', fields: ['id: UUID', 'name: String', 'type'] },
+          { name: 'Account', fields: ['id: UUID', 'name: String', 'type'] },
+        ],
+        relations: [
+          { from: 'Transaction', to: 'Category' },
+          { from: 'Transaction', to: 'Account' },
+        ],
+        rules: ['A category cannot be deleted while in use', 'Balances are derived, never stored'],
+      };
+    case 'chartShowcase':
+      return {
+        panels: [
+          {
+            kind: 'bar',
+            title: 'Income vs Expense',
+            unit: '$',
+            points: [
+              { label: 'Income', value: 4200 },
+              { label: 'Expense', value: 2850 },
+            ],
+          },
+          {
+            kind: 'donut',
+            title: 'By Category',
+            unit: '$',
+            points: [
+              { label: 'Food', value: 940 },
+              { label: 'Bills', value: 720 },
+              { label: 'Transport', value: 610 },
+              { label: 'Other', value: 580 },
+            ],
+          },
+          {
+            kind: 'line',
+            title: 'Spending Trend',
+            unit: '$',
+            points: [
+              { label: 'Jan', value: 2400 },
+              { label: 'Feb', value: 2750 },
+              { label: 'Mar', value: 2300 },
+              { label: 'Apr', value: 2850 },
+            ],
+          },
+        ],
+        note: 'Every figure is computed from the same stored transactions.',
+      };
+    case 'statHighlight':
+      return {
+        stats: [
+          { value: '13', label: 'Screens' },
+          { value: '5', label: 'Fake Services' },
+          { value: '40+', label: 'Use Cases' },
+          { value: '22', label: 'Test Suites' },
+        ],
+        points: ['One architecture', 'Fully offline', 'No backend'],
+      };
+    case 'stateMachine':
+      return {
+        states: [
+          { name: 'loading', detail: 'Restoring a saved session', kind: 'initial' },
+          { name: 'unauthenticated', detail: 'Show the auth flow' },
+          { name: 'authenticated', detail: 'Show the main app', kind: 'active' },
+        ],
+        transitions: [
+          { from: 'loading', to: 'authenticated', label: 'a session was restored' },
+          { from: 'loading', to: 'unauthenticated', label: 'no session found' },
+          { from: 'unauthenticated', to: 'authenticated', label: 'sign in succeeds' },
+          { from: 'authenticated', to: 'unauthenticated', label: 'log out' },
+        ],
+        note: 'One value decides the whole app. No screen ever checks "am I logged in?"',
+      };
+    case 'sequence':
+      return {
+        actors: ['You', 'App'],
+        steps: [
+          { from: 'You', to: 'App', label: 'Send a message', timing: '0ms' },
+          { from: 'App', to: 'You', label: 'Message appears instantly', detail: 'Written to the local store first.' },
+          { from: 'App', to: 'You', label: 'Typing indicator', timing: '600ms' },
+          { from: 'App', to: 'You', label: 'Reply arrives', timing: '1.8s' },
+        ],
+        note: 'Nothing here is real. It is choreography — and it feels alive anyway.',
+      };
+    case 'calendarHeat':
+      return {
+        streakValue: '7',
+        streakLabel: 'day streak',
+        days: [
+          { label: 'M', state: 'done' },
+          { label: 'T', state: 'done' },
+          { label: 'W', state: 'missed' },
+          { label: 'T', state: 'done' },
+          { label: 'F', state: 'done' },
+          { label: 'S', state: 'done' },
+          { label: 'S', state: 'today' },
+        ],
+        rules: ['One completed topic marks the day', 'Two missed days resets to zero'],
+      };
+    case 'hierarchyProgress':
+      return {
+        nodes: [
+          {
+            title: 'iOS Developer',
+            detail: '18 / 32 topics',
+            percent: 56,
+            children: [
+              { title: 'Swift Fundamentals', detail: '8 / 8', percent: 100 },
+              { title: 'SwiftUI', detail: '6 / 10', percent: 60 },
+              { title: 'Concurrency', detail: '4 / 14', percent: 29 },
+            ],
+          },
+        ],
+        note: 'Nothing is stored. Every percentage is counted from the topics beneath it.',
+      };
+    case 'fanOut':
+      return {
+        input: { title: 'One query', detail: '"concurrency"' },
+        branches: [
+          { title: 'Roadmaps' },
+          { title: 'Topics' },
+          { title: 'Notes' },
+          { title: 'Resources' },
+          { title: 'Challenges' },
+        ],
+        output: { title: 'One grouped result', detail: 'Each kind keeps its own section' },
+        note: 'Five stores, one question, one read model.',
+      };
     default:
       return layout satisfies never;
   }

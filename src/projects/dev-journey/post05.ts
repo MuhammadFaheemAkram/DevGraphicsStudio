@@ -1,23 +1,30 @@
 import { definePost } from '../../lib/factories';
 
+// 5/9 — Graphics pass: was the two-column `architecture` layout, which showed
+// five sources and one result as two lists. fanOut draws the actual shape —
+// one query spreading across five stores and converging on one read model.
 export default definePost({
   title: 'SEARCH IS A\nDOMAIN JOB',
   highlightWord: 'DOMAIN',
   subtitle:
     'A search that spans five features cannot belong to one screen.',
-  layout: 'architecture',
+  layout: 'fanOut',
   quote:
     'When a feature touches five others, it belongs to the domain — not to a screen.',
   layoutData: {
-    left: {
-      title: 'FIVE SOURCES',
-      items: ['Roadmaps', 'Topics', 'Notes', 'Resources', 'Challenges'],
+    input: { title: 'One query', detail: 'A single debounced search field' },
+    branches: [
+      { title: 'Roadmaps' },
+      { title: 'Topics' },
+      { title: 'Notes' },
+      { title: 'Resources' },
+      { title: 'Challenges' },
+    ],
+    output: {
+      title: 'One grouped result',
+      detail: 'Grouped by type, counted once, and knows when it is empty',
     },
-    center: 'One use case\nowns the query',
-    right: {
-      title: 'ONE RESULT',
-      items: ['Grouped by type', 'Counted once', 'Knows when it is empty'],
-    },
+    note: 'Five DAOs queried in parallel, composed by one use case — never by a composable.',
   },
   linkedinContent: `🔍 DevJourney — Global Search Is a Domain Concern
 

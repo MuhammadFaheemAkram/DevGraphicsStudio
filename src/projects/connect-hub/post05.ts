@@ -1,67 +1,69 @@
 import { definePost } from '../../lib/factories';
 
+// 5/7 — NEW concept: async choreography. Real: ChatDetailViewModel drives
+// isTyping then appends a delayed reply.
 export default definePost({
-  title: 'WHY A\nFAKE\nAPI?',
-  highlightWord: 'API',
-  subtitle:
-    'A production-style architecture without depending on a real backend.',
-  layout: 'comparison',
-  quote:
-    'A learning project should teach architecture, not API integration problems.',
+  title: 'THE ILLUSION OF PRESENCE',
+  highlightWord: 'ILLUSION',
+  subtitle: 'Nobody is on the other end. It still has to feel like someone is.',
+  layout: 'sequence',
+  quote: 'Responsiveness is a feeling, and feelings are built out of timing.',
   layoutData: {
-    left: {
-      title: 'Direct API Integration',
-      body: [
-        'Requires backend availability',
-        'Changing responses affect development',
-        'Harder to test edge cases',
-        'Network issues interrupt learning',
-      ],
-    },
-
-    right: {
-      title: 'Fake API Layer',
-      body: [
-        'Same repository contracts',
-        'Predictable responses',
-        'Easy error simulation',
-        'Fully offline development',
-      ],
-    },
-
-    centerLabel: 'VS',
+    actors: ['You', 'App'],
+    steps: [
+      { from: 'You', to: 'App', label: 'Send a message', timing: '0ms' },
+      {
+        from: 'App',
+        to: 'You',
+        label: 'It appears immediately',
+        detail: 'Written locally first, so the UI never waits on anything.',
+      },
+      {
+        from: 'App',
+        to: 'You',
+        label: 'Typing indicator appears',
+        detail: 'isTyping flips to true — the pause is doing the work.',
+        timing: '~600ms',
+      },
+      {
+        from: 'App',
+        to: 'You',
+        label: 'The reply arrives',
+        detail: 'A coroutine delays, appends the message, and isTyping goes false.',
+        timing: '~1.8s',
+      },
+    ],
+    note: 'None of it is real. The timing is what makes it believable.',
   },
-  linkedinContent: `🌐 ConnectHub — Why I Used a Fake API
+  linkedinContent: `💬 ConnectHub — The Illusion of Presence
 
-One question I often get is:
+ConnectHub has no server. There is nobody on the other end of the chat.
 
-"If the app is open source, why not just connect it to a real backend?"
+It still had to feel like there was — and that turned out to be a timing problem, not a networking one.
 
-The answer is simple.
+The choreography when you send a message:
 
-The goal of ConnectHub was to practice Android architecture—not backend development.
+→ 0ms — you hit send. The message appears immediately, because it's written locally first. The UI never waits.
 
-Instead of calling a real server, I created Retrofit-style interfaces with fake implementations that simulate real network behavior.
+→ ~600ms — a typing indicator appears. Not instantly: an instant reply feels robotic, like a form validating rather than a person answering. The pause is doing the work.
 
-This approach provided several benefits:
+→ ~1.8s — the reply arrives. A coroutine delays, appends the message, and flips isTyping back to false.
 
-- The project runs completely offline.
-- Network delays can be simulated consistently.
-- Error states are easy to reproduce and test.
-- Repository logic remains identical to a production application.
-- A real backend could be added later without changing the UI layer.
+Three things I took from building it:
 
-The ViewModels and repositories don't know whether data comes from a fake service or a real server.
+→ Delay can be a feature. My first version replied instantly and it felt fake. Adding latency made it more convincing — a strange thing to write in a craft obsessed with speed.
 
-They only depend on abstractions.
+→ Your own actions should never be delayed. Only the other party's. That asymmetry is what separates "responsive" from "laggy": the user's input is instant, the simulated world takes its time.
 
-That separation is one of the biggest advantages of the Repository Pattern.
+→ The whole effect is one Boolean. isTyping in the UI state, flipped by a coroutine. "Presence" sounds like a hard feature and turned out to be a well-chosen pause.
 
-For a learning project, this removed unnecessary complexity while still allowing me to practice production-inspired architecture.
+The broader point: a lot of what users call "fast" or "alive" isn't raw speed. It's whether the timing matches what they expect to happen.
 
-In the next post, I'll show how ConnectHub combines local storage and remote data to create an offline-first experience.
+Next post: a feed that never ends.
 
-The complete project is open source, and I'll share the GitHub repository in the comments.
+🔗 GitHub link in the comments.
 
-#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #RepositoryPattern #SoftwareArchitecture #OpenSource #LearningInPublic`,
+What's a small timing detail that made your UI feel real? 👇
+
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #Coroutines #UXEngineering #MVVM #OpenSource #MobileDevelopment #LearningInPublic`,
 });

@@ -1,88 +1,59 @@
 import { definePost } from '../../lib/factories';
 
+// 2/7 — NEW concept: session-driven navigation graph switching. Real code:
+// ConnectHubNavHost -> authGraph / mainGraph.
 export default definePost({
-  title: 'WHY THIS\nTECH\nSTACK?',
-  highlightWord: 'STACK',
-  subtitle:
-    'Every technology was selected to solve a specific engineering problem.',
-  layout: 'techStack',
-  quote:
-    'A good tech stack is a collection of responsibilities, not a collection of libraries.',
+  title: 'TWO GRAPHS, ONE APP',
+  highlightWord: 'TWO GRAPHS',
+  subtitle: 'The session decides which half of the app even exists.',
+  layout: 'stateMachine',
+  quote: 'When one value owns the answer, no screen has to ask.',
   layoutData: {
-    categories: [
-      {
-        title: 'UI',
-        technologies: [
-          'Jetpack Compose',
-          'Material 3',
-          'Navigation Compose',
-        ],
-      },
-      {
-        title: 'State',
-        technologies: [
-          'ViewModel',
-          'StateFlow',
-          'Coroutines',
-        ],
-      },
-      {
-        title: 'Architecture',
-        technologies: [
-          'MVVM',
-          'Repository',
-          'Use Cases',
-        ],
-      },
-      {
-        title: 'Data',
-        technologies: [
-          'Room',
-          'DataStore',
-          'Fake API',
-        ],
-      },
-      {
-        title: 'Dependency Injection',
-        technologies: [
-          'Hilt',
-        ],
-      },
-      {
-        title: 'Quality',
-        technologies: [
-          'JUnit',
-          'Compose UI Tests',
-          'DAO Tests',
-        ],
-      },
+    states: [
+      { name: 'checking', detail: 'Reading the saved session from DataStore', kind: 'initial' },
+      { name: 'authGraph', detail: 'Login and Sign Up only' },
+      { name: 'mainGraph', detail: 'Feed, chat, profile, settings', kind: 'active' },
     ],
+    transitions: [
+      { from: 'checking', to: 'mainGraph', label: 'a token was found' },
+      { from: 'checking', to: 'authGraph', label: 'nothing saved' },
+      { from: 'authGraph', to: 'mainGraph', label: 'login succeeds' },
+      { from: 'mainGraph', to: 'authGraph', label: 'logout' },
+    ],
+    note: 'The NavHost observes the session. Logging out anywhere rebuilds the graph — no manual popBackStack.',
   },
-  linkedinContent: `🛠️ ConnectHub — Why This Tech Stack?
+  linkedinContent: `🔐 ConnectHub — Two Graphs, One App
 
-When building ConnectHub, I didn't choose technologies because they were popular.
+Before ConnectHub can show anything, it has to answer one question: is someone signed in?
 
-I chose them because each one solves a specific engineering problem.
+Get it wrong and you get the classic Android bugs — a flash of the login screen for a signed-in user, or a logout that leaves the feed sitting in the back stack.
 
-Here's the thinking behind the stack:
+So the app has two separate navigation graphs, and the session picks between them:
 
-- Jetpack Compose → Build UI with less boilerplate and clear state-driven rendering.
-- ViewModel + StateFlow → Keep UI state predictable and lifecycle-aware.
-- Coroutines → Simplify asynchronous work without callback chains.
-- Repository Pattern → Separate business logic from data sources.
-- Room → Provide a single local source of truth for cached data.
-- DataStore → Persist lightweight settings and user session information.
-- Hilt → Make dependencies explicit and simplify testing.
-- Fake API Interfaces → Practice production-style architecture without requiring a real backend.
-- JUnit & Compose UI Tests → Verify business logic and UI behavior with confidence.
+→ checking — reading the saved token from DataStore, behind the splash.
+→ authGraph — Login and Sign Up. Nothing else exists.
+→ mainGraph — feed, chat, profile, settings.
 
-One lesson I learned is that architecture isn't about using more libraries.
+And the transitions:
 
-It's about assigning one clear responsibility to each layer so the application becomes easier to understand, maintain, and test.
+→ checking → mainGraph (a token was found)
+→ checking → authGraph (nothing saved)
+→ authGraph → mainGraph (login succeeds)
+→ mainGraph → authGraph (logout)
 
-In the next post, I'll walk through how I organized the project structure to keep a growing codebase manageable.
+Two things made this work well:
 
-The complete project is open source, and I'll share the GitHub repository in the comments.
+→ The NavHost observes the session as a StateFlow, not a one-time read. So logging out from deep inside Settings rebuilds the whole graph automatically — no popBackStack chains, no manual cleanup, and no chance of a stale screen surviving.
 
-#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #StateFlow #Room #Hilt #OpenSource #MobileDevelopment #LearningInPublic`,
+→ That "checking" state is not optional. Reading DataStore is asynchronous, so without an explicit third state you either block the first frame or flash the wrong graph. Naming the in-between state is what removes the flicker.
+
+The wider lesson: when a question has more than two answers, a Boolean can't express it. isLoggedIn has no way to say "I don't know yet" — and "I don't know yet" is exactly where the bugs live.
+
+Next post: the bug where a one-time event fires again every time you rotate the phone.
+
+🔗 GitHub link in the comments.
+
+Two graphs or one graph with conditional start destination — what do you use? 👇
+
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #NavigationCompose #StateFlow #MVVM #OpenSource #MobileDevelopment #LearningInPublic`,
 });

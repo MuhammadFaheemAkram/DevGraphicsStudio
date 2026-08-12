@@ -28,6 +28,7 @@ export default definePost({
       ],
     },
     centerLabel: 'VS',
+    favorRight: true,
   },
   linkedinContent: `🧮 SpendWise — Should Aggregation Live in SQL or Kotlin?
 

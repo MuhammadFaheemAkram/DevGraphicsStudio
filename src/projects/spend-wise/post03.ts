@@ -1,30 +1,32 @@
 import { definePost } from '../../lib/factories';
 
+// 3/10 — Graphics pass: was a `code` block (duplicated with post07) whose sample
+// showed `amount: Double`, contradicting the old title "MONEY IS NOT A DOUBLE".
+// The real argument is currency safety, so this is now a trap → fix story.
 export default definePost({
-  title: 'MONEY IS\nNOT A\nDOUBLE',
-  highlightWord: 'DOUBLE',
+  title: 'MONEY IS\nNOT A\nNUMBER',
+  highlightWord: 'NUMBER',
   subtitle:
     'The first thing I modeled in a finance app was not a screen. It was a type.',
-  layout: 'code',
+  layout: 'pitfall',
   quote:
     'A type can enforce a rule that a comment can only describe.',
   layoutData: {
-    language: 'kotlin',
-    filename: 'Money.kt',
-    code: `data class Money(
-    val amount: Double,
-    val currency: String,
-) {
-    operator fun plus(other: Money): Money {
-        require(currency == other.currency) {
-            "Cannot add money with different currencies."
-        }
-        return copy(amount = amount + other.amount)
-    }
-}`,
-    caption: 'Every total in the app passes through this type. Mixing currencies fails loudly.',
+    trap: {
+      title: 'val total: Double',
+      body: 'An amount and its currency travelling as two loose values that nothing keeps together.',
+    },
+    consequence: {
+      title: 'USD + EUR compiles',
+      body: 'Nothing stops you adding one currency to another. The total is wrong and no one is told.',
+    },
+    fix: {
+      title: 'data class Money',
+      body: 'Amount and currency in one type, with require(currency == other.currency) on every operation.',
+    },
+    note: 'One type now backs the dashboard balance, budget limits, account balances and every report.',
   },
-  linkedinContent: `💵 SpendWise — Why Money Is Not a Double
+  linkedinContent: `💵 SpendWise — Why Money Is Not Just a Number
 
 The first thing I modeled in SpendWise wasn't a screen. It was a type.
 

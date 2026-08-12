@@ -1,61 +1,50 @@
 import { definePost } from '../../lib/factories';
 
+// 6/7 — NEW concept: the feed's read path. Real code is manual page-based
+// paging (page, canLoadMore, isLoadingMore) — deliberately NOT Paging 3.
 export default definePost({
-  title: 'OFFLINE\nFIRST\nDATA',
-  highlightWord: 'OFFLINE',
-  subtitle:
-    'Local storage and remote data work together instead of competing.',
-  layout: 'architecture',
-  quote:
-    'The best network request is the one your user never has to wait for.',
+  title: 'A FEED THAT NEVER ENDS',
+  highlightWord: 'NEVER ENDS',
+  subtitle: 'Infinite scroll is three states pretending to be one.',
+  layout: 'flow',
+  quote: 'Users never see your loading strategy. They only feel it.',
   layoutData: {
-    left: {
-      title: 'Remote Layer',
-      items: [
-        'Fake API',
-        'Network Models',
-        'Simulated Delay',
-        'Error Handling',
-      ],
-    },
-
-    center: 'Repository',
-
-    right: {
-      title: 'Local Layer',
-      items: [
-        'Room Database',
-        'DataStore',
-        'Cached Data',
-        'User Settings',
-      ],
-    },
+    steps: [
+      { label: 'Cached posts render first', detail: 'Room, before any request' },
+      { label: 'Page 1 refreshes the cache', detail: 'isRefreshing = true' },
+      { label: 'Scroll reaches the end', detail: 'isLoadingMore = true' },
+      { label: 'Page N appends', detail: 'canLoadMore from the returned size' },
+      { label: 'Nothing blocks the user', detail: 'Scroll, like, bookmark stay local' },
+    ],
   },
-  linkedinContent: `📦 ConnectHub — Building an Offline-First App
+  linkedinContent: `📰 ConnectHub — A Feed That Never Ends
 
-One lesson I learned while building ConnectHub is that users shouldn't have to think about where their data comes from.
+A social feed looks like the simplest screen in the app. It's a list. You scroll it.
 
-Instead of choosing between local storage and a remote source, I designed the project so both work together.
+It's actually three different loading states wearing one name, and collapsing them is where feeds go wrong.
 
-Here's how the responsibilities are divided:
+How ConnectHub's feed works:
 
-- Fake API provides fresh data and simulates network behavior.
-- Room stores information that should remain available offline.
-- DataStore persists lightweight preferences such as user session, theme, and settings.
-- The Repository coordinates both sources and decides what the UI receives.
+→ Cached posts render first, straight from Room, before any request goes out. Open the app on a plane and you still see your feed.
+→ Page 1 refreshes that cache in the background.
+→ When you scroll to the end, the next page is requested and appended.
+→ Whether more pages exist is answered by the size of what came back.
 
-This approach has several advantages:
+The detail that mattered most: "am I refreshing?" and "am I loading more?" are not the same state.
 
-- The UI doesn't care where data comes from.
-- Cached content remains available even without a network connection.
-- Business logic stays inside the repository instead of spreading across the app.
-- Replacing the Fake API with a real backend would require minimal changes.
+Collapse them into one isLoading and you get a full-screen spinner thrown over content the user was already reading. Two flags — isRefreshing and isLoadingMore — mean the pull-to-refresh indicator and the footer spinner can each do their own job.
 
-Separating responsibilities this way makes the project easier to maintain and much closer to how production Android applications are structured.
+The second detail: you need an honest answer to "is that everything?". Guess it and you either get a footer spinner that never resolves, or a feed that stops early while more posts exist.
 
-In the next post, I'll explain how StateFlow helps keep the UI reactive while maintaining a single source of truth for screen state.
+I deliberately did this by hand rather than reaching for Paging 3. For a fake API with a handful of pages, the library's machinery would have hidden the very thing I wanted to understand. Paging 3 is the right answer for a real backend; writing it manually once is the right answer for learning what it does.
 
-The complete project is open source, and I'll share the GitHub repository in the comments.
+Users never see your loading strategy. They only feel it.
 
-#Android #AndroidDevelopment #JetpackCompose #Kotlin #Room #DataStore #MVVM #RepositoryPattern #OfflineFirst #SoftwareArchitecture #OpenSource #LearningInPublic`,
+Final post next.
+
+🔗 GitHub link in the comments.
+
+Paging 3 or hand-rolled — what do you reach for? 👇
+
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #Room #Coroutines #Performance #MVVM #OpenSource #LearningInPublic`,
 });

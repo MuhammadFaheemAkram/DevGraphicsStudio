@@ -1,75 +1,44 @@
 import { definePost } from '../../lib/factories';
 
+// 7/7 — Closer. projectHero is used as an *opener* in the other projects, so
+// closing on it keeps ConnectHub's own opener (statHighlight) distinct.
 export default definePost({
-  title: 'STATE\nOVER\nEVENTS',
-  highlightWord: 'STATE',
-  subtitle:
-    'Modern Android apps become simpler when the UI observes state instead of controlling it.',
-  layout: 'comparison',
-  quote:
-    'When the UI becomes a reflection of state, bugs become easier to reason about.',
+  title: 'WHAT SCALE TEACHES',
+  highlightWord: 'SCALE',
+  subtitle: 'The problems that only appear once an app gets big enough.',
+  layout: 'projectHero',
+  quote: 'A small app teaches you the framework. A big one teaches you the trade-offs.',
   layoutData: {
-    left: {
-      title: 'Imperative UI',
-      body: [
-        'Update views manually',
-        'Many UI callbacks',
-        'State scattered everywhere',
-        'Harder to debug',
-      ],
-    },
-
-    right: {
-      title: 'State-Driven UI',
-      body: [
-        'Single UI state',
-        'StateFlow updates UI',
-        'Predictable rendering',
-        'Easy to test',
-      ],
-    },
-
-    centerLabel: 'VS',
+    description:
+      'ConnectHub is 12 features sharing one architecture, running entirely offline. Every hard part came from size — navigation that changes, events that replay, collection that never stops — not from any single screen.',
+    techStack: ['Two Nav Graphs', 'Channel Effects', 'Lifecycle Collection', 'Manual Paging', 'Room', 'StateFlow'],
+    features: ['Feed', 'Chat', 'Search', 'Bookmarks', 'Notifications', 'Profile'],
   },
-  linkedinContent: `⚡ ConnectHub — Why I Chose State-Driven UI
+  linkedinContent: `✅ ConnectHub — What Scale Teaches
 
-One of the biggest lessons from building ConnectHub wasn't learning a new library.
+Seven posts ago I said a bigger app surfaces problems a small one never does. Here's what that actually meant.
 
-It was learning to think differently about UI.
+Every hard problem in ConnectHub came from size, not from any individual screen:
 
-Instead of telling the screen what to update, the screen simply observes state.
+→ Navigation. With 12 features, "is the user signed in?" can't be answered in 12 places. Two graphs and one observed session own it, and everything else follows.
 
-The flow looks like this:
+→ Events. Modelling a snackbar as state works perfectly until the first rotation. Separating one-time effects from state removed a whole class of ghost bugs.
 
-User Action
-↓
-ViewModel
-↓
-StateFlow
-↓
-Compose UI
+→ Lifecycle. A screen the user can't see shouldn't be querying Room. collectAsStateWithLifecycle stopped being an optimisation and became my default.
 
-Whenever the state changes, Compose automatically renders the latest UI.
+→ Loading. "Refreshing" and "loading more" are different states, and a feed that conflates them feels broken even when it works.
 
-That means:
+None of these show up when you're building four screens. They're what you learn by building something big enough to break.
 
-- The UI doesn't contain business logic.
-- Screen state has a single source of truth.
-- Loading, success, empty, and error states are handled consistently.
-- UI becomes easier to debug because every screen reflects its current state.
-- ViewModels become much easier to unit test.
+The other thing worth saying: I built this with fake APIs and no backend, and it made the architecture *more* honest, not less. With nothing to blame on the network, every problem left was a design problem.
 
-This approach changed how I think about Android development.
+That wraps Project 02 of "Modern Android in Practice". Next up: SpendWise — where the challenge stops being scale and starts being correctness.
 
-Instead of asking "Which view should I update?"
+Thanks to everyone following along. 🙏
 
-I now ask "What should the current state look like?"
+🔗 GitHub link in the comments.
 
-That small mindset shift leads to simpler code and more predictable applications.
+What problem did you only discover once your app got big? 👇
 
-In the next post, I'll share how I tested ConnectHub and why testing each architectural layer separately gave me more confidence when adding new features.
-
-The complete project is open source, and I'll share the GitHub repository in the comments.
-
-#Android #AndroidDevelopment #JetpackCompose #Kotlin #StateFlow #MVVM #SoftwareArchitecture #OpenSource #MobileDevelopment #LearningInPublic`,
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #Coroutines #Room #OpenSource #LearningInPublic`,
 });

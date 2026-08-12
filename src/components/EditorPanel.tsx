@@ -618,7 +618,7 @@ export function EditorPanel({
         </p>
         <div className="editor-intro-meta" aria-label="Project capabilities">
           <span>{projects.length} series</span>
-          <span>16 layouts</span>
+          <span>25 layouts</span>
           <span>1080px wide</span>
         </div>
       </div>

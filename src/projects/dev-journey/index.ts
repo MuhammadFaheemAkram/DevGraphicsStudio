@@ -9,6 +9,7 @@ import post06 from './post06';
 import post07 from './post07';
 import post08 from './post08';
 import post09 from './post09';
+import post10 from './post10';
 
 /**
  * Project 04 — DevJourney (V2 template).
@@ -26,6 +27,7 @@ export const devJourney = defineProject(devJourneyMeta, [
   post07,
   post08,
   post09,
+  post10,
 ]);
 
 export default devJourney;

@@ -19,7 +19,16 @@ export type PostLayout =
   | 'projectHero'
   | 'techStack'
   | 'folderTree'
-  | 'projectOverview';
+  | 'projectOverview'
+  | 'pitfall'
+  | 'dataModel'
+  | 'chartShowcase'
+  | 'statHighlight'
+  | 'stateMachine'
+  | 'sequence'
+  | 'calendarHeat'
+  | 'hierarchyProgress'
+  | 'fanOut';
 
 /** Languages Prism is configured to highlight. */
 export type SupportedLanguage = 'kotlin' | 'java' | 'dart' | 'swift';
@@ -40,6 +49,8 @@ export interface ComparisonLayoutData {
   left: CardContent;
   right: CardContent;
   centerLabel?: string;
+  /** When true, the right card gets the accent treatment (the "winner"). */
+  favorRight?: boolean;
 }
 
 export interface ArchitectureColumn {
@@ -182,6 +193,165 @@ export interface ProjectOverviewLayoutData {
 }
 
 /** Union of every layout's data shape (used for editor defaults). */
+/** One stage of a pitfall story (trap → consequence → fix). */
+export interface PitfallStage {
+  title: string;
+  body: string;
+}
+
+/**
+ * "The trap / why it breaks / the fix" — for the gotcha every project has.
+ * The fix stage carries the accent; the trap is marked with a warning tone.
+ */
+export interface PitfallLayoutData {
+  trap: PitfallStage;
+  consequence: PitfallStage;
+  fix: PitfallStage;
+  note?: string;
+}
+
+export interface DataModelEntity {
+  name: string;
+  /** Field lines, rendered in mono, e.g. "amount: Money". */
+  fields: string[];
+  /** Highlights this entity as the centre of the model. */
+  primary?: boolean;
+}
+
+export interface DataModelRelation {
+  from: string;
+  to: string;
+  label?: string;
+}
+
+/** Entity cards + relationships + the rules that govern them. */
+export interface DataModelLayoutData {
+  entities: DataModelEntity[];
+  relations?: DataModelRelation[];
+  rules?: string[];
+}
+
+export type ChartKind = 'bar' | 'donut' | 'line';
+
+export interface ChartPoint {
+  label: string;
+  value: number;
+}
+
+export interface ChartPanel {
+  kind: ChartKind;
+  title: string;
+  caption?: string;
+  /** Prefix shown before values, e.g. "$". */
+  unit?: string;
+  points: ChartPoint[];
+}
+
+/**
+ * Small multiples of static charts (bar / donut / line).
+ *
+ * Series colours come from a CVD-validated categorical order (see
+ * `CHART_SERIES_COLORS` in ChartShowcaseLayout) and every series is
+ * direct-labelled, so identity is never carried by colour alone.
+ */
+export interface ChartShowcaseLayoutData {
+  panels: ChartPanel[];
+  note?: string;
+}
+
+export interface StatItem {
+  /** Short, punchy value — this is set very large, so keep it to a few chars. */
+  value: string;
+  label: string;
+}
+
+/** Big headline numbers — the most legible layout at mobile feed scale. */
+export interface StatHighlightLayoutData {
+  stats: StatItem[];
+  points?: string[];
+}
+
+export interface StateNode {
+  name: string;
+  detail?: string;
+  /** `initial` gets a muted treatment, `active` carries the accent. */
+  kind?: 'initial' | 'normal' | 'active';
+}
+
+export interface StateTransition {
+  from: string;
+  to: string;
+  label: string;
+}
+
+/** States plus the labelled transitions between them. */
+export interface StateMachineLayoutData {
+  states: StateNode[];
+  transitions: StateTransition[];
+  note?: string;
+}
+
+export interface SequenceStep {
+  /** Must match one of `actors`; decides which side the step sits on. */
+  from: string;
+  to: string;
+  label: string;
+  detail?: string;
+  /** Optional timing badge, e.g. "300ms". */
+  timing?: string;
+}
+
+/** Two-party choreography over time — reads like a transcript. */
+export interface SequenceLayoutData {
+  actors: string[];
+  steps: SequenceStep[];
+  note?: string;
+}
+
+export type DayState = 'done' | 'missed' | 'today' | 'empty';
+
+export interface CalendarDay {
+  /** Short label under the cell, e.g. a weekday letter or date number. */
+  label: string;
+  state: DayState;
+}
+
+/** A run of days plus the rules that decide what a streak is. */
+export interface CalendarHeatLayoutData {
+  streakValue: string;
+  streakLabel: string;
+  days: CalendarDay[];
+  rules?: string[];
+}
+
+export interface HierarchyNode {
+  title: string;
+  /** Right-aligned detail, e.g. "4 / 6 topics". */
+  detail?: string;
+  /** 0–100. Drives the bar width. */
+  percent: number;
+  children?: HierarchyNode[];
+}
+
+/** Nested rows with progress bars — shows how completion aggregates upward. */
+export interface HierarchyProgressLayoutData {
+  nodes: HierarchyNode[];
+  note?: string;
+}
+
+export interface FanOutEnd {
+  title: string;
+  detail?: string;
+}
+
+/** One input fanning out to N sources and converging on one result. */
+export interface FanOutLayoutData {
+  input: FanOutEnd;
+  branches: FanOutEnd[];
+  output: FanOutEnd;
+  note?: string;
+}
+
 export type AnyLayoutData =
   | ComparisonLayoutData
   | ArchitectureLayoutData
@@ -198,7 +368,16 @@ export type AnyLayoutData =
   | ProjectHeroLayoutData
   | TechStackLayoutData
   | FolderTreeLayoutData
-  | ProjectOverviewLayoutData;
+  | ProjectOverviewLayoutData
+  | PitfallLayoutData
+  | DataModelLayoutData
+  | ChartShowcaseLayoutData
+  | StatHighlightLayoutData
+  | StateMachineLayoutData
+  | SequenceLayoutData
+  | CalendarHeatLayoutData
+  | HierarchyProgressLayoutData
+  | FanOutLayoutData;
 
 /* ------------------------------------------------------------------ post model */
 
@@ -237,6 +416,15 @@ export type ProjectHeroPost = BasePost<'projectHero', ProjectHeroLayoutData>;
 export type TechStackPost = BasePost<'techStack', TechStackLayoutData>;
 export type FolderTreePost = BasePost<'folderTree', FolderTreeLayoutData>;
 export type ProjectOverviewPost = BasePost<'projectOverview', ProjectOverviewLayoutData>;
+export type PitfallPost = BasePost<'pitfall', PitfallLayoutData>;
+export type DataModelPost = BasePost<'dataModel', DataModelLayoutData>;
+export type ChartShowcasePost = BasePost<'chartShowcase', ChartShowcaseLayoutData>;
+export type StatHighlightPost = BasePost<'statHighlight', StatHighlightLayoutData>;
+export type StateMachinePost = BasePost<'stateMachine', StateMachineLayoutData>;
+export type SequencePost = BasePost<'sequence', SequenceLayoutData>;
+export type CalendarHeatPost = BasePost<'calendarHeat', CalendarHeatLayoutData>;
+export type HierarchyProgressPost = BasePost<'hierarchyProgress', HierarchyProgressLayoutData>;
+export type FanOutPost = BasePost<'fanOut', FanOutLayoutData>;
 
 /** Discriminated union of post *content* (no project metadata). */
 export type PostContent =
@@ -255,7 +443,16 @@ export type PostContent =
   | ProjectHeroPost
   | TechStackPost
   | FolderTreePost
-  | ProjectOverviewPost;
+  | ProjectOverviewPost
+  | PitfallPost
+  | DataModelPost
+  | ChartShowcasePost
+  | StatHighlightPost
+  | StateMachinePost
+  | SequencePost
+  | CalendarHeatPost
+  | HierarchyProgressPost
+  | FanOutPost;
 
 /**
  * What a post file authors. Just the content — the post's number is derived

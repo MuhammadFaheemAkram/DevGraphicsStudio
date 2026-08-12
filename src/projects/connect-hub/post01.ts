@@ -1,62 +1,50 @@
 import { definePost } from '../../lib/factories';
 
+// 1/7 — Opener. statHighlight (new layout) so the flagship does not open on the
+// same projectHero card Movie Explorer used. Counts are real from the repo.
 export default definePost({
-  title: 'CONNECT\nHUB',
-  highlightWord: 'CONNECT',
-  subtitle:
-    'A production-inspired Android app built to explore scalable architecture.',
-  layout: 'projectHero',
-  quote:
-    'Architecture is what allows features to grow without growing complexity.',
+  title: 'A COMPLETE SOCIAL APP',
+  highlightWord: 'COMPLETE',
+  subtitle: 'Feed, chat, search, notifications, profiles — and no backend anywhere.',
+  layout: 'statHighlight',
+  quote: 'Small apps teach you the framework. Big ones teach you where it bends.',
   layoutData: {
-    description:
-      'ConnectHub is an open-source Android project that simulates a modern social platform while demonstrating scalable MVVM architecture, offline-first data flow, feature-based organization, and production-inspired engineering practices.',
-
-    techStack: [
-      'Jetpack Compose',
-      'MVVM',
-      'Hilt',
-      'Room',
-      'StateFlow',
-      'DataStore',
+    stats: [
+      { value: '12', label: 'Features' },
+      { value: '40', label: 'Use Cases' },
+      { value: '5', label: 'Fake APIs' },
+      { value: '47', label: 'Tests' },
     ],
-
-    features: [
-      'Authentication',
-      'Social Feed',
-      'Offline-first Data',
-      'Chat System',
-      'Feature Modules',
-      'Testing',
-    ],
+    points: ['Runs fully offline', 'No API keys', 'One consistent architecture'],
   },
   linkedinContent: `🚀 Project 02 — ConnectHub
 
-Movie Explorer taught me how to build a modern Android application.
+Movie Explorer was four screens. It taught me how the pieces fit together.
 
-ConnectHub challenged me to think beyond individual screens and focus on how larger applications stay maintainable as they grow.
+ConnectHub is a complete social app — and it taught me what happens when there are a lot of pieces.
 
-Instead of building another demo app, I wanted to simulate the architecture of a production-style social platform.
+What's inside:
 
-The project includes features like authentication, social feeds, chat, notifications, bookmarks, offline caching, and settings—but those features were never the real goal.
+→ 12 features — feed, chat, search, bookmarks, notifications, profile, auth and more
+→ 40 use cases
+→ 5 fake API services standing in for a backend
+→ 47 tests across unit, Flow and Compose UI
+→ Zero API keys. It runs entirely offline.
 
-The real objective was learning how to organize a growing codebase using:
+But the count isn't the interesting part. A bigger app surfaces problems a small one never does:
 
-- Jetpack Compose
-- MVVM
-- Repository Pattern
-- Hilt
-- Room
-- StateFlow
-- DataStore
-- Fake API interfaces
-- Unit & Compose UI testing
+→ A navigation graph that has to change based on who's signed in.
+→ A "show this message once" event that keeps firing every time the screen rotates.
+→ A Flow that keeps collecting while the app is in the background, quietly draining battery.
+→ A chat that has to feel alive when nothing real is happening.
 
-Over the next few posts, I'll share the engineering decisions behind this project—from project organization and state management to offline-first architecture, testing, and scalability.
+None of those are "add another screen" problems. They're the ones that make you actually think about Android.
 
-The complete project is open source, and I'll share the GitHub repository in the comments.
+Over the next posts I'll go through them one at a time — two navigation graphs, why events are not state, lifecycle-aware collection, chat choreography, and a feed that never ends.
 
-If you were building a production Android app today, which engineering topic would you want to explore first?
+🔗 Source code on GitHub — link in the comments.
 
-#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #OpenSource #MobileDevelopment #StateFlow #Room #Hilt #LearningInPublic`,
+What was the first project where scale changed how you had to build? 👇
+
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #SoftwareArchitecture #Coroutines #OpenSource #MobileDevelopment #LearningInPublic`,
 });

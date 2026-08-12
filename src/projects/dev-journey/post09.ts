@@ -1,46 +1,53 @@
 import { definePost } from '../../lib/factories';
 
 export default definePost({
-  title: 'FOUR\nPROJECTS IN',
-  highlightWord: 'FOUR',
+  title: 'THE UNUSED\nABSTRACTION',
+  highlightWord: 'UNUSED',
   subtitle:
-    'Movie Explorer, ConnectHub, SpendWise, DevJourney — and the question keeps changing.',
-  layout: 'reflection',
+    'I wrote a generic state wrapper on day one. Ten screens later, nothing imports it.',
+  layout: 'beforeAfter',
   quote:
-    'Every project should change the question you are trying to answer.',
+    'A shared shape was worth more than a shared type.',
   layoutData: {
-    statement: 'The Android questions got easier.\nThe modelling questions got harder.',
-    points: ['Structure', 'Scale', 'Rules', 'Ownership'],
+    beforeTitle: 'What I planned',
+    beforeItems: [
+      'One generic UiState<T>',
+      'Loading, Empty, Success, Error',
+      'Every screen wraps its data',
+      'Consistency by shared type',
+    ],
+    afterTitle: 'What shipped',
+    afterItems: [
+      'One state class per screen',
+      'Same four questions answered',
+      'The generic type unused',
+      'Consistency by convention',
+    ],
+    transitionLabel: 'Reality',
   },
-  linkedinContent: `🧭 DevJourney — Four Projects In
+  linkedinContent: `🪤 DevJourney — The Abstraction I Wrote and Never Used
 
-DevJourney is my fourth open-source Android project this year. Looking back, each one answered a different question.
+On day one of DevJourney I wrote a generic UiState wrapper: Loading, Empty, Success, Error. Every screen would wrap its data in it. It felt like the responsible, senior thing to do.
 
-Movie Explorer — how do I structure an app?
-Layers, boundaries, and where each responsibility belongs.
+Ten screens later, not one of them imports it.
 
-ConnectHub — does that structure survive scale?
-What happens to those boundaries when features start multiplying.
+Here is what actually happened. No screen only needs "data or no data". The roadmaps screen needs a search query and a category filter next to its list. Search needs the query that produced the results, so late results can be discarded. Analytics needs several numbers at once. Settings is all toggles.
 
-SpendWise — where do business rules belong?
-Calculations, derived values, and naming trade-offs instead of hiding them.
+Wrapping that in Success<T> meant either stuffing everything into T, or fighting the wrapper to add one more field.
 
-DevJourney — who owns which data?
-Shipped content versus the learner's own progress, and what that split changes.
+So every screen ended up with its own state class. And every one of them still answers the same four questions: is it loading, is it empty, what is the data, what went wrong.
 
-The Android part got easier every time. Compose, Hilt, Room, Flow, StateFlow — somewhere in project two those stopped being the hard bit.
+The convention held. The abstraction did not.
 
-What got harder is deciding what the app actually is. Which data is replaceable. What belongs in the domain and what belongs on a screen. When an abstraction is earning its place, and when it is just a file nobody imports.
+That distinction is the thing I am taking from this project. What I wanted was consistency between screens — and I got it from an agreed shape, not from a shared generic type. The type was a guess about the future made before I had written a single screen.
 
-That is a trade I would take every time. Framework knowledge has a shelf life. Modelling judgement compounds.
+I could delete that file today and nothing would break. Which is exactly what makes it a clean example of premature abstraction, and why I left it in the repo instead of quietly removing it.
 
-Four projects, four questions, and a much better sense of which question to ask first.
+Every codebase has one. Mine is a sealed interface with four cases and zero usages.
 
-Next project is already picked. Different domain, new problem I have not solved before.
+🔗 DevJourney is open source. Link in the comments.
 
-🔗 All four projects are open source. Links in the comments.
+What is an abstraction you built and never used? 👇
 
-Which of your own projects taught you the most, and what question did it answer? 👇
-
-#Android #AndroidDevelopment #Kotlin #JetpackCompose #SoftwareArchitecture #DomainModeling #CleanArchitecture #MobileDevelopment #OpenSource #LearningInPublic`,
+#Android #AndroidDevelopment #Kotlin #SoftwareArchitecture #CleanCode #SoftwareEngineering #JetpackCompose #MobileDevelopment #OpenSource #LearningInPublic`,
 });

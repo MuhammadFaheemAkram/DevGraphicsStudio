@@ -1,77 +1,66 @@
 import { definePost } from '../../lib/factories';
 
+// 3/7 — The standout Android concept: one-time events vs state. Real code uses
+// `sealed interface *Effect` + Channel in 5 view models.
 export default definePost({
-  title: 'PROJECT\nSTRUCTURE',
-  highlightWord: 'STRUCTURE',
-  subtitle:
-    'A clear folder structure makes a growing codebase easier to navigate and maintain.',
-  layout: 'folderTree',
-  quote:
-    'A project structure should explain ownership before you open a single file.',
+  title: 'EVENTS ARE NOT STATE',
+  highlightWord: 'NOT STATE',
+  subtitle: 'Put a snackbar in your UI state and it fires again every rotation.',
+  layout: 'pitfall',
+  quote: 'State is what the screen is. An event is something that happened once.',
   layoutData: {
-    roots: [
-      {
-        name: 'app',
-        children: [
-          {
-            name: 'core',
-            note: 'shared infrastructure',
-          },
-          {
-            name: 'data',
-            note: 'repositories & data sources',
-          },
-          {
-            name: 'domain',
-            highlighted: true,
-            note: 'models & use cases',
-          },
-          {
-            name: 'feature',
-            highlighted: true,
-            children: [
-              { name: 'feed' },
-              { name: 'auth' },
-              { name: 'chat' },
-              { name: 'profile' },
-              { name: 'settings', collapsed: true },
-            ],
-          },
-          {
-            name: 'di',
-            note: 'dependency injection',
-          },
-        ],
-      },
-    ],
+    trap: {
+      title: 'errorMessage in UiState',
+      body: 'Navigation and snackbars modelled as fields on the same StateFlow as everything else.',
+    },
+    consequence: {
+      title: 'It replays forever',
+      body: 'Rotate the phone and the view model re-emits its last state — so the snackbar shows again, and the navigation fires twice.',
+    },
+    fix: {
+      title: 'A Channel of Effects',
+      body: 'sealed interface LoginEffect sent through a Channel. Consumed exactly once, never replayed.',
+    },
+    note: 'StateFlow is a value you can re-read. A one-time effect must not be.',
   },
-  linkedinContent: `📁 ConnectHub — Organizing a Growing Android Project
+  linkedinContent: `⚡ ConnectHub — Events Are Not State
 
-As Android projects grow, finding the right file often becomes harder than writing it.
+This is the Android bug almost everyone writes once.
 
-That's why I spent time thinking about project organization before adding more features.
+You have a login screen. On success you want to navigate; on failure you want a snackbar. The obvious move is to put them in your UI state:
 
-Instead of grouping everything by type, ConnectHub separates responsibilities into clear layers:
+data class LoginUiState(
+  val generalError: String? = null,
+  val navigateToHome: Boolean = false
+)
 
-- core → Shared utilities, navigation, design system, and infrastructure.
-- data → Fake APIs, Room, DataStore, repositories, and mappers.
-- domain → Business models, repository contracts, and use cases.
-- feature → Independent feature modules like Feed, Chat, Profile, and Settings.
-- di → Dependency injection configuration.
+It works. Until someone rotates the phone.
 
-This structure has a few practical benefits:
+StateFlow holds a value and replays it to every new collector. A configuration change creates a new collector — so the last state comes straight back. The snackbar shows again. The navigation fires a second time. And you end up writing "consumed" flags to paper over it.
 
-- New features have a predictable home.
-- Shared code stays in one place.
-- Business logic remains independent of the UI.
-- Testing becomes easier because responsibilities are isolated.
-- The project scales without becoming difficult to navigate.
+The real problem is a category error: you modelled something that happened *once* as something that *is*.
 
-No folder structure is perfect, but a consistent structure reduces cognitive load every time you open the project.
+The fix in ConnectHub is a separate channel for one-time effects:
 
-In the next post, I'll explain how data moves through ConnectHub—from the UI all the way to the fake API and local database.
+sealed interface LoginEffect {
+  data object NavigateToHome : LoginEffect
+  data class ShowSnackbar(val message: String) : LoginEffect
+}
 
-The complete project is open source, and I'll share the GitHub repository in the comments.
+The view model sends effects through a Channel; the UI collects them in a LaunchedEffect. A Channel delivers each item to exactly one collector and does not replay — which is precisely the semantics a one-time event needs.
 
-#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #CleanArchitecture #SoftwareArchitecture #OpenSource #MobileDevelopment #LearningInPublic`,
+Five view models in the app use this pattern, and the rule is easy to apply:
+
+→ Can the user see it right now, and should it survive rotation? That's state.
+→ Did it happen once and should never repeat? That's an effect.
+
+"Navigate", "show a snackbar", "scroll to bottom", "dismiss the sheet" are all effects. The list of posts is state.
+
+Getting that distinction right removed a whole class of ghost bugs from the app.
+
+🔗 GitHub link in the comments.
+
+Channel, SharedFlow, or a consumed-flag — how do you handle one-time events? 👇
+
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #Coroutines #StateFlow #MVVM #SoftwareArchitecture #OpenSource #LearningInPublic`,
 });

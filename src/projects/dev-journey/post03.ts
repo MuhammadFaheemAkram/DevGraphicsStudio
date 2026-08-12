@@ -1,27 +1,32 @@
 import { definePost } from '../../lib/factories';
 
+// 3/9 — Graphics pass: was a `folderTree` whose only progress signal was a text
+// note ("38% complete"). hierarchyProgress renders the same shape with real
+// bars, so the rollup the post is about is actually visible.
 export default definePost({
   title: 'WHO BUILDS\nTHE TREE?',
   highlightWord: 'TREE',
   subtitle:
     'Topics arrive as a flat list. Something has to turn them into a roadmap.',
-  layout: 'folderTree',
+  layout: 'hierarchyProgress',
   quote:
     'Shape the data before it reaches the screen, and the screen stays simple.',
   layoutData: {
-    roots: [
+    nodes: [
       {
-        name: 'Android Developer',
-        note: '38% complete',
+        title: 'Android Developer',
+        detail: '14 / 37 topics',
+        percent: 38,
         children: [
-          { name: 'Language foundations', highlighted: true, note: 'Kotlin Fundamentals' },
-          { name: 'Async programming', note: 'Coroutines, Flow' },
-          { name: 'State management', note: 'StateFlow' },
-          { name: 'UI', note: 'Compose' },
-          { name: 'Persistence', note: 'Room' },
+          { title: 'Language foundations', detail: 'Kotlin Fundamentals', percent: 100 },
+          { title: 'Async programming', detail: 'Coroutines, Flow', percent: 60 },
+          { title: 'State management', detail: 'StateFlow', percent: 40 },
+          { title: 'UI', detail: 'Compose', percent: 25 },
+          { title: 'Persistence', detail: 'Room', percent: 0 },
         ],
       },
     ],
+    note: 'Room returns a flat list. The tree — and every percentage on it — is built on read.',
   },
   linkedinContent: `🌳 DevJourney — Who Builds the Tree?
 

@@ -5,11 +5,13 @@ interface CardProps {
   body?: CardContent['body'];
   children?: React.ReactNode;
   className?: string;
+  /** Gives the card the accent border/tint — used to mark the preferred option. */
+  accent?: boolean;
 }
 
-export function Card({ title, body, children, className = '' }: CardProps) {
+export function Card({ title, body, children, className = '', accent = false }: CardProps) {
   return (
-    <article className={`card-surface ${className}`}>
+    <article className={`card-surface ${accent ? 'card-surface-accent' : ''} ${className}`.trim()}>
       <h2 className="card-title">{title}</h2>
       {Array.isArray(body) ? (
         <ul className="space-y-3 card-body">

@@ -19,6 +19,15 @@ import { FolderTreeLayout } from '../layouts/FolderTreeLayout';
 import { ProjectHeroLayout } from '../layouts/ProjectHeroLayout';
 import { ProjectOverviewLayout } from '../layouts/ProjectOverviewLayout';
 import { TechStackLayout } from '../layouts/TechStackLayout';
+import { PitfallLayout } from '../layouts/PitfallLayout';
+import { DataModelLayout } from '../layouts/DataModelLayout';
+import { ChartShowcaseLayout } from '../layouts/ChartShowcaseLayout';
+import { StatHighlightLayout } from '../layouts/StatHighlightLayout';
+import { StateMachineLayout } from '../layouts/StateMachineLayout';
+import { SequenceLayout } from '../layouts/SequenceLayout';
+import { CalendarHeatLayout } from '../layouts/CalendarHeatLayout';
+import { HierarchyProgressLayout } from '../layouts/HierarchyProgressLayout';
+import { FanOutLayout } from '../layouts/FanOutLayout';
 import type { RenderablePost } from '../types/post';
 
 interface PostRendererProps {
@@ -63,6 +72,24 @@ function renderLayout(post: RenderablePost) {
       return <FolderTreeLayout data={post.layoutData} />;
     case 'projectOverview':
       return <ProjectOverviewLayout data={post.layoutData} />;
+    case 'pitfall':
+      return <PitfallLayout data={post.layoutData} />;
+    case 'dataModel':
+      return <DataModelLayout data={post.layoutData} />;
+    case 'chartShowcase':
+      return <ChartShowcaseLayout data={post.layoutData} />;
+    case 'statHighlight':
+      return <StatHighlightLayout data={post.layoutData} />;
+    case 'stateMachine':
+      return <StateMachineLayout data={post.layoutData} />;
+    case 'sequence':
+      return <SequenceLayout data={post.layoutData} />;
+    case 'calendarHeat':
+      return <CalendarHeatLayout data={post.layoutData} />;
+    case 'hierarchyProgress':
+      return <HierarchyProgressLayout data={post.layoutData} />;
+    case 'fanOut':
+      return <FanOutLayout data={post.layoutData} />;
     default:
       return assertNever(post);
   }

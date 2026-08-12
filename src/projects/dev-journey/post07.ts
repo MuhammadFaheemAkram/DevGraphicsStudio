@@ -1,49 +1,68 @@
 import { definePost } from '../../lib/factories';
 
+// 7/10 — New post. Uses the calendarHeat layout. Grounded in the real
+// calculateLearningStreak(): epoch-day bucketing by integer division, `now` as a
+// default parameter, and a walk backwards from today that stops at the first gap.
 export default definePost({
-  title: 'HALF THE\nFILES',
-  highlightWord: 'HALF',
-  subtitle:
-    'Same scope as my previous project. Half as many files. Kotlin allowed it all along.',
-  layout: 'metrics',
-  quote:
-    'One class per file is a Java habit, not a Kotlin rule.',
+  title: 'WHAT COUNTS\nAS A STREAK?',
+  highlightWord: 'STREAK',
+  subtitle: 'A number everyone understands, until you have to define it in code.',
+  layout: 'calendarHeat',
+  quote: 'Every streak counter is a product decision wearing a number.',
   layoutData: {
-    metrics: [
-      { label: 'Domain models', before: '16 files', after: '1 file' },
-      { label: 'Use cases', before: '43 files', after: '9 files' },
-      { label: 'Entities + DAOs', before: '10 files', after: '2 files' },
-      { label: 'Whole project', before: '162 files', after: '75 files' },
+    streakValue: '4',
+    streakLabel: 'day streak',
+    days: [
+      { label: 'M', state: 'done' },
+      { label: 'T', state: 'done' },
+      { label: 'W', state: 'missed' },
+      { label: 'T', state: 'done' },
+      { label: 'F', state: 'done' },
+      { label: 'S', state: 'done' },
+      { label: 'S', state: 'today' },
+    ],
+    rules: [
+      'One completed topic is enough to mark the day',
+      'Days are epoch buckets — millis / dayMillis, no Calendar',
+      'Walk backwards from today, stop at the first gap',
+      'Miss today and it resets — this version does not forgive',
     ],
   },
-  linkedinContent: `🗃️ DevJourney — Same App, Half the Files
+  linkedinContent: `🔥 DevJourney — What Counts as a Streak?
 
-DevJourney and SpendWise are comparable projects: similar screen count, similar architecture, similar amount of logic.
+"4 day streak." Everyone understands it instantly.
 
-SpendWise is 162 source files. DevJourney is 75.
+Then you try to implement it and discover it's a pile of product decisions wearing a number.
 
-Nothing was cut. I just stopped writing one declaration per file.
+Here is the whole calculation in DevJourney:
 
-All eight Room entities live in Entities.kt. All the DAOs in Daos.kt. Every domain model in LearningModels.kt. Repository interfaces in Repositories.kt. Use cases grouped per feature instead of one file each.
+fun calculateLearningStreak(
+    completedAtValues: List<Long>,
+    now: Long = System.currentTimeMillis(),
+): Int {
+    val dayMillis = TimeUnit.DAYS.toMillis(1)
+    val completedDays = completedAtValues.map { it / dayMillis }.toSet()
+    var cursorDay = now / dayMillis
+    var streak = 0
+    while (cursorDay in completedDays) { streak++; cursorDay-- }
+    return streak
+}
 
-Kotlin has allowed this from day one. I was following a Java rule that the language does not have.
+Three things in there are worth more than they look:
 
-Why it is better here:
+→ Integer division does the bucketing. millis / dayMillis turns any timestamp into a day number, so 9am and 11:58pm on the same date collapse to the same value. No Calendar, no date maths, and a Set makes the lookup O(1).
 
-✅ Things that change together now open together
-✅ Adding a field to a model no longer means hunting through a folder of 16 one-line files
-✅ Reviewing the data model is one file, not a directory tour
-✅ Related declarations sit next to the code that gives them meaning
+→ now is a default parameter. That one detail is what makes this testable. Tests pass a fixed timestamp and can check a 30-day streak, a single missed day, or a year boundary instantly — no waiting for real time, no changing the device clock. In Kotlin you get that for free; you don't need a whole Clock abstraction to make time injectable.
 
-And the limit, because there is one:
+→ The walk stops at the first gap. Start at today, step back while each day is present. Simple, and it means the rule is readable in one line rather than buried in conditionals.
 
-This works while a file stays cohesive and readable. A 300-line Entities.kt describing eight tables is easy to navigate. A 2,000-line file holding everything vaguely related is not, and "grouping by cohesion" is not an excuse for building one.
+And one honest trade-off: dividing epoch millis buckets days in UTC, not the user's timezone. For a learner in UTC+13 the day rolls over at 11am local. It's a deliberate simplification for a demo — the fix is bucketing with the user's zone — but it's the kind of thing worth naming rather than pretending isn't there.
 
-The test I use: could someone guess what is in this file from its name, and is everything in it there for the same reason? If yes, it can stay together.
+The decision I'd still argue about: this version resets if you haven't studied *today*. Should a streak break at midnight, or forgive the current day until it ends? Both are defensible. It's a product call, not a technical one — which is exactly my point.
 
-🔗 DevJourney is open source. Link in the comments.
+🔗 GitHub link in the comments.
 
-One class per file, or grouped by cohesion? I suspect this one splits the room. 👇
+Should a streak break at midnight, or forgive the current day? 👇
 
-#Android #AndroidDevelopment #Kotlin #CleanCode #CodeOrganization #SoftwareEngineering #MobileDevelopment #OpenSource #LearningInPublic`,
+#Android #AndroidDevelopment #Kotlin #JetpackCompose #MVVM #SoftwareArchitecture #ProductEngineering #OpenSource #MobileDevelopment #LearningInPublic`,
 });

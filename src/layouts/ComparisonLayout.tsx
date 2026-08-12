@@ -14,7 +14,7 @@ export function ComparisonLayout({ data }: ComparisonLayoutProps) {
           {data.centerLabel ?? 'VS'}
         </div>
       </div>
-      <Card title={data.right.title} body={data.right.body} />
+      <Card title={data.right.title} body={data.right.body} accent={data.favorRight} />
     </div>
   );
 }

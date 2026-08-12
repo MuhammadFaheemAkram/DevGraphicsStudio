@@ -1,85 +1,61 @@
 import { definePost } from '../../lib/factories';
 
+// 4/7 — NEW concept: lifecycle-aware collection. Real: collectAsStateWithLifecycle
+// used across 16 files.
 export default definePost({
-  title: 'DATA\nFLOW',
-  highlightWord: 'FLOW',
-  subtitle:
-    'Every user action follows a predictable path through the application.',
-  layout: 'projectOverview',
-  quote:
-    'Good architecture is not about adding layers—it is about making every layer responsible for one thing.',
+  title: 'COLLECT WITH LIFECYCLE',
+  highlightWord: 'LIFECYCLE',
+  subtitle: 'One word longer, and your app stops working while nobody is looking.',
+  layout: 'comparison',
+  quote: 'A screen the user cannot see should not be doing work.',
   layoutData: {
-    folderTree: [
-      {
-        name: 'feature',
-        highlighted: true,
-        children: [
-          { name: 'feed' },
-          { name: 'chat' },
-          { name: 'profile' },
-        ],
-      },
-    ],
-
-    architectureNodes: [
-      'Compose UI',
-      'ViewModel',
-      'Use Case',
-      'Repository',
-      'Room / Fake API',
-    ],
-
-    techSummary: [
-      'Compose',
-      'MVVM',
-      'StateFlow',
-      'Room',
-      'Hilt',
-      'Coroutines',
-    ],
-
-    notes: [
-      'UI only renders state and forwards user actions.',
-      'ViewModel coordinates business logic without owning data.',
-      'Repository decides whether data comes from local or remote sources.',
-    ],
+    left: {
+      title: 'collectAsState',
+      body: [
+        'Collects while backgrounded',
+        'Room queries keep running',
+        'Recomposition off-screen',
+        'Battery drain nobody sees',
+      ],
+    },
+    right: {
+      title: 'collectAsStateWithLifecycle',
+      body: [
+        'Stops below STARTED',
+        'Resumes automatically',
+        'Upstream Flow cancels',
+        'The default on Android',
+      ],
+    },
+    centerLabel: 'VS',
+    favorRight: true,
   },
-  linkedinContent: `🔄 ConnectHub — Understanding the Data Flow
+  linkedinContent: `🔋 ConnectHub — Collect With Lifecycle
 
-One of the biggest mindset shifts in modern Android development is treating the UI as a consumer of state rather than a place where business logic lives.
+Two functions, nine characters apart, and only one of them is correct on Android:
 
-In ConnectHub, every user interaction follows the same path:
+collectAsState()
+collectAsStateWithLifecycle()
 
-UI
-↓
-ViewModel
-↓
-Use Case
-↓
-Repository
-↓
-Room or Fake API
+They look interchangeable. They are not.
 
-Each layer has a single responsibility:
+collectAsState collects for as long as the composable is in composition. But "in composition" is not the same as "visible". Put your app in the background and that collection keeps going — Room queries keep firing, upstream Flows keep emitting, and recomposition keeps happening for a screen nobody is looking at.
 
-- Compose UI displays state and forwards user actions.
-- ViewModel manages screen state using StateFlow.
-- Use Cases contain business rules for a specific action.
-- Repository coordinates local and remote data sources.
-- Room and the Fake API provide the actual data.
+On a feed with a live database query, that's real battery for zero benefit.
 
-This predictable flow has several advantages:
+collectAsStateWithLifecycle ties collection to the lifecycle instead. Below STARTED it stops collecting and cancels upstream; when the user comes back it resumes automatically.
 
-- Easier to debug because every action follows the same path.
-- Simpler unit testing since each layer can be tested independently.
-- Better scalability because responsibilities don't overlap.
-- UI remains focused on rendering instead of making decisions.
+Why this matters more on Android than elsewhere: our apps are constantly backgrounded. A phone call, a notification, switching apps — the UI stays in composition but is completely invisible. That gap between "composed" and "visible" is where the waste lives.
 
-Keeping this flow consistent made it much easier to add features like authentication, bookmarks, chat, notifications, and offline caching without constantly refactoring existing code.
+Every one of the 16 screens in ConnectHub that collects a Flow uses the lifecycle-aware version. It's not an optimisation I went back and added; it's the default I now start from.
 
-In the next post, I'll explain why I used a Fake API and how it helped me build production-style architecture without relying on a real backend.
+The general principle, which outlives the specific API: work should be scoped to the thing that needs it. A screen the user can't see shouldn't be querying a database.
 
-The complete project is open source, and I'll share the GitHub repository in the comments.
+If you're writing collectAsState today, that's the one habit worth changing this week.
 
-#Android #AndroidDevelopment #JetpackCompose #Kotlin #MVVM #StateFlow #RepositoryPattern #SoftwareArchitecture #OpenSource #MobileDevelopment #LearningInPublic`,
+🔗 GitHub link in the comments.
+
+Did you switch to collectAsStateWithLifecycle, or is it still on the list? 👇
+
+#Android #AndroidDevelopment #JetpackCompose #Kotlin #Coroutines #StateFlow #Performance #MVVM #OpenSource #LearningInPublic`,
 });
