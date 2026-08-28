@@ -5,6 +5,15 @@ import { connectHub } from './connect-hub';
 import { spendWise } from './spend-wise';
 import { devJourney } from './dev-journey';
 import { momentum } from './momentum';
+import { evently } from './evently';
+import { androidCleanStarter } from './android-clean-starter';
+import { modularHub } from './modular-hub';
+import { roamReady } from './roam-ready';
+import { trackLite } from './track-lite';
+import { flagKit } from './flag-kit';
+import { noteMind } from './note-mind';
+import { weatherNow } from './weather-now';
+import { connectHubMVI } from './connect-hub-mvi';
 
 /**
  * The project registry — the single list the studio renders from, and the order
@@ -25,6 +34,15 @@ export const projects: Project[] = [
   spendWise,
   devJourney,
   momentum,
+  evently,
+  androidCleanStarter,
+  modularHub,
+  roamReady,
+  trackLite,
+  flagKit,
+  noteMind,
+  weatherNow,
+  connectHubMVI,
   // import { yourProject } from './your-project'; then add it here.
 ];
 

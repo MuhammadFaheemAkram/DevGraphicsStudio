@@ -1,4 +1,8 @@
-import { ArrowDownTrayIcon, PhotoIcon } from '@heroicons/react/24/outline';
+import {
+  ArrowDownTrayIcon,
+  PhotoIcon,
+  RectangleStackIcon,
+} from '@heroicons/react/24/outline';
 import { createDefaultLayoutData } from '../lib/factories';
 import { layoutCategories, layouts as layoutRegistry } from '../lib/layoutRegistry';
 import type {
@@ -31,6 +35,8 @@ interface EditorPanelProps {
   onSelectPost: (index: number) => void;
   onPostChange: (post: RenderablePost) => void;
   onExport: () => void;
+  onExportAll: () => void;
+  isExporting: boolean;
   exportStatus: string;
 }
 
@@ -581,6 +587,8 @@ export function EditorPanel({
   onSelectPost,
   onPostChange,
   onExport,
+  onExportAll,
+  isExporting,
   exportStatus,
 }: EditorPanelProps) {
   const activeProject = projects[projectIndex];
@@ -657,13 +665,29 @@ export function EditorPanel({
           className="primary-button w-full"
           type="button"
           onClick={onExport}
+          disabled={isExporting}
           aria-label={`Export post ${post.postNumber.current} as PNG`}
         >
           <ArrowDownTrayIcon className="h-5 w-5" aria-hidden="true" />
           Export PNG
         </button>
+        <button
+          className="secondary-button w-full"
+          type="button"
+          onClick={onExportAll}
+          disabled={isExporting}
+          aria-label={`Export all ${activeProject.posts.length} posts in ${activeProject.meta.name} as PNGs`}
+        >
+          <RectangleStackIcon className="h-5 w-5" aria-hidden="true" />
+          Export all {activeProject.posts.length} posts
+        </button>
         {exportStatus ? (
           <p className="text-sm font-semibold text-post-accent">{exportStatus}</p>
+        ) : null}
+        {isExporting ? (
+          <p className="text-xs font-medium text-post-gray2">
+            Keep this tab visible — browsers pause rendering in background tabs.
+          </p>
         ) : null}
       </div>
 
