@@ -13,6 +13,8 @@ import { trackLite } from './track-lite';
 import { flagKit } from './flag-kit';
 import { noteMind } from './note-mind';
 import { weatherNow } from './weather-now';
+import { cryptoTracker } from './crypto-tracker';
+import { photoGallery } from './photo-gallery';
 import { connectHubMVI } from './connect-hub-mvi';
 
 /**
@@ -42,6 +44,8 @@ export const projects: Project[] = [
   flagKit,
   noteMind,
   weatherNow,
+  cryptoTracker,
+  photoGallery,
   connectHubMVI,
   // import { yourProject } from './your-project'; then add it here.
 ];
